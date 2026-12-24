@@ -68,15 +68,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 
-	<div class="wr-floating-actions" aria-label="<?php esc_attr_e( 'Quick actions', 'kdencetheme' ); ?>">
-		<button class="wr-fab wr-fab--like" type="button" aria-label="<?php esc_attr_e( 'Like this site', 'kdencetheme' ); ?>">
-			<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.5 5.2 5.2 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9z"/></svg>
-		</button>
-		<span class="wr-fab-count">267</span>
-		<button class="wr-fab wr-fab--share" type="button" aria-label="<?php esc_attr_e( 'Share', 'kdencetheme' ); ?>">
-			<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" fill="currentColor"/><circle cx="6" cy="12" r="2.5" fill="currentColor"/><circle cx="18" cy="19" r="2.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" fill="none" d="m8.2 10.9 7.6-4.4m-7.6 6.6 7.6 4.4"/></svg>
-		</button>
-	</div>
 </footer>
 
 <?php wp_footer(); ?>

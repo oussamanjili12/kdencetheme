@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KDENCE_VERSION', '1.0.3' );
+define( 'KDENCE_VERSION', '1.0.4' );
 define( 'KDENCE_BOOTSTRAP_VERSION', '5.3.3' );
 
 require_once get_template_directory() . '/inc/setup.php';

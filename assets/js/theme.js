@@ -143,39 +143,4 @@
 		});
 	}
 
-	/* Floating like / share ---------------------------------------------- */
-	var likeBtn = document.querySelector('.wr-fab--like');
-	var likeCount = document.querySelector('.wr-fab-count');
-	if (likeBtn && likeCount) {
-		var count = parseInt(likeCount.textContent, 10) || 267;
-		try {
-			if (window.localStorage.getItem('kdence-liked') === '1') {
-				likeBtn.classList.add('is-liked');
-				count += 1;
-				likeCount.textContent = String(count);
-			}
-		} catch (e) {
-			/* storage unavailable */
-		}
-		likeBtn.addEventListener('click', function () {
-			var liked = likeBtn.classList.toggle('is-liked');
-			likeCount.textContent = String(liked ? count + 1 : count);
-			try {
-				window.localStorage.setItem('kdence-liked', liked ? '1' : '0');
-			} catch (e) {
-				/* storage unavailable */
-			}
-		});
-	}
-
-	var shareBtn = document.querySelector('.wr-fab--share');
-	if (shareBtn) {
-		shareBtn.addEventListener('click', function () {
-			if (navigator.share) {
-				navigator.share({ title: document.title, url: window.location.href }).catch(function () {});
-			} else if (navigator.clipboard) {
-				navigator.clipboard.writeText(window.location.href).catch(function () {});
-			}
-		});
-	}
 })();

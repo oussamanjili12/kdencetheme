@@ -8,7 +8,7 @@ A WordPress theme recreation of the Windows Report homepage, built with **Bootst
 - **Hero grid**: 1.2fr main featured story + two stacked secondary stories with category badges and gradient overlays.
 - **Subscribe & Google News bar**: newsletter form (configurable provider URL or built-in AJAX endpoint), privacy consent checkbox, and Google News follow buttons.
 - **Two-column article feed**: thumbnails, titles, 2-line excerpts, author/date metadata, dividers, and AJAX "Load more" pagination.
-- **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), copyright bar, and floating like/share buttons.
+- **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), and copyright bar.
 - **WordPress ready**: custom logo, customizer options, featured images (`kdence-hero`, `kdence-hero-side`, `kdence-card`), single/post/archive/search/404 templates, Translation-ready, and a one-click demo content importer.
 - **Zero external runtime dependencies**: Bootstrap CSS/JS and Inter webfonts are bundled locally in `assets/`.
 
