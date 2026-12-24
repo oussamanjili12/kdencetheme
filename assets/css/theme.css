@@ -636,21 +636,32 @@ body.dark-mode .wr-subscribe__title {
 	margin-top: 23px;
 }
 
-/* Keep Bootstrap's flex .row / .col-sm-6 grid so width:50% resolves correctly. */
+/* Two equal columns: grid tracks + explicit 100% column width overrides
+   Bootstrap's .col-sm-6 { width: 50% } (which otherwise halves each track). */
 .wr-articles-row {
-	--bs-gutter-x: 20px;
+	--bs-gutter-x: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 20px;
 	padding: 17px 0;
 	border-bottom: 1px solid var(--wr-border);
 }
 
-.wr-articles-col {
+.wr-articles-row > .wr-articles-col {
+	width: 100%;
+	max-width: 100%;
+	flex: none;
+	padding-left: 0;
+	padding-right: 0;
 	min-width: 0;
 }
 
 .wr-article {
 	display: flex;
+	flex-wrap: nowrap;
 	gap: 15px;
 	align-items: flex-start;
+	width: 100%;
 }
 
 .wr-article__thumb {
@@ -676,12 +687,15 @@ body.dark-mode .wr-subscribe__title {
 }
 
 .wr-article__body {
-	flex: 1;
+	flex: 1 1 auto;
+	width: 0;
 	min-width: 0;
+	overflow: hidden;
 	padding-top: 2px;
 }
 
 .wr-article__title {
+	width: 100%;
 	margin: 0;
 	color: var(--wr-card-text);
 	font-size: 12px;
@@ -699,6 +713,7 @@ body.dark-mode .wr-subscribe__title {
 }
 
 .wr-article__excerpt {
+	width: 100%;
 	margin: 9px 0 0;
 	color: var(--wr-muted);
 	font-size: 11px;
