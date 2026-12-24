@@ -44,9 +44,16 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 		);
 
 		wp_enqueue_style(
+			'bootstrap-icons',
+			$uri . '/assets/vendor/bootstrap-icons/bootstrap-icons.min.css',
+			array(),
+			kdence_file_version( 'assets/vendor/bootstrap-icons/bootstrap-icons.min.css' )
+		);
+
+		wp_enqueue_style(
 			'kdence-theme',
 			$uri . '/assets/css/theme.css',
-			array( 'bootstrap', 'kdence-style' ),
+			array( 'bootstrap', 'bootstrap-icons', 'kdence-style' ),
 			kdence_file_version( 'assets/css/theme.css' )
 		);
 

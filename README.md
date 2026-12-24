@@ -10,7 +10,8 @@ A WordPress theme recreation of the Windows Report homepage, built with **Bootst
 - **Two-column article feed**: thumbnails, titles, 2-line excerpts, author/date metadata, dividers, and AJAX "Load more" pagination.
 - **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), and copyright bar.
 - **WordPress ready**: custom logo, customizer options, featured images (`kdence-hero`, `kdence-hero-side`, `kdence-card`), single/post/archive/search/404 templates, Translation-ready, and a one-click demo content importer.
-- **Zero external runtime dependencies**: Bootstrap CSS/JS and Inter webfonts are bundled locally in `assets/`.
+- **Bootstrap Icons**: every UI icon (menu, search, dark mode, envelope, Google, social, chevrons) uses the Bootstrap Icons webfont (`bi bi-*`) from [icons.getbootstrap.com](https://icons.getbootstrap.com/icons/fonts/), bundled in `assets/vendor/bootstrap-icons/`.
+- **Zero external runtime dependencies**: Bootstrap CSS/JS, Bootstrap Icons, and Inter webfonts are bundled locally in `assets/`.
 
 ## Installation
 
@@ -25,6 +26,7 @@ Bootstrap 5.3.3 dist files are vendored in `assets/vendor/bootstrap/`:
 
 - `bootstrap.min.css` — loaded as the `bootstrap` stylesheet dependency of `assets/css/theme.css`.
 - `bootstrap.bundle.min.js` — loaded in the footer (provides Offcanvas, Collapse, etc.).
+- `../bootstrap-icons/bootstrap-icons.min.css` + `fonts/` — Bootstrap Icons 1.13.2 webfont, enqueued as `bootstrap-icons`.
 
 The theme uses Bootstrap's grid (`container`, `row`, `col-sm-6`, `offcanvas`, `collapse`, `list-unstyled`) and custom CSS in `assets/css/theme.css` for pixel-level fidelity to the Windows Report design. To update Bootstrap, replace the two dist files and update `KDENCE_BOOTSTRAP_VERSION` in `functions.php`.
 

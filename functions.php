@@ -9,8 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KDENCE_VERSION', '1.0.4' );
+define( 'KDENCE_VERSION', '1.0.5' );
 define( 'KDENCE_BOOTSTRAP_VERSION', '5.3.3' );
+define( 'KDENCE_BOOTSTRAP_ICONS_VERSION', '1.13.2' );
 
 require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/enqueue.php';

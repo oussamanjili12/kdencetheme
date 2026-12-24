@@ -23,9 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php
 					$socials = kdence_social_links();
 					$icons   = array(
-						'facebook' => '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M9.5 16V8.7h2.4l.4-2.8H9.5V4.1c0-.8.2-1.4 1.4-1.4h1.5V.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.8H3.8v2.8h2.4V16z"/></svg>',
-						'x'        => '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.6 0h2.3L9.7 6.1 16 15h-5.3L6.6 9.9 1.3 15H0l5.5-6.5L0 0h5.4l3.6 4.7zm-.8 13.5h1.3L4.3 1.4H2.9z"/></svg>',
-						'youtube'  => '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M15.7 4.7a2 2 0 0 0-1.4-1.4C13.1 3 8 3 8 3s-5.1 0-6.3.3a2 2 0 0 0-1.4 1.4C0 5.9 0 8 0 8s0 2.1.3 3.3a2 2 0 0 0 1.4 1.4C2.9 13 8 13 8 13s5.1 0 6.3-.3a2 2 0 0 0 1.4-1.4C16 10.1 16 8 16 8s0-2.1-.3-3.3zM6.4 10.3V5.7l4 2.3z"/></svg>',
+						'facebook' => '<i class="bi bi-facebook" aria-hidden="true"></i>',
+						'x'        => '<i class="bi bi-twitter-x" aria-hidden="true"></i>',
+						'youtube'  => '<i class="bi bi-youtube" aria-hidden="true"></i>',
 					);
 					foreach ( $socials as $key => $url ) {
 						printf(

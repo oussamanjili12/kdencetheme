@@ -83,9 +83,9 @@ get_template_part( 'template-parts/subscribe-bar' );
 		</div>
 
 		<div class="wr-load-more<?php echo $has_more ? '' : ' wr-load-more--inactive'; ?>">
-			<button id="wr-load-more-btn" class="wr-load-more__btn" type="button" data-offset="<?php echo esc_attr( $offset ); ?>">
+			<button id="wr-load-more-btn" class="btn wr-load-more__btn" type="button" data-offset="<?php echo esc_attr( $offset ); ?>">
 				<span class="wr-load-more__label"><?php esc_html_e( 'Load more', 'kdencetheme' ); ?></span>
-				<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				<i class="bi bi-chevron-down" aria-hidden="true"></i>
 			</button>
 		</div>
 	</div>

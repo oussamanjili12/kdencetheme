@@ -15,6 +15,7 @@
 
 	/* Dark mode ----------------------------------------------------------- */
 	var themeToggle = document.querySelector('.wr-theme-toggle');
+	var themeIcon = themeToggle ? themeToggle.querySelector('.bi') : null;
 	var storedTheme = null;
 	try {
 		storedTheme = window.localStorage.getItem('kdence-theme');
@@ -26,6 +27,9 @@
 		document.body.classList.toggle('dark-mode', enabled);
 		if (themeToggle) {
 			themeToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+		}
+		if (themeIcon) {
+			themeIcon.className = enabled ? 'bi bi-moon-stars-fill' : 'bi bi-circle-half';
 		}
 		try {
 			window.localStorage.setItem('kdence-theme', enabled ? 'dark' : 'light');
