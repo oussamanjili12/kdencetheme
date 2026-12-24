@@ -1,0 +1,12 @@
+{
+  "name": "kdencetheme",
+  "version": "1.0.0",
+  "description": "Windows Report inspired WordPress theme built with Bootstrap 5",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "dependencies": {
+    "bootstrap": "5.3.3",
+    "@fontsource/inter": "5.3.2"
+  },
+  "bootstrapSource": "https://github.com/twbs/bootstrap"
+}

@@ -1,0 +1,72 @@
+<?php
+/**
+ * Theme Customizer options.
+ *
+ * @package WindowsReport
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'kdence_customize_register' ) ) {
+	/**
+	 * Register Windows Report theme options.
+	 *
+	 * @param WP_Customize_Manager $wp_customize Customizer manager.
+	 */
+	function kdence_customize_register( $wp_customize ) {
+		$wp_customize->add_section( 'kdence_theme_options', array(
+			'title'       => __( 'Windows Report Options', 'kdencetheme' ),
+			'priority'    => 30,
+			'description' => __( 'Control the newsletter bar, Google News links, footer, and article feed.', 'kdencetheme' ),
+		) );
+
+		$fields = array(
+			'kdence_footer_tagline'  => array( 'Your go-to source for PC tutorials.', __( 'Footer Tagline', 'kdencetheme' ), 'textarea' ),
+			'kdence_newsletter_url'  => array( '', __( 'Newsletter Form Action URL', 'kdencetheme' ), 'url' ),
+			'kdence_google_news_url' => array( 'https://news.google.com/publications/CAAqBwgKMK3BigsQ2L-oAg', __( 'Google News Publication URL', 'kdencetheme' ), 'url' ),
+			'kdence_privacy_url'     => array( '', __( 'Privacy Policy URL', 'kdencetheme' ), 'url' ),
+			'kdence_facebook_url'    => array( 'https://www.facebook.com/WindowsReport', __( 'Facebook URL', 'kdencetheme' ), 'url' ),
+			'kdence_x_url'           => array( 'https://x.com/windowsreport', __( 'X (Twitter) URL', 'kdencetheme' ), 'url' ),
+			'kdence_youtube_url'     => array( 'https://www.youtube.com/@WindowsReport', __( 'YouTube URL', 'kdencetheme' ), 'url' ),
+			'kdence_copyright'       => array( 'Windows Report. Independent tech publication.', __( 'Copyright Text', 'kdencetheme' ), 'text' ),
+		);
+
+		foreach ( $fields as $id => $field ) {
+			list( $default, $label, $type ) = $field;
+			$wp_customize->add_setting( $id, array(
+				'default'           => $default,
+				'sanitize_callback' => 'text' === $type || 'textarea' === $type ? 'sanitize_text_field' : 'esc_url_raw',
+			) );
+			$wp_customize->add_control( $id, array(
+				'label'   => $label,
+				'section' => 'kdence_theme_options',
+				'type'    => $type,
+			) );
+		}
+
+		$wp_customize->add_setting( 'kdence_posts_per_page', array(
+			'default'           => 10,
+			'sanitize_callback' => 'absint',
+		) );
+		$wp_customize->add_control( 'kdence_posts_per_page', array(
+			'label'       => __( 'Initial Articles in Feed', 'kdencetheme' ),
+			'description' => __( 'Number of articles loaded before "Load more" appears.', 'kdencetheme' ),
+			'section'     => 'kdence_theme_options',
+			'type'        => 'number',
+			'input_attrs' => array( 'min' => 2, 'max' => 30 ),
+		) );
+
+		$wp_customize->add_setting( 'kdence_show_subscribe', array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+		) );
+		$wp_customize->add_control( 'kdence_show_subscribe', array(
+			'label'   => __( 'Show Subscribe / Google News Bar', 'kdencetheme' ),
+			'section' => 'kdence_theme_options',
+			'type'    => 'checkbox',
+		) );
+	}
+}
+add_action( 'customize_register', 'kdence_customize_register' );

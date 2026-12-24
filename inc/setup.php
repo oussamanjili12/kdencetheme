@@ -1,0 +1,81 @@
+<?php
+/**
+ * Theme setup: supports, image sizes and menus.
+ *
+ * @package WindowsReport
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'kdence_setup' ) ) {
+	/**
+	 * Sets up theme defaults and registers support for WordPress features.
+	 */
+	function kdence_setup() {
+		load_theme_textdomain( 'kdencetheme', get_template_directory() . '/languages' );
+
+		add_theme_support( 'automatic-feed-links' );
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'custom-logo', array(
+			'height'      => 48,
+			'width'       => 288,
+			'flex-height' => true,
+			'flex-width'  => true,
+		) );
+		add_theme_support( 'html5', array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		) );
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'align-wide' );
+		add_theme_support( 'editor-styles' );
+
+		// Featured image sizes matching the reference design (2x assets).
+		add_image_size( 'kdence-hero', 992, 603, true );
+		add_image_size( 'kdence-hero-side', 827, 288, true );
+		add_image_size( 'kdence-card', 350, 250, true );
+
+		register_nav_menus( array(
+			'primary'      => __( 'Primary Menu (Offcanvas)', 'kdencetheme' ),
+			'footer-about' => __( 'Footer: About', 'kdencetheme' ),
+			'footer-editorial' => __( 'Footer: Editorial', 'kdencetheme' ),
+			'footer-categories' => __( 'Footer: Popular Categories', 'kdencetheme' ),
+			'footer-resources'  => __( 'Footer: Resources', 'kdencetheme' ),
+		) );
+	}
+}
+add_action( 'after_setup_theme', 'kdence_setup' );
+
+if ( ! function_exists( 'kdence_excerpt_length' ) ) {
+	/**
+	 * Short excerpt length for the two-column article feed.
+	 *
+	 * @param int $length Default length.
+	 * @return int
+	 */
+	function kdence_excerpt_length( $length ) {
+		return is_admin() ? $length : 18;
+	}
+}
+add_filter( 'excerpt_length', 'kdence_excerpt_length' );
+
+if ( ! function_exists( 'kdence_excerpt_more' ) ) {
+	/**
+	 * Use an ellipsis for truncated excerpts.
+	 *
+	 * @param string $more Default more string.
+	 * @return string
+	 */
+	function kdence_excerpt_more( $more ) {
+		return is_admin() ? $more : '&hellip;';
+	}
+}
+add_filter( 'excerpt_more', 'kdence_excerpt_more' );

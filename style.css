@@ -1,0 +1,18 @@
+/*
+Theme Name: Windows Report
+Theme URI: https://github.com/oussamanjili12/kdencetheme
+Author: Oussama NJILI
+Author URI: https://github.com/oussamanjili12
+Description: A fast, Bootstrap 5 powered WordPress news theme modeled after the Windows Report homepage. Features a 1.2:1 featured hero grid, newsletter & Google News bar, two-column article feed with AJAX "Load more", dark mode, offcanvas navigation, and customizer options.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kdencetheme
+Tags: news, blog, two-columns, custom-logo, custom-menu, featured-images, footer-widgets, translation-ready, bootstrap
+*/
+
+/* Bootstrap 5.3.3 is bundled in assets/vendor/bootstrap and enqueued by inc/enqueue.php.
+   The complete theme styling lives in assets/css/theme.css. */
