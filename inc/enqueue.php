@@ -9,6 +9,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! function_exists( 'kdence_file_version' ) ) {
+	/**
+	 * Cache-busting version string based on the file's modification time.
+	 *
+	 * @param string $relative Path relative to the theme root.
+	 * @return string
+	 */
+	function kdence_file_version( $relative ) {
+		$file = get_template_directory() . '/' . ltrim( $relative, '/' );
+		return file_exists( $file ) ? KDENCE_VERSION . '.' . filemtime( $file ) : KDENCE_VERSION;
+	}
+}
+
 if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 	/**
 	 * Enqueue front-end styles and scripts.
@@ -34,7 +47,7 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 			'kdence-theme',
 			$uri . '/assets/css/theme.css',
 			array( 'bootstrap', 'kdence-style' ),
-			KDENCE_VERSION
+			kdence_file_version( 'assets/css/theme.css' )
 		);
 
 		wp_enqueue_script(
@@ -49,7 +62,7 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 			'kdence-theme',
 			$uri . '/assets/js/theme.js',
 			array( 'bootstrap-bundle' ),
-			KDENCE_VERSION,
+			kdence_file_version( 'assets/js/theme.js' ),
 			true
 		);
 

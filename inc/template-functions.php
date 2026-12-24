@@ -31,7 +31,10 @@ if ( ! function_exists( 'kdence_asset' ) ) {
 	 * @return string
 	 */
 	function kdence_asset( $path ) {
-		return get_template_directory_uri() . '/assets/' . ltrim( $path, '/' );
+		$relative = ltrim( $path, '/' );
+		$url      = get_template_directory_uri() . '/assets/' . $relative;
+		$file     = get_template_directory() . '/assets/' . $relative;
+		return file_exists( $file ) ? add_query_arg( 'v', filemtime( $file ), $url ) : $url;
 	}
 }
 

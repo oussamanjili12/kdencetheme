@@ -932,6 +932,7 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 .wr-footer-tagline {
 	margin: 10px 0 14px;
 	font-size: 10px;
+	line-height: 1.5;
 	color: var(--wr-footer-muted);
 }
 
@@ -962,10 +963,10 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 
 .wr-footer-heading {
 	margin: 2px 0 12px;
-	font-size: 9px;
+	font-size: 10px;
 	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.05em;
 	color: var(--wr-footer-muted);
 }
 
@@ -979,7 +980,7 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 
 .wr-footer-menu a {
 	color: #e6e9ed;
-	font-size: 10px;
+	font-size: 11px;
 	font-weight: 500;
 	line-height: 1.4;
 }
@@ -995,7 +996,7 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 
 .wr-footer-bottom p {
 	margin: 0;
-	font-size: 9px;
+	font-size: 10px;
 	color: var(--wr-footer-muted);
 }
 
