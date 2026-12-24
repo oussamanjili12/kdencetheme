@@ -14,7 +14,7 @@ A WordPress theme recreation of the Windows Report homepage, built with **Bootst
 
 ## Installation
 
-1. Copy this folder into `wp-content/themes/kdencetheme/` (or zip and upload via **Appearance → Themes → Add New**).
+1. Upload `kdencetheme.zip` via **Appearance → Themes → Add New → Upload Theme**, or copy this folder into `wp-content/themes/kdencetheme/`.
 2. Activate **Windows Report** in WordPress.
 3. *(Optional)* Go to **Appearance → Demo Content → Import Demo Content** to create the 13 sample articles with their featured images, so a fresh site matches the reference screenshot exactly. Without importing, the homepage renders the bundled demo layout until you publish your first post.
 4. Customize via **Appearance → Customize → Windows Report Options** (newsletter URL, Google News URL, footer text, social links, initial article count) and assign menus under **Appearance → Menus**.
