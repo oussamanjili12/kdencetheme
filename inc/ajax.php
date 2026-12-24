@@ -34,7 +34,7 @@ if ( ! function_exists( 'kdence_load_more_articles' ) ) {
 			while ( $query->have_posts() ) {
 				$query->the_post();
 				if ( 0 === $count % 2 ) {
-					echo '<div class="row wr-articles-row gx-0">';
+					echo '<div class="row wr-articles-row">';
 				}
 				echo '<div class="col-sm-6 wr-articles-col">';
 				get_template_part( 'template-parts/content', 'grid' );

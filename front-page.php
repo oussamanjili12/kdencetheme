@@ -29,7 +29,7 @@ get_template_part( 'template-parts/subscribe-bar' );
 				$articles = $demo['articles'];
 				foreach ( array_chunk( $articles, 2 ) as $row ) :
 					?>
-					<div class="row wr-articles-row gx-0">
+					<div class="row wr-articles-row">
 						<?php foreach ( $row as $article ) : ?>
 							<div class="col-sm-6 wr-articles-col">
 								<article class="wr-article">
@@ -62,7 +62,7 @@ get_template_part( 'template-parts/subscribe-bar' );
 				while ( $query->have_posts() ) :
 					$query->the_post();
 					if ( 0 === $count % 2 ) {
-						echo '<div class="row wr-articles-row gx-0">';
+						echo '<div class="row wr-articles-row">';
 					}
 					echo '<div class="col-sm-6 wr-articles-col">';
 					get_template_part( 'template-parts/content', 'grid' );

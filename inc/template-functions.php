@@ -67,10 +67,10 @@ if ( ! function_exists( 'kdence_badge' ) ) {
 	 */
 	function kdence_badge( $post_id = null, $default = 'NEWS' ) {
 		$label = $default;
-		if ( $post_id ) {
-			$categories = get_the_category( $post_id );
-			if ( ! empty( $categories ) ) {
-				$label = $categories[0]->name;
+		if ( $post_id && function_exists( 'kdence_badge_label' ) ) {
+			$label = kdence_badge_label( $post_id );
+			if ( 'NEWS' === $label ) {
+				$label = $default;
 			}
 		}
 		echo '<span class="wr-badge">' . esc_html( mb_strtoupper( $label ) ) . '</span>';

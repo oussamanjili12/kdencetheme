@@ -18,6 +18,15 @@ if ( ! function_exists( 'kdence_badge_label' ) ) {
 	 */
 	function kdence_badge_label( $post_id ) {
 		$categories = get_the_category( $post_id );
-		return ! empty( $categories ) ? mb_strtoupper( $categories[0]->name ) : 'NEWS';
+		if ( ! empty( $categories ) ) {
+			foreach ( $categories as $category ) {
+				// WordPress assigns "Uncategorized" to posts with no category;
+				// treat it as unclassified and use the NEWS badge instead.
+				if ( 'Uncategorized' !== $category->name && 'uncategorized' !== $category->slug ) {
+					return mb_strtoupper( $category->name );
+				}
+			}
+		}
+		return 'NEWS';
 	}
 }
