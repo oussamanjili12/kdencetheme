@@ -5,7 +5,7 @@ A WordPress theme recreation of the Windows Report homepage, built with **Bootst
 ## Features
 
 - **Header**: hamburger offcanvas menu (Bootstrap Offcanvas), custom Windows Report wordmark, search collapse panel, and dark-mode toggle.
-- **Hero grid**: 1.2fr main featured story + two stacked secondary stories with category badges and gradient overlays.
+- **Hero grid**: 16:9 lead feature story with category badge, bold headline and date, plus a sidebar with a "Subscribe on YouTube" button, YouTube retired badge and four related article links; spaced below the header over a soft mint/lavender gradient.
 - **Subscribe & Google News bar**: newsletter form (configurable provider URL or built-in AJAX endpoint), privacy consent checkbox, and Google News follow buttons.
 - **"Latest Tutorials" feed**: responsive three-column Bootstrap card grid with 16:9 thumbnails, 2-line bold titles, dates, and AJAX "Load more" pagination.
 - **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), and copyright bar.

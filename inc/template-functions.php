@@ -128,6 +128,20 @@ if ( ! function_exists( 'kdence_demo_data' ) ) {
 		$date   = 'December 23, 2026';
 
 		return array(
+			'hero_main' => array(
+				'title'  => 'Run Googlebook OS on an External SSD with Persistent Storage',
+				'image'  => 'hero-featured',
+				'badge'  => 'ANDROID',
+				'date'   => 'DECEMBER 1, 2026',
+				'author' => $author,
+				'url'    => '#',
+			),
+			'hero_sidebar' => array(
+				array( 'badge' => 'WINDOWS', 'title' => 'Customize Your Windows and Linux Boot Menu with rEFind GUI', 'url' => '#' ),
+				array( 'badge' => 'ANDROID', 'title' => 'Install Googlebook OS (Android 17) on a PC with gbOS86', 'url' => '#' ),
+				array( 'badge' => 'LINUX',   'title' => 'Install Winux 11 on Your PC: Windows-Style Linux', 'url' => '#' ),
+				array( 'badge' => 'ANDROID', 'title' => 'Install PrimeOS on an Old PC and Run Android Apps', 'url' => '#' ),
+			),
 			'hero' => array(
 				array(
 					'title'   => 'Microsoft fixes annoying Office bug that kept asking users to sign-in',

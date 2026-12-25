@@ -24,8 +24,10 @@ if ( ! function_exists( 'kdence_import_demo_content' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 
-		$data  = kdence_demo_data();
-		$items = array_merge( $data['hero'], $data['articles'] );
+		$data    = kdence_demo_data();
+		$lead    = $data['hero_main'];
+		$lead['layout'] = 'main';
+		$items   = array_merge( array( $lead ), $data['hero_sidebar'], $data['articles'] );
 		$created = 0;
 
 		$news_term = term_exists( 'News', 'category' );
@@ -54,13 +56,14 @@ if ( ! function_exists( 'kdence_import_demo_content' ) ) {
 			}
 
 			$created++;
-			$file = get_template_directory() . '/assets/images/demo/' . $item['image'] . '.jpg';
+			$image_name = isset( $item['image'] ) ? $item['image'] : 'hero-featured';
+			$file = get_template_directory() . '/assets/images/demo/' . $image_name . '.jpg';
 			if ( file_exists( $file ) ) {
 				$upload = wp_upload_bits( basename( $file ), null, file_get_contents( $file ) );
 				if ( empty( $upload['error'] ) ) {
 					$attachment = array(
 						'post_mime_type' => 'image/jpeg',
-						'post_title'     => sanitize_file_name( $item['image'] ),
+						'post_title'     => sanitize_file_name( $image_name ),
 						'post_status'    => 'inherit',
 					);
 					$attach_id = wp_insert_attachment( $attachment, $upload['file'], $post_id );
