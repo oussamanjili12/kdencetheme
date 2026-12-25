@@ -1,0 +1,84 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "1024px",
+			"wideSize": "1360px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "brand", "color": "#00A1F1", "name": "Brand Accent" },
+				{ "slug": "brand-strong", "color": "#0078B8", "name": "Brand Blue (Buttons & Links)" },
+				{ "slug": "success", "color": "#7CBB00", "name": "Success" },
+				{ "slug": "highlight", "color": "#FFBB00", "name": "Highlight / Caution" },
+				{ "slug": "warning", "color": "#F65314", "name": "Warning" },
+				{ "slug": "ink", "color": "#17212B", "name": "Dark Text" },
+				{ "slug": "muted", "color": "#62717F", "name": "Muted Text" },
+				{ "slug": "surface", "color": "#F5F8FB", "name": "Light Surface" },
+				{ "slug": "border", "color": "#E2E8EF", "name": "Border" },
+				{ "slug": "white", "color": "#FFFFFF", "name": "White" },
+				{ "slug": "footer", "color": "#14161A", "name": "Footer Dark" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFamily": "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif",
+					"name": "Inter",
+					"slug": "inter"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "14px", "name": "Small" },
+				{ "slug": "medium", "size": "17px", "name": "Medium" },
+				{ "slug": "large", "size": "24px", "name": "Large" },
+				{ "slug": "x-large", "size": "32px", "name": "Extra Large" },
+				{ "slug": "xx-large", "size": "46px", "name": "Article Title" }
+			]
+		},
+		"spacing": {
+			"units": ["px", "em", "rem", "%", "vw"],
+			"spacingSizes": [
+				{ "slug": "1", "size": "4px", "name": "4" },
+				{ "slug": "2", "size": "8px", "name": "8" },
+				{ "slug": "3", "size": "12px", "name": "12" },
+				{ "slug": "4", "size": "16px", "name": "16" },
+				{ "slug": "5", "size": "24px", "name": "24" },
+				{ "slug": "6", "size": "32px", "name": "32" },
+				{ "slug": "7", "size": "48px", "name": "48" },
+				{ "slug": "8", "size": "64px", "name": "64" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|white",
+			"text": "var:preset|color|ink"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|inter",
+			"fontSize": "17px",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|brand-strong" }
+			},
+			"heading": {
+				"color": { "text": "var:preset|color|ink" }
+			}
+		},
+		"blocks": {
+			"core/query": {
+				"elements": {
+					"heading": {
+						"typography": { "fontWeight": "700" }
+					}
+				}
+			}
+		}
+	}
+}

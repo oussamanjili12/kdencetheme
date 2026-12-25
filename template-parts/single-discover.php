@@ -2,7 +2,7 @@
 /**
  * "Discover more" 8-card recommendation grid shown after the comments section.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

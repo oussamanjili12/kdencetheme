@@ -2,7 +2,7 @@
 /**
  * Theme Customizer options.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,27 +11,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'kdence_customize_register' ) ) {
 	/**
-	 * Register Windows Report theme options.
+	 * Register FixGeekGuide theme options.
 	 *
 	 * @param WP_Customize_Manager $wp_customize Customizer manager.
 	 */
 	function kdence_customize_register( $wp_customize ) {
 		$wp_customize->add_section( 'kdence_theme_options', array(
-			'title'       => __( 'Windows Report Options', 'kdencetheme' ),
+			'title'       => __( 'FixGeekGuide Options', 'kdencetheme' ),
 			'priority'    => 30,
-			'description' => __( 'Control the newsletter bar, Google News links, footer, and article feed.', 'kdencetheme' ),
+			'description' => __( 'Control the newsletter bar, follow links, footer, and article feed. Site name, logo, favicon and tagline come from Site Identity.', 'kdencetheme' ),
 		) );
 
 		$fields = array(
 			'kdence_feed_heading'    => array( 'Latest Tutorials', __( 'Article Feed Heading', 'kdencetheme' ), 'text' ),
-			'kdence_footer_tagline'  => array( 'Your go-to source for PC tutorials.', __( 'Footer Tagline', 'kdencetheme' ), 'textarea' ),
+			'kdence_footer_tagline'  => array( 'Practical fixes, tutorials, and tech guides.', __( 'Footer Tagline', 'kdencetheme' ), 'textarea' ),
 			'kdence_newsletter_url'  => array( '', __( 'Newsletter Form Action URL', 'kdencetheme' ), 'url' ),
-			'kdence_google_news_url' => array( 'https://news.google.com/publications/CAAqBwgKMK3BigsQ2L-oAg', __( 'Google News Publication URL', 'kdencetheme' ), 'url' ),
+			'kdence_google_news_url' => array( 'https://news.google.com/publications/CAAqBwgKMIiak-wswAqEAw', __( 'Google News Publication URL', 'kdencetheme' ), 'url' ),
 			'kdence_privacy_url'     => array( '', __( 'Privacy Policy URL', 'kdencetheme' ), 'url' ),
-			'kdence_facebook_url'    => array( 'https://www.facebook.com/WindowsReport', __( 'Facebook URL', 'kdencetheme' ), 'url' ),
-			'kdence_x_url'           => array( 'https://x.com/windowsreport', __( 'X (Twitter) URL', 'kdencetheme' ), 'url' ),
-			'kdence_youtube_url'     => array( 'https://www.youtube.com/@WindowsReport', __( 'YouTube URL', 'kdencetheme' ), 'url' ),
-			'kdence_copyright'       => array( 'Windows Report. Independent tech publication.', __( 'Copyright Text', 'kdencetheme' ), 'text' ),
+			'kdence_facebook_url'    => array( 'https://www.facebook.com/FixGeekGuide', __( 'Facebook URL', 'kdencetheme' ), 'url' ),
+			'kdence_x_url'           => array( 'https://x.com/FixGeekGuide', __( 'X (Twitter) URL', 'kdencetheme' ), 'url' ),
+			'kdence_youtube_url'     => array( 'https://www.youtube.com/@FixGeekGuide', __( 'YouTube URL', 'kdencetheme' ), 'url' ),
+			'kdence_telegram_url'    => array( 'https://t.me/FixGeekGuide', __( 'Telegram URL', 'kdencetheme' ), 'url' ),
+			'kdence_instagram_url'   => array( 'https://www.instagram.com/fixgeekguide/', __( 'Instagram URL', 'kdencetheme' ), 'url' ),
+			'kdence_tiktok_url'      => array( 'https://www.tiktok.com/@fixgeekguide', __( 'TikTok URL', 'kdencetheme' ), 'url' ),
+			'kdence_copyright'       => array( 'FixGeekGuide. Independent tech guides.', __( 'Copyright Text', 'kdencetheme' ), 'text' ),
 		);
 
 		foreach ( $fields as $id => $field ) {

@@ -2,7 +2,7 @@
 /**
  * Single post comments template.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

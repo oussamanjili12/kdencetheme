@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Windows Report Theme interactions
+   FixGeekGuide Theme interactions
    Requires Bootstrap 5 bundle (data-bs-toggle / offcanvas / collapse).
    ========================================================================== */
 (function () {
@@ -52,6 +52,7 @@
 	var loadMoreWrap = document.querySelector('.wr-load-more');
 	var loadMoreBtn = document.getElementById('wr-load-more-btn');
 	var feed = document.getElementById('wr-articles-feed');
+	var loadMoreStatus = document.getElementById('wr-load-more-status');
 
 	if (loadMoreBtn && loadMoreWrap && feed) {
 		loadMoreBtn.addEventListener('click', function () {
@@ -94,13 +95,18 @@
 						if (!result.data.hasMore) {
 							loadMoreBtn.disabled = true;
 							loadMoreWrap.classList.add('wr-load-more--inactive');
+							if (loadMoreStatus) { loadMoreStatus.textContent = 'All articles loaded.'; }
+						} else if (loadMoreStatus) {
+							loadMoreStatus.textContent = 'More articles loaded.';
 						}
 					} else {
 						loadMoreBtn.disabled = true;
+						if (loadMoreStatus) { loadMoreStatus.textContent = 'No more articles available.'; }
 					}
 				})
 				.catch(function () {
 					loadMoreBtn.disabled = false;
+					if (loadMoreStatus) { loadMoreStatus.textContent = 'Could not load more articles. Please try again.'; }
 				})
 				.finally(function () {
 					loadMoreWrap.classList.remove('is-loading');
@@ -146,6 +152,25 @@
 				});
 		});
 	}
+
+	// Copy-link sharing control.
+	var copyButtons = document.querySelectorAll('.wr-share-copy');
+	copyButtons.forEach(function (button) {
+		button.addEventListener('click', function () {
+			var url = button.getAttribute('data-copy-url') || window.location.href;
+			var status = button.parentElement.querySelector('.wr-single__share-status');
+			var done = function () {
+				if (status) { status.textContent = 'Link copied'; }
+			};
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(url).then(done).catch(function () {
+					if (status) { status.textContent = 'Copy the address bar link'; }
+				});
+			} else if (status) {
+				status.textContent = 'Copy the address bar link';
+			}
+		});
+	});
 
 	// Collapsible comments section toggle.
 	var comments = document.querySelector('.wr-comments');

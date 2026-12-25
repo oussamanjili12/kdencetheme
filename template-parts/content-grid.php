@@ -2,7 +2,7 @@
 /**
  * Single tutorial card in the "Latest Tutorials" three-column feed.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

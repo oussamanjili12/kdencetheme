@@ -2,7 +2,7 @@
 /**
  * Template helpers and demo fallback data.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,28 +38,178 @@ if ( ! function_exists( 'kdence_asset' ) ) {
 	}
 }
 
+if ( ! function_exists( 'kdence_site_name' ) ) {
+	/**
+	 * Site name from WordPress Site Identity, with a brand fallback.
+	 *
+	 * @return string
+	 */
+	function kdence_site_name() {
+		$name = get_bloginfo( 'name' );
+		return $name ? $name : 'FixGeekGuide';
+	}
+}
+
 if ( ! function_exists( 'kdence_logo' ) ) {
 	/**
-	 * Render the site logo (custom logo or bundled Windows Report wordmark).
+	 * Render the site branding from Site Identity (custom logo or site title).
 	 *
 	 * @param bool $footer Whether this is the footer (light-on-dark) variant.
 	 */
 	function kdence_logo( $footer = false ) {
-		if ( has_custom_logo() && ! $footer ) {
-			the_custom_logo();
+		if ( has_custom_logo() ) {
+			$logo_id = get_theme_mod( 'custom_logo' );
+			$logo    = wp_get_attachment_image( $logo_id, 'full', false, array(
+				'class'    => 'wr-logo-img' . ( $footer ? ' wr-logo-img--footer' : '' ),
+				'alt'      => kdence_site_name(),
+				'decoding' => 'async',
+			) );
+			if ( $logo ) {
+				echo $logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				return;
+			}
+		}
+
+		$name = kdence_site_name();
+		if ( 0 === stripos( $name, 'fixgeekguide' ) ) {
+			printf(
+				'<span class="wr-wordmark%s"><span class="wr-wordmark__lead">Fix</span>%s</span>',
+				$footer ? ' wr-wordmark--footer' : '',
+				esc_html( substr( $name, 3 ) )
+			);
 			return;
 		}
-		$src  = kdence_asset( $footer ? 'images/logo-footer.png' : 'images/logo.png' );
-		$alt  = get_bloginfo( 'name' );
-		$size = $footer ? 'width="144" height="24"' : 'width="144" height="24"';
+
 		printf(
-			'<img class="wr-logo-img" src="%s" alt="%s" %s>',
-			esc_url( $src ),
-			esc_attr( $alt ),
-			$size // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			'<span class="wr-wordmark%s">%s</span>',
+			$footer ? ' wr-wordmark--footer' : '',
+			esc_html( $name )
 		);
 	}
 }
+
+if ( ! function_exists( 'kdence_social_meta' ) ) {
+	/**
+	 * Output brand-aware Open Graph tags and a default favicon.
+	 */
+	function kdence_social_meta() {
+		if ( ! has_site_icon() ) {
+			echo '<link rel="icon" href="' . esc_url( kdence_asset( 'images/favicon.png' ) ) . '" sizes="32x32">';
+		}
+
+		$site        = kdence_site_name();
+		$description = get_bloginfo( 'description' );
+		$image       = kdence_asset( 'images/social-share.png' );
+		$url         = home_url( '/' );
+		$title       = $site . ( $description ? ' – ' . $description : '' );
+
+		if ( is_singular() ) {
+			$title = get_the_title();
+			$url   = get_permalink();
+			if ( has_post_thumbnail() ) {
+				$src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'kdence-discover' );
+				if ( $src ) {
+					$image = $src[0];
+				}
+			}
+		}
+
+		echo '<meta property="og:site_name" content="' . esc_attr( $site ) . '">' . "\n";
+		echo '<meta property="og:type" content="' . ( is_singular() ? 'article' : 'website' ) . '">' . "\n";
+		echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
+		echo '<meta property="og:description" content="' . esc_attr( $description ? $description : $site ) . '">' . "\n";
+		echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n";
+		echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+	}
+}
+add_action( 'wp_head', 'kdence_social_meta' );
+
+if ( ! function_exists( 'kdence_breadcrumbs' ) ) {
+	/**
+	 * Render accessible breadcrumbs on single posts and pages.
+	 */
+	function kdence_breadcrumbs() {
+		if ( is_front_page() || ! is_singular() ) {
+			return;
+		}
+		echo '<nav class="wr-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'kdencetheme' ) . '"><ol>';
+		echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'kdencetheme' ) . '</a></li>';
+		$categories = get_the_category();
+		if ( ! empty( $categories ) ) {
+			echo '<li><a href="' . esc_url( get_category_link( $categories[0]->term_id ) ) . '">' . esc_html( kdence_badge_label( $categories[0]->name ) ) . '</a></li>';
+		}
+		echo '<li aria-current="page">' . esc_html( get_the_title() ) . '</li>';
+		echo '</ol></nav>';
+	}
+}
+
+if ( ! function_exists( 'kdence_hero_excluded_ids' ) ) {
+	/**
+	 * IDs used by the hero so the article feed never duplicates them in the first view.
+	 *
+	 * @return int[]
+	 */
+	function kdence_hero_excluded_ids() {
+		if ( ! wp_count_posts( 'post' )->publish ) {
+			return array();
+		}
+		$args = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => 5,
+			'ignore_sticky_posts' => true,
+			'fields'              => 'ids',
+		);
+		$ids = get_posts( array_merge( $args, array(
+			'meta_key' => '_kdence_featured_slot', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'orderby'  => 'meta_value',
+			'order'    => 'ASC',
+		) ) );
+		if ( count( $ids ) < 5 ) {
+			$ids = get_posts( $args );
+		}
+		return array_map( 'absint', $ids );
+	}
+}
+
+if ( ! function_exists( 'kdence_content_enhancements' ) ) {
+	/**
+	 * Add heading IDs and an automatic table of contents to longer single articles.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	function kdence_content_enhancements( $content ) {
+		if ( ! is_singular( 'post' ) || is_admin() || ! has_shortcode( $content, 'toc' ) && false === strpos( $content, '<h2' ) ) {
+			return $content;
+		}
+
+		$headings = array();
+		$content  = preg_replace_callback( '/<h([23])([^>]*)>(.*?)<\/h\1>/is', function ( $match ) use ( &$headings ) {
+			$text = trim( wp_strip_all_tags( $match[3] ) );
+			$slug = sanitize_title( $text );
+			if ( ! $slug ) {
+				return $match[0];
+			}
+			$id         = 'section-' . $slug;
+			$headings[] = array( 'level' => (int) $match[1], 'title' => $text, 'id' => $id );
+			return '<h' . $match[1] . $match[2] . ' id="' . esc_attr( $id ) . '">' . $match[3] . '</h' . $match[1] . '>';
+		}, $content );
+
+		if ( count( $headings ) < 2 ) {
+			return $content;
+		}
+
+		$toc = '<nav class="wr-toc" aria-label="' . esc_attr__( 'Table of contents', 'kdencetheme' ) . '"><h2 class="wr-toc__title">' . esc_html__( 'In this article', 'kdencetheme' ) . '</h2><ol class="wr-toc__list">';
+		foreach ( $headings as $heading ) {
+			$toc .= '<li class="wr-toc__item wr-toc__item--h' . $heading['level'] . '"><a href="#' . esc_attr( $heading['id'] ) . '">' . esc_html( $heading['title'] ) . '</a></li>';
+		}
+		$toc .= '</ol></nav>';
+
+		return $toc . $content;
+	}
+}
+add_filter( 'the_content', 'kdence_content_enhancements', 9 );
 
 if ( ! function_exists( 'kdence_badge' ) ) {
 	/**
@@ -304,7 +454,7 @@ if ( ! function_exists( 'kdence_footer_columns' ) ) {
 			'footer-about'      => array(
 				'title' => __( 'ABOUT', 'kdencetheme' ),
 				'links' => array(
-					__( 'About Windows Report', 'kdencetheme' ) => home_url( '/about/' ),
+					__( 'About FixGeekGuide', 'kdencetheme' ) => home_url( '/about/' ),
 					__( 'Contact Us', 'kdencetheme' )           => home_url( '/contact/' ),
 					__( 'Tip Us', 'kdencetheme' )               => home_url( '/tip-us/' ),
 				),
@@ -348,9 +498,28 @@ if ( ! function_exists( 'kdence_social_links' ) ) {
 	 */
 	function kdence_social_links() {
 		return array(
-			'facebook' => kdence_option( 'kdence_facebook_url', 'https://www.facebook.com/WindowsReport' ),
-			'x'        => kdence_option( 'kdence_x_url', 'https://x.com/windowsreport' ),
-			'youtube'  => kdence_option( 'kdence_youtube_url', 'https://www.youtube.com/@WindowsReport' ),
+			'facebook' => kdence_option( 'kdence_facebook_url', 'https://www.facebook.com/FixGeekGuide' ),
+			'x'        => kdence_option( 'kdence_x_url', 'https://x.com/FixGeekGuide' ),
+			'youtube'  => kdence_option( 'kdence_youtube_url', 'https://www.youtube.com/@FixGeekGuide' ),
+		);
+	}
+}
+
+if ( ! function_exists( 'kdence_follow_links' ) ) {
+	/**
+	 * Centralized follow / social links used by the hero, newsletter and follow box.
+	 *
+	 * @return array
+	 */
+	function kdence_follow_links() {
+		return array(
+			'google_news' => kdence_option( 'kdence_google_news_url', 'https://news.google.com/publications/CAAqBwgKMIiak-wswAqEAw' ),
+			'youtube'     => kdence_option( 'kdence_youtube_url', 'https://www.youtube.com/@FixGeekGuide' ),
+			'x'           => kdence_option( 'kdence_x_url', 'https://x.com/FixGeekGuide' ),
+			'facebook'    => kdence_option( 'kdence_facebook_url', 'https://www.facebook.com/FixGeekGuide' ),
+			'telegram'    => kdence_option( 'kdence_telegram_url', 'https://t.me/FixGeekGuide' ),
+			'instagram'   => kdence_option( 'kdence_instagram_url', 'https://www.instagram.com/fixgeekguide/' ),
+			'tiktok'      => kdence_option( 'kdence_tiktok_url', 'https://www.tiktok.com/@fixgeekguide' ),
 		);
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Site header.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,9 +28,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<button class="wr-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#wrOffcanvas" aria-controls="wrOffcanvas" aria-label="<?php esc_attr_e( 'Open menu', 'kdencetheme' ); ?>">
 					<i class="bi bi-list" aria-hidden="true"></i>
 				</button>
-				<a class="wr-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<a class="wr-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
 					<?php kdence_logo(); ?>
 				</a>
+
+				<nav class="wr-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
+					<?php
+					if ( has_nav_menu( 'primary' ) ) {
+						wp_nav_menu( array(
+							'theme_location' => 'primary',
+							'container'      => false,
+							'menu_class'     => 'menu list-unstyled mb-0 d-flex flex-wrap align-items-center',
+							'depth'          => 1,
+						) );
+					} else {
+						wp_list_categories( array(
+							'title_li' => '',
+							'number'   => 5,
+							'walker'   => '',
+						) );
+					}
+					?>
+				</nav>
 			</div>
 
 			<div class="wr-header-actions">
@@ -61,14 +80,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="offcanvas-body">
 		<nav class="wr-offcanvas-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
 			<?php
-			if ( has_nav_menu( 'primary' ) ) {
+			if ( has_nav_menu( 'secondary' ) ) {
 				wp_nav_menu( array(
-					'theme_location' => 'primary',
+					'theme_location' => 'secondary',
 					'container'      => false,
 					'menu_class'     => 'wr-offcanvas-menu list-unstyled mb-0',
 					'depth'          => 2,
 				) );
 			} else {
+				?>
+				<ul class="wr-offcanvas-menu list-unstyled mb-0">
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'kdencetheme' ); ?></a></li>
+				</ul>
+				<?php
 				wp_list_categories( array(
 					'title_li' => '',
 					'number'   => 12,

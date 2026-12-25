@@ -2,7 +2,7 @@
 /**
  * Main blog / fallback template.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

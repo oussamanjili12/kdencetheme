@@ -2,7 +2,7 @@
 /**
  * Homepage template: hero grid, subscribe bar, "Latest Tutorials" card feed.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,10 +50,12 @@ get_template_part( 'template-parts/subscribe-bar' );
 				$has_more = false;
 				$offset   = count( $articles );
 			else :
+				$excluded = kdence_hero_excluded_ids();
 				$query = new WP_Query( array(
 					'post_type'           => 'post',
 					'post_status'         => 'publish',
 					'posts_per_page'      => $posts_per_page,
+					'post__not_in'        => $excluded,
 					'ignore_sticky_posts' => true,
 					'no_found_rows'       => true,
 				) );
@@ -72,17 +74,23 @@ get_template_part( 'template-parts/subscribe-bar' );
 				}
 				wp_reset_postdata();
 
-				$has_more = ( wp_count_posts( 'post' )->publish > $query->post_count );
-				$offset   = $query->post_count;
+				$available = max( 0, wp_count_posts( 'post' )->publish - count( $excluded ) );
+				$has_more  = ( $available > $query->post_count );
+				$offset    = $query->post_count;
 			endif;
 			?>
 		</div>
+
+		<p id="wr-load-more-status" class="screen-reader-text" role="status" aria-live="polite"></p>
 
 		<div class="wr-load-more<?php echo $has_more ? '' : ' wr-load-more--inactive'; ?>">
 			<button id="wr-load-more-btn" class="btn wr-load-more__btn" type="button" data-offset="<?php echo esc_attr( $offset ); ?>">
 				<span class="wr-load-more__label"><?php esc_html_e( 'Load more', 'kdencetheme' ); ?></span>
 				<i class="bi bi-chevron-down" aria-hidden="true"></i>
 			</button>
+			<noscript>
+				<p class="wr-load-more__fallback"><a class="btn wr-load-more__btn" href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ? get_post_type_archive_link( 'post' ) : home_url( '/' ) ); ?>"><?php esc_html_e( 'View all articles', 'kdencetheme' ); ?></a></p>
+			</noscript>
 		</div>
 	</div>
 </section>

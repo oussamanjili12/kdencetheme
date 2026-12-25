@@ -1,8 +1,8 @@
 <?php
 /**
- * Author biography box shown above the "Keep up with Softonic" box and comments.
+ * Author biography box shown above the follow box and comments.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,7 +2,7 @@
 /**
  * Single post sidebar search box + "Latest News" list (displayed above the ad).
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,7 +36,7 @@ $demo_news = isset( $demo_news['latest_news'] ) ? $demo_news['latest_news'] : ar
 <section class="wr-latest-news">
 	<div class="wr-latest-news__header">
 		<h2 class="wr-latest-news__title"><?php esc_html_e( 'LATEST NEWS', 'kdencetheme' ); ?></h2>
-		<a class="btn wr-latest-news__google" href="https://news.google.com/publications/CAAqBwgKMIiak-wswAqEAw" target="_blank" rel="noopener noreferrer">
+		<a class="btn wr-latest-news__google" href="<?php echo esc_url( kdence_option( 'kdence_google_news_url', 'https://news.google.com/publications/CAAqBwgKMIiak-wswAqEAw' ) ); ?>" target="_blank" rel="noopener noreferrer">
 			<img src="<?php echo esc_url( kdence_asset( 'images/google-g.png' ) ); ?>" alt="" width="24" height="24">
 			<span><?php esc_html_e( 'Add to favorites', 'kdencetheme' ); ?></span>
 		</a>

@@ -2,7 +2,7 @@
 /**
  * Theme setup: supports, image sizes and menus.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -46,7 +46,8 @@ if ( ! function_exists( 'kdence_setup' ) ) {
 		add_image_size( 'kdence-discover', 369, 207, true );
 
 		register_nav_menus( array(
-			'primary'      => __( 'Primary Menu (Offcanvas)', 'kdencetheme' ),
+			'primary'      => __( 'Primary Menu (Desktop)', 'kdencetheme' ),
+			'secondary'    => __( 'Secondary Menu (Offcanvas)', 'kdencetheme' ),
 			'footer-about' => __( 'Footer: About', 'kdencetheme' ),
 			'footer-editorial' => __( 'Footer: Editorial', 'kdencetheme' ),
 			'footer-categories' => __( 'Footer: Popular Categories', 'kdencetheme' ),

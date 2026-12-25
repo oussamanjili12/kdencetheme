@@ -2,7 +2,7 @@
 /**
  * Single post main column: featured image and article body.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,7 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'wr-single' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
-		<div class="wr-single__image"><?php the_post_thumbnail( 'kdence-hero', array( 'class' => 'img-fluid' ) ); ?></div>
+		<?php $caption = get_the_post_thumbnail_caption(); ?>
+		<figure class="wr-single__image">
+			<?php the_post_thumbnail( 'kdence-hero', array( 'class' => 'img-fluid' ) ); ?>
+			<?php if ( $caption ) : ?>
+				<figcaption class="wr-single__caption"><?php echo esc_html( $caption ); ?></figcaption>
+			<?php endif; ?>
+		</figure>
 	<?php endif; ?>
 
 	<div class="wr-single__content">

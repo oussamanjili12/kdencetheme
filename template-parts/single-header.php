@@ -2,7 +2,7 @@
 /**
  * Full-width single post header: category back-link, headline and byline.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,6 +29,8 @@ $minutes        = max( 1, (int) ceil( $words / $speed ) );
 $badge_label    = $badge_override ? $badge_override : ( $category ? kdence_badge_label( $category->name ) : __( 'NEWS', 'kdencetheme' ) );
 ?>
 <header class="wr-single__header">
+	<?php kdence_breadcrumbs(); ?>
+
 	<?php if ( $category ) : ?>
 		<a class="wr-single__category" href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
 			<i class="bi bi-arrow-left" aria-hidden="true"></i>
@@ -100,5 +102,13 @@ $badge_label    = $badge_override ? $badge_override : ( $category ? kdence_badge
 				</span>
 			<?php endif; ?>
 		</div>
+	</div>
+
+	<div class="wr-single__share">
+		<span class="wr-single__share-label"><?php esc_html_e( 'Share:', 'kdencetheme' ); ?></span>
+		<a class="btn wr-single__share-btn" href="<?php echo esc_url( 'https://x.com/intent/tweet?url=' . rawurlencode( get_permalink() ) . '&text=' . rawurlencode( get_the_title() ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on X', 'kdencetheme' ); ?>"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+		<a class="btn wr-single__share-btn" href="<?php echo esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( get_permalink() ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Facebook', 'kdencetheme' ); ?>"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+		<button type="button" class="btn wr-single__share-btn wr-share-copy" data-copy-url="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php esc_attr_e( 'Copy article link', 'kdencetheme' ); ?>"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+		<span class="wr-single__share-status" role="status" aria-live="polite"></span>
 	</div>
 </header>

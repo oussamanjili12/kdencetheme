@@ -2,7 +2,7 @@
 /**
  * Site footer.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="wr-container">
 		<div class="wr-footer-top">
 			<div class="wr-footer-brand">
-				<a class="wr-footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<a class="wr-footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
 					<?php kdence_logo( true ); ?>
 				</a>
-				<p class="wr-footer-tagline"><?php echo esc_html( kdence_option( 'kdence_footer_tagline', 'Your go-to source for PC tutorials.' ) ); ?></p>
+				<p class="wr-footer-tagline"><?php echo esc_html( kdence_option( 'kdence_footer_tagline', 'Practical fixes, tutorials, and tech guides.' ) ); ?></p>
 				<div class="wr-social-links">
 					<?php
 					$socials = kdence_social_links();
@@ -64,7 +64,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="wr-footer-bottom">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( kdence_option( 'kdence_copyright', 'Windows Report. Independent tech publication.' ) ); ?></p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( kdence_option( 'kdence_copyright', 'FixGeekGuide. Independent tech guides.' ) ); ?></p>
 		</div>
 	</div>
 

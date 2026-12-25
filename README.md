@@ -1,25 +1,28 @@
-# Windows Report WordPress Theme (`kdencetheme`)
+# FixGeekGuide WordPress Theme (`kdencetheme`)
 
-A WordPress theme recreation of the Windows Report homepage, built with **Bootstrap 5.3.3** from [twbs/bootstrap](https://github.com/twbs/bootstrap).
+A fast, responsive WordPress tech news and tutorial theme for **FixGeekGuide.com**, built with **Bootstrap 5.3.3** from [twbs/bootstrap](https://github.com/twbs/bootstrap) and a shared design system defined in `theme.json` and `assets/css/theme.css`.
 
 ## Features
 
-- **Header**: hamburger offcanvas menu (Bootstrap Offcanvas), custom Windows Report wordmark, search collapse panel, and dark-mode toggle.
-- **Hero grid**: 16:9 lead feature story with category badge, bold headline and date, plus a sidebar with a "Subscribe on YouTube" button, YouTube retired badge and four related article links; spaced below the header over a soft mint/lavender gradient.
-- **Subscribe & Google News bar**: newsletter form (configurable provider URL or built-in AJAX endpoint), privacy consent checkbox, and Google News follow buttons.
-- **"Latest Tutorials" feed**: responsive three-column Bootstrap card grid with 16:9 thumbnails, 2-line bold titles, dates, and AJAX "Load more" pagination.
-- **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), and copyright bar.
-- **Single post layout**: 1024px content width with a full-width category/headline/byline header, then a two-column Bootstrap row with the featured image + article body on the left and a sidebar on the right containing a search box, "LATEST NEWS" with Google News favorite button, and a widgetizable advertisement (default Opera promo, toggleable in the Customizer). An 8-card, 4-column borderless "Discover more" grid appears after the comments section.
-- **WordPress ready**: custom logo, customizer options, featured images (`kdence-hero`, `kdence-hero-side`, `kdence-card`, `kdence-tutorial`), single/post/archive/search/404 templates, Translation-ready, and a one-click demo content importer.
-- **Bootstrap Icons**: every UI icon (menu, search, dark mode, envelope, Google, social, chevrons) uses the Bootstrap Icons webfont (`bi bi-*`) from [icons.getbootstrap.com](https://icons.getbootstrap.com/icons/fonts/), bundled in `assets/vendor/bootstrap-icons/`.
+- **Branding from Site Identity**: site title, custom logo, site icon, and tagline drive the header, footer, mobile menu, browser title, social-sharing meta, and follow modules. No old-brand hard-coding.
+- **Palette with clear roles**: `#00A1F1` accents/icons, `#0078B8` accessible blue buttons and links, `#7CBB00` success, `#FFBB00` highlights (dark text), `#F65314` warnings, plus `#17212B` ink, `#62717F` muted text, `#F5F8FB` surfaces, and `#E2E8EF` borders.
+- **Header**: desktop primary navigation plus a Bootstrap Offcanvas menu for secondary links, accessible search collapse panel, and a working dark-mode toggle.
+- **Hero grid**: predictable 16:9 lead story with a readable dark gradient overlay, blue YouTube subscribe button, and four compact related stories; the hero posts are excluded from the Latest grid to avoid duplicates in the first view.
+- **Subscribe & Google News**: primary email subscribe form with privacy consent and a secondary Google News follow link.
+- **"Latest Tutorials" feed**: responsive 3 / 2 / 1-column Bootstrap card grid with 16:9 `object-fit: cover` thumbnails, consistent spacing, AJAX "Load more" with an `aria-live` status region, and a `<noscript>` pagination fallback.
+- **Single-post reading layout**: breadcrumbs, category/title, author + verified badge + reading time + publish date + share controls, featured image with caption, automatic table of contents, 17px/1.75 body typography with callouts/code/table styles, a 300px secondary sidebar (search, "LATEST NEWS", labeled ad), author box, "Keep up with [Site Name]" follow box, comments, and an 8-card "Discover more" grid.
+- **Accessibility & performance**: skip link, visible `:focus-visible` styles, 44px minimum icon controls, `prefers-reduced-motion` support, explicit image dimensions/aspect ratios, `fetchpriority="high"` on the hero image, and lazy-loaded below-fold images.
+- **WordPress ready**: `theme.json` global styles, custom logo, customizer options, widgetized single sidebar, `kdence-hero` / `kdence-tutorial` / `kdence-discover` image sizes, translation-ready, and a one-click demo content importer.
+- **Bootstrap Icons**: every UI icon uses the Bootstrap Icons webfont (`bi bi-*`) from [icons.getbootstrap.com](https://icons.getbootstrap.com/icons/fonts/), bundled in `assets/vendor/bootstrap-icons/`.
 - **Zero external runtime dependencies**: Bootstrap CSS/JS, Bootstrap Icons, and Inter webfonts are bundled locally in `assets/`.
 
 ## Installation
 
 1. Upload `kdencetheme.zip` via **Appearance → Themes → Add New → Upload Theme**, or copy this folder into `wp-content/themes/kdencetheme/`.
-2. Activate **Windows Report** in WordPress.
-3. *(Optional)* Go to **Appearance → Demo Content → Import Demo Content** to create the 13 sample articles with their featured images, so a fresh site matches the reference screenshot exactly. Without importing, the homepage renders the bundled demo layout until you publish your first post.
-4. Customize via **Appearance → Customize → Windows Report Options** (newsletter URL, Google News URL, footer text, social links, initial article count) and assign menus under **Appearance → Menus**.
+2. Activate **FixGeekGuide** in WordPress.
+3. Set your site name, tagline, logo, and site icon under **Appearance → Customize → Site Identity**.
+4. *(Optional)* Go to **Appearance → Demo Content → Import Demo Content** to seed sample articles and featured images.
+5. Customize URLs and article settings under **Appearance → Customize → FixGeekGuide Options** and **Single Post Byline**, and assign menus under **Appearance → Menus**.
 
 ## Bootstrap integration
 
@@ -29,11 +32,11 @@ Bootstrap 5.3.3 dist files are vendored in `assets/vendor/bootstrap/`:
 - `bootstrap.bundle.min.js` — loaded in the footer (provides Offcanvas, Collapse, etc.).
 - `../bootstrap-icons/bootstrap-icons.min.css` + `fonts/` — Bootstrap Icons 1.13.2 webfont, enqueued as `bootstrap-icons`.
 
-The theme uses Bootstrap's grid (`container`, `row`, `col-sm-6`, `offcanvas`, `collapse`, `list-unstyled`) and custom CSS in `assets/css/theme.css` for pixel-level fidelity to the Windows Report design. To update Bootstrap, replace the two dist files and update `KDENCE_BOOTSTRAP_VERSION` in `functions.php`.
+Shared design tokens live in `theme.json` and `:root` of `assets/css/theme.css`; to update Bootstrap, replace the dist files and update `KDENCE_BOOTSTRAP_VERSION` in `functions.php`.
 
 ## Static preview
 
-Open `preview/index.html` (or serve the repository root with `python3 -m http.server`) to view a static HTML preview of the homepage that mirrors `front-page.php` and uses the bundled demo images.
+Open `preview/index.html` (or serve the repository root with `python3 -m http.server`) for a static HTML preview of the homepage.
 
 ## License
 

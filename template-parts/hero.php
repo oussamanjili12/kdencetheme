@@ -2,7 +2,7 @@
 /**
  * Featured hero: large 16:9 lead story + YouTube subscribe / related stories sidebar.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $demo_mode = ! wp_count_posts( 'post' )->publish;
-$youtube   = kdence_option( 'kdence_youtube_url', 'https://www.youtube.com/@WindowsReport' );
+$follow    = kdence_follow_links();
+$youtube   = $follow['youtube'];
 
 if ( $demo_mode ) {
 	$demo        = kdence_demo_data();
@@ -62,7 +63,7 @@ if ( $demo_mode ) {
 	<div class="wr-container">
 		<div class="wr-hero-grid">
 			<article class="wr-hero-feature">
-				<img class="wr-hero-feature__image" src="<?php echo esc_url( $main['image_url'] ); ?>" alt="" loading="eager">
+				<img class="wr-hero-feature__image" src="<?php echo esc_url( $main['image_url'] ); ?>" alt="" width="1100" height="618" loading="eager" fetchpriority="high" decoding="async">
 				<div class="wr-hero-feature__overlay">
 					<span class="wr-hero-feature__badge"><?php echo esc_html( $main['badge'] ); ?></span>
 					<h1 class="wr-hero-feature__title"><a href="<?php echo esc_url( $main['url'] ); ?>"><?php echo esc_html( $main['title'] ); ?></a></h1>
@@ -73,12 +74,9 @@ if ( $demo_mode ) {
 
 			<aside class="wr-hero-sidebar">
 				<a class="btn wr-yt-subscribe" href="<?php echo esc_url( $youtube ); ?>" target="_blank" rel="noopener noreferrer">
+					<i class="bi bi-youtube" aria-hidden="true"></i>
 					<?php esc_html_e( 'Subscribe on YouTube', 'kdencetheme' ); ?>
 				</a>
-				<div class="wr-yt-badge" aria-label="<?php esc_attr_e( 'YouTube retired badge', 'kdencetheme' ); ?>">
-					<span class="wr-yt-badge__brand"><i class="bi bi-youtube" aria-hidden="true"></i> <?php esc_html_e( 'YOUTUBE', 'kdencetheme' ); ?></span>
-					<span class="wr-yt-badge__label"><?php esc_html_e( 'RETIRED BADGE', 'kdencetheme' ); ?></span>
-				</div>
 
 				<ul class="wr-hero-links list-unstyled mb-0">
 					<?php foreach ( $sidebar as $item ) : ?>

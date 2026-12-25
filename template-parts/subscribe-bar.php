@@ -2,7 +2,7 @@
 /**
  * Newsletter subscribe + Google News follow bar.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,8 @@ if ( ! get_theme_mod( 'kdence_show_subscribe', true ) ) {
 }
 
 $privacy_url     = kdence_option( 'kdence_privacy_url', home_url( '/privacy-policy/' ) );
-$google_news_url = kdence_option( 'kdence_google_news_url', 'https://news.google.com/publications/CAAqBwgKMK3BigsQ2L-oAg' );
+$follow          = kdence_follow_links();
+$google_news_url = $follow['google_news'];
 $newsletter_url  = get_theme_mod( 'kdence_newsletter_url', '' );
 $form_action     = $newsletter_url ? $newsletter_url : admin_url( 'admin-post.php' );
 ?>
@@ -53,18 +54,11 @@ $form_action     = $newsletter_url ? $newsletter_url : admin_url( 'admin-post.ph
 			</div>
 
 			<div class="wr-subscribe__right">
-				<h2 class="wr-subscribe__title"><?php esc_html_e( 'Follow on Google News', 'kdencetheme' ); ?></h2>
-				<p class="wr-subscribe__desc"><?php esc_html_e( 'Add as a preferred news source', 'kdencetheme' ); ?></p>
-				<div class="wr-google-buttons">
-					<a class="wr-google-btn" href="<?php echo esc_url( $google_news_url ); ?>" target="_blank" rel="noopener noreferrer">
-						<i class="bi bi-google wr-icon-google" aria-hidden="true"></i>
-						<span><?php esc_html_e( 'Add to favorites', 'kdencetheme' ); ?></span>
-					</a>
-					<a class="wr-google-btn wr-google-btn--follow" href="<?php echo esc_url( $google_news_url ); ?>" target="_blank" rel="noopener noreferrer">
-						<i class="bi bi-newspaper wr-icon-gnews" aria-hidden="true"></i>
-						<span class="wr-google-btn__stack"><small><?php esc_html_e( 'Follow us on', 'kdencetheme' ); ?></small><strong><?php esc_html_e( 'Google News', 'kdencetheme' ); ?></strong></span>
-					</a>
-				</div>
+				<span class="wr-subscribe__secondary-label"><?php esc_html_e( 'Prefer news alerts?', 'kdencetheme' ); ?></span>
+				<a class="btn wr-google-btn" href="<?php echo esc_url( $google_news_url ); ?>" target="_blank" rel="noopener noreferrer">
+					<i class="bi bi-google wr-icon-google" aria-hidden="true"></i>
+					<span><?php esc_html_e( 'Add us on Google News', 'kdencetheme' ); ?></span>
+				</a>
 			</div>
 		</div>
 	</div>

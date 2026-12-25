@@ -2,14 +2,14 @@
 /**
  * Theme functions and definitions.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KDENCE_VERSION', '1.3.0' );
+define( 'KDENCE_VERSION', '1.4.0' );
 define( 'KDENCE_BOOTSTRAP_VERSION', '5.3.3' );
 define( 'KDENCE_BOOTSTRAP_ICONS_VERSION', '1.13.2' );
 

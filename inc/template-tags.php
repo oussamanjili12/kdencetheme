@@ -2,7 +2,7 @@
 /**
  * Small template tags.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

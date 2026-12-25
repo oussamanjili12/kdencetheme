@@ -2,7 +2,7 @@
 /**
  * Single post template: full-width header + featured image/content + sidebar.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

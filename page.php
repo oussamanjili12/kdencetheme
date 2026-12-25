@@ -2,7 +2,7 @@
 /**
  * Static page template.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

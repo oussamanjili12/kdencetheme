@@ -2,7 +2,7 @@
 /**
  * AJAX "Load more" handler for the two-column article feed.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,12 +18,14 @@ if ( ! function_exists( 'kdence_load_more_articles' ) ) {
 
 		$offset        = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0;
 		$posts_per_page = max( 2, absint( get_theme_mod( 'kdence_posts_per_page', 6 ) ) );
+		$excluded      = kdence_hero_excluded_ids();
 
 		$query = new WP_Query( array(
 			'post_type'           => 'post',
 			'post_status'         => 'publish',
 			'posts_per_page'      => $posts_per_page,
 			'offset'              => $offset,
+			'post__not_in'        => $excluded,
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,
 		) );
@@ -42,7 +44,7 @@ if ( ! function_exists( 'kdence_load_more_articles' ) ) {
 		wp_reset_postdata();
 		$html = ob_get_clean();
 
-		$total = wp_count_posts( 'post' )->publish;
+		$total = max( 0, wp_count_posts( 'post' )->publish - count( $excluded ) );
 		$next  = $offset + $query->post_count;
 
 		wp_send_json_success( array(

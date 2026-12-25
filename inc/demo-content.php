@@ -6,7 +6,7 @@
  * WordPress install reproduces the reference homepage while remaining fully
  * editable through the WordPress admin.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -117,7 +117,7 @@ if ( ! function_exists( 'kdence_demo_admin_page' ) ) {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Windows Report Demo Content', 'kdencetheme' ); ?></h1>
+			<h1><?php esc_html_e( 'FixGeekGuide Demo Content', 'kdencetheme' ); ?></h1>
 			<?php if ( $message ) : ?>
 				<div class="notice notice-success"><p><?php echo esc_html( $message ); ?></p></div>
 			<?php endif; ?>

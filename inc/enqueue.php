@@ -2,7 +2,7 @@
 /**
  * Script and stylesheet enqueuing (Bootstrap 5.3.3 from twbs/bootstrap).
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

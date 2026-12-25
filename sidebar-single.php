@@ -2,7 +2,7 @@
 /**
  * Single post sidebar: widget area + default Opera advertisement.
  *
- * @package WindowsReport
+ * @package FixGeekGuide
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
