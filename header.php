@@ -31,27 +31,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a class="wr-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
 					<?php kdence_logo(); ?>
 				</a>
-
-				<nav class="wr-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
-					<?php
-					if ( has_nav_menu( 'primary' ) ) {
-						wp_nav_menu( array(
-							'theme_location' => 'primary',
-							'container'      => false,
-							'menu_class'     => 'menu list-unstyled mb-0',
-							'depth'          => 3,
-						) );
-					} else {
-						echo '<ul class="wr-primary-nav__list list-unstyled mb-0">';
-						wp_list_categories( array(
-							'title_li' => '',
-							'number'   => 5,
-						) );
-						echo '</ul>';
-					}
-					?>
-				</nav>
 			</div>
+
+			<nav class="wr-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
+				<?php
+				if ( has_nav_menu( 'primary' ) ) {
+					wp_nav_menu( array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_class'     => 'menu list-unstyled mb-0',
+						'depth'          => 3,
+					) );
+				} else {
+					echo '<ul class="wr-primary-nav__list list-unstyled mb-0">';
+					wp_list_categories( array(
+						'title_li' => '',
+						'number'   => 5,
+					) );
+					echo '</ul>';
+				}
+				?>
+			</nav>
 
 			<div class="wr-header-actions">
 				<button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-expanded="false" aria-controls="wrSearchPanel" aria-label="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
