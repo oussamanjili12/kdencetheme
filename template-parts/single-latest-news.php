@@ -47,14 +47,17 @@ $demo_news = isset( $demo_news['latest_news'] ) ? $demo_news['latest_news'] : ar
 			<?php
 			while ( $latest->have_posts() ) :
 				$latest->the_post();
+				$categories = get_the_category();
+				$label      = ! empty( $categories ) ? kdence_badge_label( $categories[0]->name ) : __( 'NEWS', 'kdencetheme' );
 				?>
 				<a class="wr-latest-news__item" href="<?php the_permalink(); ?>">
 					<?php if ( has_post_thumbnail() ) : ?>
 						<span class="wr-latest-news__thumb"><?php the_post_thumbnail( 'thumbnail', array( 'loading' => 'lazy' ) ); ?></span>
 					<?php endif; ?>
 					<span class="wr-latest-news__body">
+						<span class="wr-latest-news__label"><?php echo esc_html( $label ); ?></span>
 						<span class="wr-latest-news__headline"><?php the_title(); ?></span>
-						<span class="wr-latest-news__time"><?php echo esc_html( human_time_diff( get_the_time( 'U' ), current_time( 'timestamp' ) ) ); ?> <?php esc_html_e( 'ago', 'kdencetheme' ); ?></span>
+						<span class="wr-latest-news__more"><?php esc_html_e( 'Read more', 'kdencetheme' ); ?></span>
 					</span>
 				</a>
 				<?php
@@ -68,11 +71,16 @@ $demo_news = isset( $demo_news['latest_news'] ) ? $demo_news['latest_news'] : ar
 				<a class="wr-latest-news__item" href="<?php echo esc_url( $item['url'] ); ?>">
 					<span class="wr-latest-news__thumb"><img src="<?php echo esc_url( kdence_asset( 'images/demo/' . $item['image'] . '.jpg' ) ); ?>" alt=""></span>
 					<span class="wr-latest-news__body">
+						<span class="wr-latest-news__label"><?php echo esc_html( isset( $item['badge'] ) ? $item['badge'] : 'NEWS' ); ?></span>
 						<span class="wr-latest-news__headline"><?php echo esc_html( $item['title'] ); ?></span>
-						<span class="wr-latest-news__time"><?php echo esc_html( $item['date'] ); ?></span>
+						<span class="wr-latest-news__more"><?php esc_html_e( 'Read more', 'kdencetheme' ); ?></span>
 					</span>
 				</a>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
+
+	<a class="btn wr-latest-news__more-stories" href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ? get_post_type_archive_link( 'post' ) : home_url( '/' ) ); ?>">
+		<?php esc_html_e( 'Read more stories', 'kdencetheme' ); ?>
+	</a>
 </section>

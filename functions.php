@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KDENCE_VERSION', '1.1.5' );
+define( 'KDENCE_VERSION', '1.1.6' );
 define( 'KDENCE_BOOTSTRAP_VERSION', '5.3.3' );
 define( 'KDENCE_BOOTSTRAP_ICONS_VERSION', '1.13.2' );
 
