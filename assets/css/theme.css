@@ -255,16 +255,23 @@ body.dark-mode .site-header {
 	display: none;
 	align-items: center;
 	min-width: 0;
-	margin-left: 16px;
+	margin-left: 10px;
 }
 
 .wr-primary-nav ul,
-.wr-primary-nav ul.children,
-.wr-primary-nav li {
+.wr-primary-nav ul.children {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: center;
-	gap: 28px;
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	list-style-type: none;
+}
+
+.wr-primary-nav li {
+	display: block;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -281,10 +288,13 @@ body.dark-mode .site-header {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
+	padding: 0 2px;
 	white-space: nowrap;
 	color: var(--wr-ink);
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0;
 	transition: color 0.15s ease;
 }
 
