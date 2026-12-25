@@ -172,6 +172,30 @@
 		});
 	});
 
+	// Keyboard / touch support for desktop nav dropdowns.
+	var navParents = document.querySelectorAll('.wr-primary-nav .menu-item-has-children, .wr-primary-nav .cat-item:has(> ul.children)');
+	navParents.forEach(function (parent) {
+		var trigger = parent.querySelector(':scope > a');
+		if (!trigger) { return; }
+		trigger.setAttribute('aria-expanded', 'false');
+		trigger.addEventListener('click', function (event) {
+			var otherOpen = document.querySelector('.wr-primary-nav .is-open');
+			if (otherOpen && otherOpen !== parent) { otherOpen.classList.remove('is-open'); }
+			var open = parent.classList.toggle('is-open');
+			trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (open) { event.preventDefault(); }
+		});
+	});
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape') {
+			document.querySelectorAll('.wr-primary-nav .is-open').forEach(function (item) {
+				item.classList.remove('is-open');
+				var link = item.querySelector(':scope > a');
+				if (link) { link.setAttribute('aria-expanded', 'false'); }
+			});
+		}
+	});
+
 	// Collapsible comments section toggle.
 	var comments = document.querySelector('.wr-comments');
 	if (comments) {

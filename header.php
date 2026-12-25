@@ -38,8 +38,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 						wp_nav_menu( array(
 							'theme_location' => 'primary',
 							'container'      => false,
-							'menu_class'     => 'menu list-unstyled mb-0 d-flex flex-wrap align-items-center',
-							'depth'          => 1,
+							'menu_class'     => 'menu list-unstyled mb-0',
+							'depth'          => 3,
 						) );
 					} else {
 						echo '<ul class="wr-primary-nav__list list-unstyled mb-0">';
