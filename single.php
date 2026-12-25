@@ -24,11 +24,6 @@ get_header();
 					<?php
 					get_template_part( 'template-parts/content', 'single' );
 
-					the_post_navigation( array(
-						'prev_text' => '<span class="nav-subtitle">&larr; ' . esc_html__( 'Previous article', 'kdencetheme' ) . '</span><span class="nav-title">%title</span>',
-						'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next article', 'kdencetheme' ) . ' &rarr;</span><span class="nav-title">%title</span>',
-					) );
-
 					get_template_part( 'template-parts/single-author-box' );
 					get_template_part( 'template-parts/single-keep-up' );
 
