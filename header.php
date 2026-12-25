@@ -42,11 +42,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 							'depth'          => 1,
 						) );
 					} else {
+						echo '<ul class="wr-primary-nav__list list-unstyled mb-0">';
 						wp_list_categories( array(
 							'title_li' => '',
 							'number'   => 5,
-							'walker'   => '',
 						) );
+						echo '</ul>';
 					}
 					?>
 				</nav>
