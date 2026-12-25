@@ -42,6 +42,7 @@ if ( ! function_exists( 'kdence_setup' ) ) {
 		add_image_size( 'kdence-hero', 992, 603, true );
 		add_image_size( 'kdence-hero-side', 827, 288, true );
 		add_image_size( 'kdence-card', 350, 250, true );
+		add_image_size( 'kdence-tutorial', 440, 248, true );
 
 		register_nav_menus( array(
 			'primary'      => __( 'Primary Menu (Offcanvas)', 'kdencetheme' ),

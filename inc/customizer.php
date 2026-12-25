@@ -23,6 +23,7 @@ if ( ! function_exists( 'kdence_customize_register' ) ) {
 		) );
 
 		$fields = array(
+			'kdence_feed_heading'    => array( 'Latest Tutorials', __( 'Article Feed Heading', 'kdencetheme' ), 'text' ),
 			'kdence_footer_tagline'  => array( 'Your go-to source for PC tutorials.', __( 'Footer Tagline', 'kdencetheme' ), 'textarea' ),
 			'kdence_newsletter_url'  => array( '', __( 'Newsletter Form Action URL', 'kdencetheme' ), 'url' ),
 			'kdence_google_news_url' => array( 'https://news.google.com/publications/CAAqBwgKMK3BigsQ2L-oAg', __( 'Google News Publication URL', 'kdencetheme' ), 'url' ),
@@ -47,15 +48,15 @@ if ( ! function_exists( 'kdence_customize_register' ) ) {
 		}
 
 		$wp_customize->add_setting( 'kdence_posts_per_page', array(
-			'default'           => 10,
+			'default'           => 6,
 			'sanitize_callback' => 'absint',
 		) );
 		$wp_customize->add_control( 'kdence_posts_per_page', array(
 			'label'       => __( 'Initial Articles in Feed', 'kdencetheme' ),
-			'description' => __( 'Number of articles loaded before "Load more" appears.', 'kdencetheme' ),
+			'description' => __( 'Number of tutorial cards loaded before "Load more" appears (multiples of 3 work best).', 'kdencetheme' ),
 			'section'     => 'kdence_theme_options',
 			'type'        => 'number',
-			'input_attrs' => array( 'min' => 2, 'max' => 30 ),
+			'input_attrs' => array( 'min' => 3, 'max' => 30 ),
 		) );
 
 		$wp_customize->add_setting( 'kdence_show_subscribe', array(

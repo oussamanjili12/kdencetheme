@@ -23,23 +23,14 @@ get_header();
 		<?php if ( have_posts() ) : ?>
 			<div id="wr-articles-feed">
 				<?php
-				$count = 0;
+				echo '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 wr-articles-row">';
 				while ( have_posts() ) :
 					the_post();
-					if ( 0 === $count % 2 ) {
-						echo '<div class="row wr-articles-row">';
-					}
-					echo '<div class="col-sm-6 wr-articles-col">';
+					echo '<div class="col wr-articles-col">';
 					get_template_part( 'template-parts/content', 'grid' );
 					echo '</div>';
-					$count++;
-					if ( 0 === $count % 2 ) {
-						echo '</div>';
-					}
 				endwhile;
-				if ( 0 !== $count % 2 ) {
-					echo '</div>';
-				}
+				echo '</div>';
 				?>
 			</div>
 

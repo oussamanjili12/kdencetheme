@@ -84,17 +84,18 @@ if ( ! function_exists( 'kdence_post_meta' ) ) {
 	/**
 	 * Render the author + date meta line of an article.
 	 *
-	 * @param int|null $post_id Optional post ID.
-	 * @param string   $author  Fallback author name (demo mode).
-	 * @param string   $date    Fallback date (demo mode).
+	 * @param int|null $post_id     Optional post ID.
+	 * @param string   $author      Fallback author name (demo mode).
+	 * @param string   $date        Fallback date (demo mode).
+	 * @param bool     $show_author Whether to display the author name.
 	 */
-	function kdence_post_meta( $post_id = null, $author = '', $date = '' ) {
+	function kdence_post_meta( $post_id = null, $author = '', $date = '', $show_author = false ) {
 		if ( $post_id ) {
 			$author = get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) );
-			$date   = get_the_date( 'M j, Y', $post_id );
+			$date   = get_the_date( 'F j, Y', $post_id );
 		}
 		echo '<div class="wr-article__meta">';
-		if ( $author ) {
+		if ( $show_author && $author ) {
 			echo '<span class="wr-article__author">' . esc_html( $author ) . '</span>';
 		}
 		if ( $date ) {
@@ -124,7 +125,7 @@ if ( ! function_exists( 'kdence_demo_data' ) ) {
 	 */
 	function kdence_demo_data() {
 		$author = 'Rishaj Upadhyay';
-		$date   = 'Dec 23, 2026';
+		$date   = 'December 23, 2026';
 
 		return array(
 			'hero' => array(

@@ -7,7 +7,7 @@ A WordPress theme recreation of the Windows Report homepage, built with **Bootst
 - **Header**: hamburger offcanvas menu (Bootstrap Offcanvas), custom Windows Report wordmark, search collapse panel, and dark-mode toggle.
 - **Hero grid**: 1.2fr main featured story + two stacked secondary stories with category badges and gradient overlays.
 - **Subscribe & Google News bar**: newsletter form (configurable provider URL or built-in AJAX endpoint), privacy consent checkbox, and Google News follow buttons.
-- **Two-column article feed**: thumbnails, titles, 2-line excerpts, author/date metadata, dividers, and AJAX "Load more" pagination.
+- **"Latest Tutorials" feed**: responsive three-column Bootstrap card grid with 16:9 thumbnails, 2-line bold titles, dates, and AJAX "Load more" pagination.
 - **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), and copyright bar.
 - **WordPress ready**: custom logo, customizer options, featured images (`kdence-hero`, `kdence-hero-side`, `kdence-card`), single/post/archive/search/404 templates, Translation-ready, and a one-click demo content importer.
 - **Bootstrap Icons**: every UI icon (menu, search, dark mode, envelope, Google, social, chevrons) uses the Bootstrap Icons webfont (`bi bi-*`) from [icons.getbootstrap.com](https://icons.getbootstrap.com/icons/fonts/), bundled in `assets/vendor/bootstrap-icons/`.

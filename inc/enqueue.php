@@ -76,7 +76,7 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 		wp_localize_script( 'kdence-theme', 'kdenceTheme', array(
 			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 			'nonce'          => wp_create_nonce( 'kdence_load_more' ),
-			'postsPerPage'   => absint( get_theme_mod( 'kdence_posts_per_page', 10 ) ),
+			'postsPerPage'   => absint( get_theme_mod( 'kdence_posts_per_page', 6 ) ),
 			'loadMoreLabel'  => __( 'Load more', 'kdencetheme' ),
 			'loadingLabel'   => __( 'Loading&hellip;', 'kdencetheme' ),
 		) );

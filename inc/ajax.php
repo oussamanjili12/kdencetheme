@@ -17,7 +17,7 @@ if ( ! function_exists( 'kdence_load_more_articles' ) ) {
 		check_ajax_referer( 'kdence_load_more', 'nonce' );
 
 		$offset        = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0;
-		$posts_per_page = max( 2, absint( get_theme_mod( 'kdence_posts_per_page', 10 ) ) );
+		$posts_per_page = max( 2, absint( get_theme_mod( 'kdence_posts_per_page', 6 ) ) );
 
 		$query = new WP_Query( array(
 			'post_type'           => 'post',
@@ -30,23 +30,14 @@ if ( ! function_exists( 'kdence_load_more_articles' ) ) {
 
 		ob_start();
 		if ( $query->have_posts() ) {
-			$count = 0;
+			echo '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 wr-articles-row">';
 			while ( $query->have_posts() ) {
 				$query->the_post();
-				if ( 0 === $count % 2 ) {
-					echo '<div class="row wr-articles-row">';
-				}
-				echo '<div class="col-sm-6 wr-articles-col">';
+				echo '<div class="col wr-articles-col">';
 				get_template_part( 'template-parts/content', 'grid' );
 				echo '</div>';
-				$count++;
-				if ( 0 === $count % 2 ) {
-					echo '</div>';
-				}
 			}
-			if ( 0 !== $count % 2 ) {
-				echo '</div>';
-			}
+			echo '</div>';
 		}
 		wp_reset_postdata();
 		$html = ob_get_clean();
