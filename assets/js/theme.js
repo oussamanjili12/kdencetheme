@@ -147,4 +147,16 @@
 		});
 	}
 
+	// Collapsible comments section toggle.
+	var comments = document.querySelector('.wr-comments');
+	if (comments) {
+		var commentToggle = comments.querySelector('.wr-comments__toggle');
+		if (commentToggle) {
+			commentToggle.addEventListener('click', function () {
+				var collapsed = comments.classList.toggle('is-collapsed');
+				commentToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+			});
+		}
+	}
+
 })();
