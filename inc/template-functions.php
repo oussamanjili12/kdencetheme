@@ -169,26 +169,14 @@ if ( ! function_exists( 'kdence_demo_data' ) ) {
 				),
 			),
 			'discover' => array(
-				array(
-					'title' => 'Sony warns PS5 players to check security of their PlayStation accounts as hacking reports pile up',
-					'image' => 'discover-1',
-					'url'   => '#',
-				),
-				array(
-					'title' => 'Microsoft Outlook is reportedly mislabelling important emails as “Promotions,” but this workaround might come in handy',
-					'image' => 'discover-2',
-					'url'   => '#',
-				),
-				array(
-					'title' => '5 new games join Xbox just before Christmas (December 23-24)',
-					'image' => 'discover-3',
-					'url'   => '#',
-				),
-				array(
-					'title' => 'NVIDIA CEO Jensen Huang ends 2026 with an apology to employees: “I let you down”',
-					'image' => 'discover-4',
-					'url'   => '#',
-				),
+				array( 'title' => 'How Towboat Crews Spend Christmas On The Mississippi', 'image' => 'discover-1', 'url' => '#' ),
+				array( 'title' => 'How The Great Lakes Compare To The Mediterranean', 'image' => 'discover-2', 'url' => '#' ),
+				array( 'title' => 'Where Jellyfish Go In The Winter', 'image' => 'discover-3', 'url' => '#' ),
+				array( 'title' => 'Why Lake Superior Has The Clearest Water Of The Great Lakes', 'image' => 'discover-4', 'url' => '#' ),
+				array( 'title' => 'How Much Snowpack The Colorado River Needs To Break The Drought', 'image' => 'discover-5', 'url' => '#' ),
+				array( 'title' => 'How Much Cargo The Mississippi Carries In A Year', 'image' => 'discover-6', 'url' => '#' ),
+				array( 'title' => 'The Cable Ferries Still Pulled Across Rivers', 'image' => 'discover-7', 'url' => '#' ),
+				array( 'title' => 'The River With The Most Alligators Per Mile', 'image' => 'discover-8', 'url' => '#' ),
 			),
 			'hero' => array(
 				array(

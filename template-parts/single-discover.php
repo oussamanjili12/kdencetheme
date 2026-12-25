@@ -1,6 +1,6 @@
 <?php
 /**
- * "Discover more" 4-card recommendation strip shown after the comments section.
+ * "Discover more" 8-card recommendation grid shown after the comments section.
  *
  * @package WindowsReport
  */
@@ -13,7 +13,7 @@ $current_id = get_queried_object_id();
 $discover   = new WP_Query( array(
 	'post_type'           => 'post',
 	'post_status'         => 'publish',
-	'posts_per_page'      => 4,
+	'posts_per_page'      => 8,
 	'post__not_in'        => array( $current_id ),
 	'ignore_sticky_posts' => true,
 	'orderby'             => 'date',
