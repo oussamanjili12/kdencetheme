@@ -32,7 +32,7 @@ $badge_label    = $badge_override ? $badge_override : ( $category ? kdence_badge
 	<?php if ( $category ) : ?>
 		<a class="wr-single__category" href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
 			<i class="bi bi-arrow-left" aria-hidden="true"></i>
-			<?php echo esc_html( $category->name ); ?>
+			<?php echo esc_html( kdence_badge_label( $category->name ) ); ?>
 		</a>
 	<?php endif; ?>
 

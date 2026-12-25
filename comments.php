@@ -40,6 +40,7 @@ $comment_count = get_comments_number();
 				'cancel_reply_link'    => esc_html__( 'Cancel reply', 'kdencetheme' ),
 				'comment_notes_before' => '',
 				'comment_notes_after'  => '',
+				'logged_in_as'         => '',
 				'label_submit'         => esc_html__( 'Post', 'kdencetheme' ),
 				'class_submit'         => 'btn wr-comments__submit',
 				'class_form'           => 'wr-comments__form',

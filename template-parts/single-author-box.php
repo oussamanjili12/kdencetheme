@@ -17,7 +17,7 @@ $current_id  = get_queried_object_id();
 if ( ! $author_bio ) {
 	$author_bio = sprintf(
 		/* translators: %s: author name */
-		esc_html__( '%1$s covers video games and technology: releases, the updates that quietly turn a product into something different, and an industry that rarely announces its moves in advance. %2$s writes for the person who is going to play, not the person who is going to argue: what you can use today, on which platform, and whether it is worth the download. %2$s is part of the editorial team and works daily with AI tools in content production.', 'kdencetheme' ),
+		esc_html__( '%1$s covers technology, tutorials and software: releases, the updates that quietly turn a tool into something different, and an industry that rarely announces its moves in advance. %2$s writes for the person who is going to try it, not the person who is going to argue: what you can use today, on which platform, and whether it is worth the download. %2$s is part of the editorial team and works daily with AI tools in content production.', 'kdencetheme' ),
 		esc_html( $author_name ),
 		esc_html( $author_name )
 	);
@@ -33,7 +33,9 @@ $author_posts = new WP_Query( array(
 ) );
 ?>
 <section class="wr-author-box" aria-labelledby="wr-author-box-name">
-	<div class="wr-author-box__avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></div>
+	<div class="wr-author-box__avatar" aria-hidden="true">
+		<?php echo get_avatar( $author_id, 84, '', $author_name, array( 'class' => 'wr-author-box__avatar-img' ) ); ?>
+	</div>
 	<div class="wr-author-box__content">
 		<h2 class="wr-author-box__name" id="wr-author-box-name"><a href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php echo esc_html( $author_name ); ?></a></h2>
 		<p class="wr-author-box__bio"><?php echo esc_html( $author_bio ); ?></p>
