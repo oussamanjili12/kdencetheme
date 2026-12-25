@@ -925,7 +925,7 @@ body.dark-mode .wr-articles__heading {
 }
 
 /* Single posts: 1024px content area (1054px incl. 15px side padding). */
-body.single .wr-page-content > .wr-container {
+body.single .wr-page-content > .wr-container:not(.wr-container--wide) {
 	max-width: 1054px;
 }
 
@@ -1312,7 +1312,7 @@ body.dark-mode .wr-discover__title span {
 .wr-discover__grid {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 18px;
+	gap: 28px;
 }
 
 .wr-discover__card {
