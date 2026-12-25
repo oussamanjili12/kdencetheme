@@ -41,9 +41,7 @@ if ( $demo_mode ) {
 	$main = array(
 		'title'     => get_the_title( $lead ),
 		'url'       => get_permalink( $lead ),
-		'image_url' => has_post_thumbnail( $lead )
-			? wp_get_attachment_image_url( get_post_thumbnail_id( $lead ), 'kdence-hero' )
-			: kdence_fallback_image( 'hero-featured' ),
+	'image_url' => kdence_hero_image_url( $lead->ID ),
 		'badge'     => kdence_badge_label( $lead->ID ),
 		'date'      => get_the_date( 'F j, Y', $lead ),
 	);
@@ -63,7 +61,7 @@ if ( $demo_mode ) {
 	<div class="wr-container">
 		<div class="wr-hero-grid">
 			<article class="wr-hero-feature">
-				<img class="wr-hero-feature__image" src="<?php echo esc_url( $main['image_url'] ); ?>" alt="" width="1100" height="618" loading="eager" fetchpriority="high" decoding="async">
+				<img class="wr-hero-feature__image" src="<?php echo esc_url( $main['image_url'] ); ?>" alt="" width="1100" height="619" loading="eager" fetchpriority="high" decoding="async">
 				<div class="wr-hero-feature__overlay">
 					<span class="wr-hero-feature__badge"><?php echo esc_html( $main['badge'] ); ?></span>
 					<h1 class="wr-hero-feature__title"><a href="<?php echo esc_url( $main['url'] ); ?>"><?php echo esc_html( $main['title'] ); ?></a></h1>

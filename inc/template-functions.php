@@ -255,6 +255,31 @@ if ( ! function_exists( 'kdence_post_meta' ) ) {
 	}
 }
 
+if ( ! function_exists( 'kdence_hero_image_url' ) ) {
+	/**
+	 * Resolve the best 16:9 hero image for a post: featured image, first content
+	 * image, or the bundled high-resolution fallback photograph.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
+	function kdence_hero_image_url( $post_id ) {
+		if ( has_post_thumbnail( $post_id ) ) {
+			$url = wp_get_attachment_image_url( get_post_thumbnail_id( $post_id ), 'kdence-hero' );
+			if ( $url ) {
+				return $url;
+			}
+		}
+
+		$content = (string) get_post_field( 'post_content', $post_id );
+		if ( preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $content, $match ) ) {
+			return esc_url_raw( $match[1] );
+		}
+
+		return kdence_fallback_image( 'hero-featured' );
+	}
+}
+
 if ( ! function_exists( 'kdence_fallback_image' ) ) {
 	/**
 	 * Bundled demo image URL for a post without a featured image.

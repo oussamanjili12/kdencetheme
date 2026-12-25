@@ -39,7 +39,7 @@ if ( ! function_exists( 'kdence_setup' ) ) {
 		add_theme_support( 'editor-styles' );
 
 		// Featured image sizes matching the reference design (2x assets).
-		add_image_size( 'kdence-hero', 992, 603, true );
+		add_image_size( 'kdence-hero', 1100, 619, true );
 		add_image_size( 'kdence-hero-side', 827, 288, true );
 		add_image_size( 'kdence-card', 350, 250, true );
 		add_image_size( 'kdence-tutorial', 440, 248, true );
