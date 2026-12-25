@@ -983,50 +983,110 @@ body.single .wr-page-content > .wr-container:not(.wr-container--wide) {
 .wr-single__byline {
 	display: flex;
 	align-items: center;
-	gap: 12px;
-	padding: 16px 0;
-	border-top: 1px solid #e0e0e0;
-	border-bottom: 1px solid #e0e0e0;
-	font-size: 14px;
-	color: var(--wr-muted);
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 20px;
+	padding: 0;
+}
+
+.wr-single__byline-author {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
 }
 
 .wr-single__avatar {
-	width: 44px;
-	height: 44px;
+	width: 60px;
+	height: 60px;
 	border-radius: 50%;
 	object-fit: cover;
 	flex: 0 0 auto;
 }
 
-.wr-single__byline-text {
+.wr-single__byline-identity {
+	min-width: 0;
+}
+
+.wr-single__byline-name-row {
 	display: flex;
 	align-items: center;
-	flex-wrap: wrap;
-	gap: 2px 0;
+	gap: 6px;
 }
 
 .wr-single__author {
-	color: var(--wr-dark);
+	color: #1b1d21;
+	font-size: 22px;
 	font-weight: 700;
-	text-transform: uppercase;
-	text-decoration: underline;
-	text-underline-offset: 3px;
-	margin-right: 4px;
+	line-height: 1.25;
+	text-decoration: none;
 }
 
-body.dark-mode .wr-single__author {
+.wr-single__author:hover {
+	color: var(--wr-blue);
+	text-decoration: underline;
+}
+
+.wr-single__verified {
+	color: #00a8f2;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.wr-single__role {
+	color: #6c757d;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.wr-single__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 34px;
+	padding: 5px 16px;
+	background: #00a8f2;
+	border-radius: 6px;
+	color: #ffffff;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.wr-single__badge:hover {
+	background: #008ed0;
 	color: #ffffff;
 }
 
-.wr-single__separator {
-	color: #c5c5c5;
-	margin: 0 10px;
+.wr-single__byline-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 }
 
-.wr-single__date,
-.wr-single__updated {
-	color: #6f7782;
+.wr-single__meta-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #6c757d;
+	font-size: 16px;
+	line-height: 1.35;
+	white-space: nowrap;
+}
+
+.wr-single__meta-row .bi {
+	color: #00a8f2;
+	font-size: 17px;
+}
+
+body.dark-mode .wr-single__author,
+body.dark-mode .wr-single__role {
+	color: #e6e9ed;
+}
+
+body.dark-mode .wr-single__meta-row {
+	color: #9aa3ad;
 }
 
 .wr-single-layout {

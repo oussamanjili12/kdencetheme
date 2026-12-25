@@ -99,6 +99,66 @@ if ( ! function_exists( 'kdence_customize_register' ) ) {
 			'section'     => 'kdence_theme_options',
 			'type'        => 'text',
 		) );
+
+		$wp_customize->add_section( 'kdence_byline_options', array(
+			'title'       => __( 'Single Post Byline', 'kdencetheme' ),
+			'priority'    => 32,
+			'description' => __( 'Customize the author, category badge, reading time and date row on single posts.', 'kdencetheme' ),
+		) );
+
+		$wp_customize->add_setting( 'kdence_byline_author_role', array(
+			'default'           => 'News Editor',
+			'sanitize_callback' => 'sanitize_text_field',
+		) );
+		$wp_customize->add_control( 'kdence_byline_author_role', array(
+			'label'   => __( 'Author Role', 'kdencetheme' ),
+			'section' => 'kdence_byline_options',
+			'type'    => 'text',
+		) );
+
+		$wp_customize->add_setting( 'kdence_byline_badge_text', array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+		) );
+		$wp_customize->add_control( 'kdence_byline_badge_text', array(
+			'label'       => __( 'Badge Text (optional)', 'kdencetheme' ),
+			'description' => __( 'Leave blank to use the post category name.', 'kdencetheme' ),
+			'section'     => 'kdence_byline_options',
+			'type'        => 'text',
+		) );
+
+		$wp_customize->add_setting( 'kdence_byline_reading_speed', array(
+			'default'           => 200,
+			'sanitize_callback' => 'absint',
+		) );
+		$wp_customize->add_control( 'kdence_byline_reading_speed', array(
+			'label'       => __( 'Reading Speed (words per minute)', 'kdencetheme' ),
+			'section'     => 'kdence_byline_options',
+			'type'        => 'number',
+			'input_attrs' => array( 'min' => 50, 'max' => 600 ),
+		) );
+
+		$byline_toggles = array(
+			'kdence_byline_show_avatar'        => array( 'Show Author Avatar', true ),
+			'kdence_byline_show_verified'      => array( 'Show Verified Badge', true ),
+			'kdence_byline_show_badge'         => array( 'Show Category Badge', true ),
+			'kdence_byline_show_reading_time'  => array( 'Show Reading Time', true ),
+			'kdence_byline_show_published'     => array( 'Show Published Date', true ),
+			'kdence_byline_show_updated'       => array( 'Show Updated Date', false ),
+		);
+
+		foreach ( $byline_toggles as $id => $toggle ) {
+			list( $label, $default ) = $toggle;
+			$wp_customize->add_setting( $id, array(
+				'default'           => $default,
+				'sanitize_callback' => 'wp_validate_boolean',
+			) );
+			$wp_customize->add_control( $id, array(
+				'label'   => $label,
+				'section' => 'kdence_byline_options',
+				'type'    => 'checkbox',
+			) );
+		}
 	}
 }
 add_action( 'customize_register', 'kdence_customize_register' );
