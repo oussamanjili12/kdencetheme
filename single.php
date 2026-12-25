@@ -29,6 +29,9 @@ get_header();
 						'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next article', 'kdencetheme' ) . ' &rarr;</span><span class="nav-title">%title</span>',
 					) );
 
+					get_template_part( 'template-parts/single-author-box' );
+					get_template_part( 'template-parts/single-keep-up' );
+
 					if ( comments_open() || get_comments_number() ) {
 						comments_template();
 					}
