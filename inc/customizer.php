@@ -88,6 +88,17 @@ if ( ! function_exists( 'kdence_customize_register' ) ) {
 			'section' => 'kdence_theme_options',
 			'type'    => 'checkbox',
 		) );
+
+		$wp_customize->add_setting( 'kdence_latest_news_ids', array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+		) );
+		$wp_customize->add_control( 'kdence_latest_news_ids', array(
+			'label'       => __( 'Latest News Post IDs (comma-separated)', 'kdencetheme' ),
+			'description' => __( 'Leave blank to show the 4 most recent posts in the single post sidebar.', 'kdencetheme' ),
+			'section'     => 'kdence_theme_options',
+			'type'        => 'text',
+		) );
 	}
 }
 add_action( 'customize_register', 'kdence_customize_register' );

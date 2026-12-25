@@ -142,6 +142,54 @@ if ( ! function_exists( 'kdence_demo_data' ) ) {
 				array( 'badge' => 'LINUX',   'title' => 'Install Winux 11 on Your PC: Windows-Style Linux', 'url' => '#' ),
 				array( 'badge' => 'ANDROID', 'title' => 'Install PrimeOS on an Old PC and Run Android Apps', 'url' => '#' ),
 			),
+			'latest_news' => array(
+				array(
+					'title' => 'Sony warns PS5 players to check security of their PlayStation accounts as…',
+					'image' => 'latest-1',
+					'date'  => '1 day ago',
+					'url'   => '#',
+				),
+				array(
+					'title' => 'Microsoft Outlook is reportedly mislabelling important emails as…',
+					'image' => 'latest-2',
+					'date'  => '1 day ago',
+					'url'   => '#',
+				),
+				array(
+					'title' => '5 new games join Xbox just before Christmas (December 23-24)',
+					'image' => 'latest-3',
+					'date'  => '1 day ago',
+					'url'   => '#',
+				),
+				array(
+					'title' => 'NVIDIA CEO Jensen Huang ends 2026 with an apology to employees: “I let you…',
+					'image' => 'latest-4',
+					'date'  => '1 day ago',
+					'url'   => '#',
+				),
+			),
+			'discover' => array(
+				array(
+					'title' => 'Sony warns PS5 players to check security of their PlayStation accounts as hacking reports pile up',
+					'image' => 'discover-1',
+					'url'   => '#',
+				),
+				array(
+					'title' => 'Microsoft Outlook is reportedly mislabelling important emails as “Promotions,” but this workaround might come in handy',
+					'image' => 'discover-2',
+					'url'   => '#',
+				),
+				array(
+					'title' => '5 new games join Xbox just before Christmas (December 23-24)',
+					'image' => 'discover-3',
+					'url'   => '#',
+				),
+				array(
+					'title' => 'NVIDIA CEO Jensen Huang ends 2026 with an apology to employees: “I let you down”',
+					'image' => 'discover-4',
+					'url'   => '#',
+				),
+			),
 			'hero' => array(
 				array(
 					'title'   => 'Microsoft fixes annoying Office bug that kept asking users to sign-in',

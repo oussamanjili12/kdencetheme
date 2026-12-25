@@ -32,9 +32,12 @@ get_header();
 					if ( comments_open() || get_comments_number() ) {
 						comments_template();
 					}
+
+					get_template_part( 'template-parts/single-discover' );
 					?>
 				</div>
 				<div class="col-lg-4 wr-single-sidebar-col">
+					<?php get_template_part( 'template-parts/single-latest-news' ); ?>
 					<?php get_sidebar( 'single' ); ?>
 				</div>
 			</div>
