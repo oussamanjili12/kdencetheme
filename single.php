@@ -1,6 +1,6 @@
 <?php
 /**
- * Single post template.
+ * Single post template: full-width header + featured image/content + sidebar.
  *
  * @package WindowsReport
  */
@@ -17,16 +17,28 @@ get_header();
 		<?php
 		while ( have_posts() ) :
 			the_post();
-			get_template_part( 'template-parts/content', 'single' );
+			get_template_part( 'template-parts/single-header' );
+			?>
+			<div class="row wr-single-layout">
+				<div class="col-lg-8 wr-single-main">
+					<?php
+					get_template_part( 'template-parts/content', 'single' );
 
-			the_post_navigation( array(
-				'prev_text' => '<span class="nav-subtitle">&larr; ' . esc_html__( 'Previous article', 'kdencetheme' ) . '</span><span class="nav-title">%title</span>',
-				'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next article', 'kdencetheme' ) . ' &rarr;</span><span class="nav-title">%title</span>',
-			) );
+					the_post_navigation( array(
+						'prev_text' => '<span class="nav-subtitle">&larr; ' . esc_html__( 'Previous article', 'kdencetheme' ) . '</span><span class="nav-title">%title</span>',
+						'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next article', 'kdencetheme' ) . ' &rarr;</span><span class="nav-title">%title</span>',
+					) );
 
-			if ( comments_open() || get_comments_number() ) {
-				comments_template();
-			}
+					if ( comments_open() || get_comments_number() ) {
+						comments_template();
+					}
+					?>
+				</div>
+				<div class="col-lg-4 wr-single-sidebar-col">
+					<?php get_sidebar( 'single' ); ?>
+				</div>
+			</div>
+			<?php
 		endwhile;
 		?>
 	</div>

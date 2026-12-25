@@ -9,7 +9,8 @@ A WordPress theme recreation of the Windows Report homepage, built with **Bootst
 - **Subscribe & Google News bar**: newsletter form (configurable provider URL or built-in AJAX endpoint), privacy consent checkbox, and Google News follow buttons.
 - **"Latest Tutorials" feed**: responsive three-column Bootstrap card grid with 16:9 thumbnails, 2-line bold titles, dates, and AJAX "Load more" pagination.
 - **Footer**: brand column with social links, four link columns backed by WordPress nav menus (with sensible defaults), and copyright bar.
-- **WordPress ready**: custom logo, customizer options, featured images (`kdence-hero`, `kdence-hero-side`, `kdence-card`), single/post/archive/search/404 templates, Translation-ready, and a one-click demo content importer.
+- **Single post layout**: 1024px content width with a full-width category/headline/byline header, then a two-column Bootstrap row with the featured image + article body on the left and a widgetizable advertisement sidebar on the right (default Opera promo, toggleable in the Customizer).
+- **WordPress ready**: custom logo, customizer options, featured images (`kdence-hero`, `kdence-hero-side`, `kdence-card`, `kdence-tutorial`), single/post/archive/search/404 templates, Translation-ready, and a one-click demo content importer.
 - **Bootstrap Icons**: every UI icon (menu, search, dark mode, envelope, Google, social, chevrons) uses the Bootstrap Icons webfont (`bi bi-*`) from [icons.getbootstrap.com](https://icons.getbootstrap.com/icons/fonts/), bundled in `assets/vendor/bootstrap-icons/`.
 - **Zero external runtime dependencies**: Bootstrap CSS/JS, Bootstrap Icons, and Inter webfonts are bundled locally in `assets/`.
 

@@ -55,6 +55,24 @@ if ( ! function_exists( 'kdence_setup' ) ) {
 }
 add_action( 'after_setup_theme', 'kdence_setup' );
 
+if ( ! function_exists( 'kdence_widgets_init' ) ) {
+	/**
+	 * Register the single post sidebar widget area.
+	 */
+	function kdence_widgets_init() {
+		register_sidebar( array(
+			'name'          => __( 'Single Post Sidebar', 'kdencetheme' ),
+			'id'            => 'single-sidebar',
+			'description'   => __( 'Shown beside the featured image and article body on single posts. Replaces the default advertisement when populated.', 'kdencetheme' ),
+			'before_widget' => '<div id="%1$s" class="wr-widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h2 class="wr-widget__title">',
+			'after_title'   => '</h2>',
+		) );
+	}
+}
+add_action( 'widgets_init', 'kdence_widgets_init' );
+
 if ( ! function_exists( 'kdence_excerpt_length' ) ) {
 	/**
 	 * Short excerpt length for the two-column article feed.

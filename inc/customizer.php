@@ -68,6 +68,26 @@ if ( ! function_exists( 'kdence_customize_register' ) ) {
 			'section' => 'kdence_theme_options',
 			'type'    => 'checkbox',
 		) );
+
+		$wp_customize->add_setting( 'kdence_sidebar_ad_url', array(
+			'default'           => 'https://www.opera.com/download',
+			'sanitize_callback' => 'esc_url_raw',
+		) );
+		$wp_customize->add_control( 'kdence_sidebar_ad_url', array(
+			'label'   => __( 'Single Post Sidebar Ad URL', 'kdencetheme' ),
+			'section' => 'kdence_theme_options',
+			'type'    => 'url',
+		) );
+
+		$wp_customize->add_setting( 'kdence_show_sidebar_ad', array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+		) );
+		$wp_customize->add_control( 'kdence_show_sidebar_ad', array(
+			'label'   => __( 'Show Default Sidebar Ad on Single Posts', 'kdencetheme' ),
+			'section' => 'kdence_theme_options',
+			'type'    => 'checkbox',
+		) );
 	}
 }
 add_action( 'customize_register', 'kdence_customize_register' );
