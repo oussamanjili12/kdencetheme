@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<section class="wr-page-content">
+<section id="page" class="wr-page-content">
 	<div class="wr-container">
 		<?php
 		while ( have_posts() ) :

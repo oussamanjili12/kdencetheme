@@ -28,7 +28,7 @@ $words          = str_word_count( wp_strip_all_tags( (string) get_post_field( 'p
 $minutes        = max( 1, (int) ceil( $words / $speed ) );
 $badge_label    = $badge_override ? $badge_override : ( $category ? kdence_badge_label( $category->name ) : __( 'NEWS', 'kdencetheme' ) );
 ?>
-<header class="wr-single__header">
+<header class="entry-header wr-single__header">
 	<?php kdence_breadcrumbs(); ?>
 
 	<?php if ( $category ) : ?>

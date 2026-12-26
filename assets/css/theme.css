@@ -1229,8 +1229,13 @@ body.single .wr-page-content > .wr-container:not(.wr-container--wide) {
 	font-size: 14px;
 }
 
-.wr-single__header {
-	margin-bottom: 30px;
+#page .entry-header {
+	display: block;
+	margin: 0 auto;
+	max-width: 1080px;
+	padding: 10px 20px;
+	margin-bottom: -10px;
+	background-color: white;
 }
 
 .wr-single__category {
