@@ -26,9 +26,11 @@ $excerpt      = has_excerpt()
 	<h1 class="wr-post-header__title"><?php the_title(); ?></h1>
 
 	<div class="wr-post-header__meta">
-		<?php if ( $category ) : ?>
-			<a class="wr-post-header__badge" href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
-		<?php endif; ?>
+		<div class="article-editor">
+			<a class="article-editor__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-label="<?php echo esc_attr( get_the_author() ); ?>">
+				<?php echo get_avatar( $author_id, 88, '', get_the_author(), array( 'class' => 'article-editor__avatar-img' ) ); ?>
+			</a>
+		</div>
 		<div class="wr-post-header__byline">
 			<div class="wr-post-header__author-line">
 				<?php

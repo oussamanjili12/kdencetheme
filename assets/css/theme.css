@@ -1476,30 +1476,31 @@ body.dark-mode .wr-articles__heading {
 
 .wr-post-header__meta {
 	display: flex;
-	align-items: flex-start;
-	gap: 12px;
+	align-items: center;
+	gap: 16px;
 	margin-bottom: 18px;
 }
 
-.wr-post-header__badge {
+.article-editor {
 	display: inline-flex;
-	align-items: center;
-	justify-content: center;
 	flex: 0 0 auto;
-	min-height: 40px;
-	padding: 5px 10px;
-	background: #000000;
-	border-radius: 2px;
-	color: #ffffff;
-	font-size: 13px;
-	font-weight: 700;
-	line-height: 1.2;
-	white-space: nowrap;
 }
 
-.wr-post-header__badge:hover {
-	background: #222222;
-	color: #ffffff;
+.article-editor__avatar {
+	display: inline-flex;
+	width: 88px;
+	height: 88px;
+	overflow: hidden;
+	border-radius: 50%;
+	background: #d9d9d9;
+}
+
+.article-editor__avatar-img {
+	display: block;
+	width: 88px;
+	height: 88px;
+	border-radius: 50%;
+	object-fit: cover;
 }
 
 .wr-post-header__byline {
