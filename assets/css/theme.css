@@ -246,9 +246,19 @@ textarea {
 .site-header {
 	background: #000000;
 	position: sticky;
-	top: var(--header-offset);
+	top: 0;
 	z-index: 100;
 	container-type: inline-size;
+}
+
+body.admin-bar .site-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .site-header {
+		top: 46px;
+	}
 }
 
 body.dark-mode .site-header {
@@ -413,7 +423,15 @@ body.dark-mode .site-header {
 	font-weight: 700;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
+	text-decoration: none;
 	transition: color 0.15s ease;
+}
+
+.wr-primary-nav .menu-item > a:hover,
+.wr-primary-nav .cat-item > a:hover {
+	color: #ffffff;
+	text-decoration: underline;
+	text-underline-offset: 6px;
 }
 
 .wr-primary-nav .menu-item > a:hover,
