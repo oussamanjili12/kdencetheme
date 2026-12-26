@@ -212,6 +212,44 @@
 		});
 	}
 
+	// Collapsible "In this article" TOC: closed by default on mobile, open on desktop.
+	var tocDetails = document.querySelector('.wr-article-toc__details');
+	if (tocDetails) {
+		var syncToc = function () {
+			if (!tocDetails.dataset.userToggled) {
+				tocDetails.open = window.innerWidth > 767;
+			}
+		};
+		tocDetails.addEventListener('toggle', function () {
+			tocDetails.dataset.userToggled = 'true';
+		});
+		syncToc();
+		window.addEventListener('resize', syncToc);
+	}
+
+	// Inline share link copy button.
+	var copyBtn = document.querySelector('.wr-share__copy');
+	if (copyBtn) {
+		copyBtn.addEventListener('click', function () {
+			var icon = copyBtn.querySelector('.bi');
+			var done = function () {
+				if (icon) {
+					icon.classList.remove('bi-link-45deg');
+					icon.classList.add('bi-check-lg');
+				}
+				window.setTimeout(function () {
+					if (icon) {
+						icon.classList.remove('bi-check-lg');
+						icon.classList.add('bi-link-45deg');
+					}
+				}, 1800);
+			};
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(window.location.href).then(done).catch(function () {});
+			}
+		});
+	}
+
 	// Collapsible comments section toggle.
 	var comments = document.querySelector('.wr-comments');
 	if (comments) {

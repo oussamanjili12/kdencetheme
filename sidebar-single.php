@@ -1,6 +1,6 @@
 <?php
 /**
- * Single post sidebar: widget area + default Opera advertisement.
+ * Single post sidebar: widget area + default 300x250 advertisement.
  *
  * @package FixGeekGuide
  */
@@ -27,10 +27,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span>3. <?php esc_html_e( 'Open &amp; enjoy', 'kdencetheme' ); ?></span>
 				</span>
 			</a>
-			<div class="wr-ad__label wr-ad__label--bottom">
-				<span><?php esc_html_e( 'Advertisement', 'kdencetheme' ); ?></span>
-				<span class="wr-ad__controls"><i class="bi bi-info-circle" aria-hidden="true"></i><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></span>
-			</div>
 		</div>
 	<?php endif; ?>
 </aside>

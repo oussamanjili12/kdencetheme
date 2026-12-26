@@ -1,6 +1,6 @@
 <?php
 /**
- * Single post main column: featured image and article body.
+ * Single post main column: featured image, TOC, article body, tags, author and related posts.
  *
  * @package FixGeekGuide
  */
@@ -20,6 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</figure>
 	<?php endif; ?>
 
+	<?php get_template_part( 'template-parts/single-toc' ); ?>
+
 	<div class="wr-single__content">
 		<?php the_content(); ?>
 	</div>
@@ -29,4 +31,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		'after'  => '</div>',
 	) ); ?>
 
+	<?php
+	get_template_part( 'template-parts/single-tags-share' );
+	get_template_part( 'template-parts/single-author-box' );
+	get_template_part( 'template-parts/single-related' );
+	?>
 </article>
