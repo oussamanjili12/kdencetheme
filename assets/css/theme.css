@@ -2905,3 +2905,14 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 		width: 100%;
 	}
 }
+
+/* Keep WordPress wp_die()/error-page styles from overriding the theme layout. */
+body#error-page {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--wr-page-bg);
+	color: var(--wr-ink);
+	font-family: inherit;
+}
