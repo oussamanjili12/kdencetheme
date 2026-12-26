@@ -32,8 +32,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </header>
 <?php
-get_template_part( 'template-parts/header-ad' );
-get_template_part( 'template-parts/tags-trending' );
+// On articles, Trending sits directly under the nav like a topic bar, then the ad.
+if ( is_singular( 'post' ) ) {
+	get_template_part( 'template-parts/tags-trending' );
+	get_template_part( 'template-parts/header-ad' );
+} else {
+	get_template_part( 'template-parts/header-ad' );
+	get_template_part( 'template-parts/tags-trending' );
+}
 ?>
 
 <main id="primary" class="site-main">

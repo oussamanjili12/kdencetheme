@@ -648,11 +648,13 @@ if ( ! function_exists( 'kdence_breadcrumbs' ) ) {
 		$category = $categories[0];
 		$ancestors = array_reverse( get_ancestors( $category->term_id, 'category' ) );
 		echo '<nav class="wr-crumb-nav" aria-label="' . esc_attr__( 'Breadcrumb', 'kdencetheme' ) . '">';
+		echo '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'kdencetheme' ) . '</a>';
+		echo '<span class="wr-crumb-nav__sep" aria-hidden="true">&rsaquo;</span>';
 		foreach ( $ancestors as $ancestor_id ) {
 			$ancestor = get_term( $ancestor_id, 'category' );
 			if ( $ancestor && ! is_wp_error( $ancestor ) ) {
 				echo '<a href="' . esc_url( get_category_link( $ancestor->term_id ) ) . '">' . esc_html( $ancestor->name ) . '</a>';
-				echo '<span class="wr-crumb-nav__sep" aria-hidden="true">&gt;</span>';
+				echo '<span class="wr-crumb-nav__sep" aria-hidden="true">&rsaquo;</span>';
 			}
 		}
 		echo '<a href="' . esc_url( get_category_link( $category->term_id ) ) . '">' . esc_html( $category->name ) . '</a>';
