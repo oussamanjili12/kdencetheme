@@ -1420,7 +1420,7 @@ body.dark-mode .wr-articles__heading {
    -------------------------------------------------------------------------- */
 
 .wr-page-content {
-	padding: 36px 0 55px;
+	padding: 0px 0 55px;
 }
 
 .wr-archive-header {
@@ -1444,7 +1444,7 @@ body.dark-mode .wr-articles__heading {
 
 /* Single post header below the trending bar */
 .wr-post-header {
-	margin-bottom: 24px;
+	margin-bottom: 30px;
 }
 
 .wr-crumb-nav {
@@ -1486,9 +1486,9 @@ body.dark-mode .wr-articles__heading {
 	align-items: center;
 	justify-content: center;
 	flex: 0 0 auto;
-	min-height: 32px;
+	min-height: 40px;
 	padding: 5px 10px;
-	background: #ce0e5f;
+	background: #000000;
 	border-radius: 2px;
 	color: #ffffff;
 	font-size: 13px;
@@ -1498,7 +1498,7 @@ body.dark-mode .wr-articles__heading {
 }
 
 .wr-post-header__badge:hover {
-	background: #b10c51;
+	background: #222222;
 	color: #ffffff;
 }
 
