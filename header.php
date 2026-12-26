@@ -31,6 +31,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 </header>
-<?php get_template_part( 'template-parts/trending-bar' ); ?>
 
 <main id="primary" class="site-main">
