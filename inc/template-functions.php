@@ -124,25 +124,6 @@ if ( ! function_exists( 'kdence_social_meta' ) ) {
 }
 add_action( 'wp_head', 'kdence_social_meta' );
 
-if ( ! function_exists( 'kdence_breadcrumbs' ) ) {
-	/**
-	 * Render accessible breadcrumbs on single posts and pages.
-	 */
-	function kdence_breadcrumbs() {
-		if ( is_front_page() || ! is_singular() ) {
-			return;
-		}
-		echo '<nav class="wr-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'kdencetheme' ) . '"><ol>';
-		echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'kdencetheme' ) . '</a></li>';
-		$categories = get_the_category();
-		if ( ! empty( $categories ) ) {
-			echo '<li><a href="' . esc_url( get_category_link( $categories[0]->term_id ) ) . '">' . esc_html( kdence_badge_label( $categories[0]->name ) ) . '</a></li>';
-		}
-		echo '<li aria-current="page">' . esc_html( get_the_title() ) . '</li>';
-		echo '</ol></nav>';
-	}
-}
-
 if ( ! function_exists( 'kdence_hero_excluded_ids' ) ) {
 	/**
 	 * IDs used by the hero so the article feed never duplicates them in the first view.

@@ -153,25 +153,6 @@
 		});
 	}
 
-	// Copy-link sharing control.
-	var copyButtons = document.querySelectorAll('.wr-share-copy');
-	copyButtons.forEach(function (button) {
-		button.addEventListener('click', function () {
-			var url = button.getAttribute('data-copy-url') || window.location.href;
-			var status = button.parentElement.querySelector('.wr-single__share-status');
-			var done = function () {
-				if (status) { status.textContent = 'Link copied'; }
-			};
-			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(url).then(done).catch(function () {
-					if (status) { status.textContent = 'Copy the address bar link'; }
-				});
-			} else if (status) {
-				status.textContent = 'Copy the address bar link';
-			}
-		});
-	});
-
 	// Keyboard / touch support for desktop nav dropdowns.
 	var navParents = document.querySelectorAll('.wr-primary-nav .menu-item-has-children, .wr-primary-nav .cat-item:has(> ul.children)');
 	navParents.forEach(function (parent) {

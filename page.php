@@ -19,9 +19,9 @@ get_header();
 			the_post();
 			?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'wr-single' ); ?>>
-				<header class="wr-single__header">
+				<header class="wr-page-header">
 					<?php kdence_badge( get_the_ID() ); ?>
-					<h1 class="wr-single__title"><?php the_title(); ?></h1>
+					<h1 class="wr-page-title"><?php the_title(); ?></h1>
 				</header>
 				<?php if ( has_post_thumbnail() ) : ?>
 					<div class="wr-single__image"><?php the_post_thumbnail( 'kdence-hero', array( 'class' => 'img-fluid' ) ); ?></div>
