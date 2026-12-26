@@ -21,9 +21,6 @@ $social = array(
 <div class="wr-header-bar">
 	<div class="wr-container wr-header-inner">
 		<div class="wr-header-left">
-			<button class="wr-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#wrOffcanvas" aria-controls="wrOffcanvas" aria-label="<?php esc_attr_e( 'Open menu', 'kdencetheme' ); ?>">
-				<i class="bi bi-list" aria-hidden="true"></i>
-			</button>
 			<a class="wr-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
 				<?php kdence_logo(); ?>
 			</a>
@@ -65,6 +62,9 @@ $social = array(
 			</button>
 			<button class="wr-icon-btn wr-theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'kdencetheme' ); ?>" aria-pressed="false">
 				<i class="bi bi-circle-half" aria-hidden="true"></i>
+			</button>
+			<button class="wr-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#wrOffcanvas" aria-controls="wrOffcanvas" aria-label="<?php esc_attr_e( 'Open menu', 'kdencetheme' ); ?>">
+				<i class="bi bi-list" aria-hidden="true"></i>
 			</button>
 		</div>
 	</div>

@@ -202,7 +202,7 @@ body.dark-mode .site-header {
 	height: 54px;
 	padding: 0;
 	border: 1px solid #3a3a3a;
-	border-left: 0;
+	border-right: 0;
 	background: #141414;
 	color: #ffffff;
 	cursor: pointer;
