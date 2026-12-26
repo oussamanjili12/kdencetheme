@@ -580,8 +580,11 @@ body.dark-mode .wr-header-mega__col {
 	color: var(--wr-link);
 }
 
-/* Trending strip below the header */
+/* Trending strip below the header, constrained to the same 1080px container */
 .wr-trending {
+	width: 100%;
+	max-width: 1080px;
+	margin: 0 auto;
 	background: #d1dce8;
 	overflow-x: auto;
 }
@@ -589,15 +592,17 @@ body.dark-mode .wr-header-mega__col {
 .wr-trending__inner {
 	display: flex;
 	align-items: center;
-	gap: 32px;
+	gap: 24px;
 	height: 54px;
+	padding-left: 15px;
+	padding-right: 15px;
 	white-space: nowrap;
 }
 
 .wr-trending__label {
 	flex: 0 0 auto;
 	color: #10a3d3;
-	font-size: 15px;
+	font-size: 14px;
 	font-weight: 700;
 	text-transform: uppercase;
 }
@@ -607,13 +612,13 @@ body.dark-mode .wr-header-mega__col {
 	display: flex;
 	align-items: center;
 	flex: 0 0 auto;
-	gap: 44px;
+	gap: 18px;
 	height: 54px;
 }
 
 .wr-trending__items a {
 	color: #1b1d21;
-	font-size: 16px;
+	font-size: 14px;
 	font-weight: 600;
 }
 
@@ -624,10 +629,9 @@ body.dark-mode .wr-header-mega__col {
 
 .wr-trending__rule {
 	position: absolute;
-	left: -8px;
+	left: 0;
+	right: 0;
 	bottom: 0;
-	width: 1040px;
-	max-width: calc(100% + 8px);
 	height: 6px;
 	background: #a8bbbf;
 }

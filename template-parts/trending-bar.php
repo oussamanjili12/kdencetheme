@@ -1,6 +1,6 @@
 <?php
 /**
- * Trending topics strip directly below the header.
+ * Trending topics strip directly below the header, aligned to the 1080px container.
  *
  * @package FixGeekGuide
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <aside class="wr-trending" aria-label="<?php esc_attr_e( 'Trending topics', 'kdencetheme' ); ?>">
-	<div class="wr-container wr-trending__inner">
+	<div class="wr-trending__inner">
 		<span class="wr-trending__label"><?php esc_html_e( 'Trending:', 'kdencetheme' ); ?></span>
 		<div class="wr-trending__items">
 			<?php foreach ( kdence_trending_items() as $label => $url ) : ?>
