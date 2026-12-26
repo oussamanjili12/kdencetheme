@@ -1711,6 +1711,8 @@ body.dark-mode .wr-post-header__read-time {
 
 .wr-single__content p {
 	margin: 0 0 22px;
+	font-size: 16px;
+	line-height: 1.5;
 }
 
 .wr-single__content a {
