@@ -580,6 +580,144 @@ body.dark-mode .wr-header-mega__col {
 	color: var(--wr-link);
 }
 
+/* Ad slot 12px below the header */
+.wr-header-ad {
+	padding-top: 12px;
+	background: #ffffff;
+}
+
+.wr-header-ad__inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 340px;
+	padding-top: 22px;
+	padding-bottom: 6px;
+	background-color: #ffffff;
+	background-image: radial-gradient(#eceff3 1px, transparent 1px);
+	background-size: 8px 8px;
+}
+
+.wr-header-ad__label {
+	position: absolute;
+	top: 7px;
+	right: 15px;
+	color: #bfbfc1;
+	font-size: 11px;
+	line-height: 1;
+}
+
+.wr-header-ad__creative {
+	position: relative;
+	display: block;
+	width: 100%;
+	max-width: 412px;
+	min-height: 312px;
+	padding: 12px;
+	background: linear-gradient(120deg, #1f1548 0%, #1a1338 55%, #263a5c 100%);
+	text-decoration: none;
+}
+
+.wr-header-ad__icons {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: inline-flex;
+	gap: 2px;
+	background: #ffffff;
+	color: #1a6ea8;
+	font-size: 12px;
+	line-height: 1;
+}
+
+.wr-header-ad__icons .bi {
+	display: block;
+	padding: 1px 2px;
+	border: 1px solid #c8d4dc;
+}
+
+.wr-header-ad__card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	padding: 22px 18px 16px;
+	background: #ffffff;
+	border-radius: 4px;
+	text-align: center;
+}
+
+.wr-header-ad__logo {
+	display: block;
+	margin-top: 12px;
+	margin-bottom: 18px;
+}
+
+.wr-header-ad__headline {
+	color: #1b1d21;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.wr-header-ad__copy {
+	display: block;
+	margin-top: 10px;
+	color: #6b7280;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.wr-header-ad__button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	max-width: 294px;
+	height: 46px;
+	margin-top: auto;
+	border-radius: 6px;
+	background: #333333;
+	color: #ffffff;
+	font-size: 16px;
+	font-weight: 600;
+	transition: background 0.15s ease;
+}
+
+.wr-header-ad__creative:hover .wr-header-ad__button {
+	background: #1f1f1f;
+	color: #ffffff;
+}
+
+body.dark-mode .wr-header-ad {
+	background: #12161b;
+}
+
+body.dark-mode .wr-header-ad__inner {
+	background-color: #12161b;
+	background-image: radial-gradient(#232a33 1px, transparent 1px);
+}
+
+@media (max-width: 575.98px) {
+	.wr-header-ad__inner {
+		min-height: 300px;
+	}
+
+	.wr-header-ad__creative {
+		min-height: 280px;
+		padding: 8px;
+	}
+
+	.wr-header-ad__headline {
+		font-size: 17px;
+	}
+
+	.wr-header-ad__copy {
+		font-size: 13px;
+	}
+}
+
 .wr-search-form {
 	display: flex;
 	gap: 8px;
