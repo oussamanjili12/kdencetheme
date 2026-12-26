@@ -1740,6 +1740,83 @@ body.dark-mode .wr-post-header__date-line {
 
 
 
+/* Four latest posts in the single sidebar column */
+.wr-sidebar-posts {
+	background: #ffffff;
+	margin-top: 16px;
+}
+
+.wr-sidebar-posts__title {
+	margin: 0 0 12px;
+	color: var(--wr-ink);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: left;
+}
+
+.wr-sidebar-posts__list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.wr-sidebar-post {
+	display: block;
+	background: #ffffff;
+	color: var(--wr-ink);
+	text-decoration: none;
+}
+
+.wr-sidebar-post:hover {
+	color: var(--wr-ink);
+}
+
+.wr-sidebar-post__media {
+	display: block;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--wr-surface);
+}
+
+.wr-sidebar-post__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.2s ease;
+}
+
+.wr-sidebar-post:hover .wr-sidebar-post__media img {
+	transform: scale(1.02);
+}
+
+.wr-sidebar-post__title {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	padding: 10px 0 4px;
+	color: var(--wr-ink);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.wr-sidebar-post:hover .wr-sidebar-post__title {
+	color: var(--wr-link);
+}
+
+body.dark-mode .wr-sidebar-posts,
+body.dark-mode .wr-sidebar-post {
+	background: #12161b;
+}
+
+body.dark-mode .wr-sidebar-posts__title,
+body.dark-mode .wr-sidebar-post__title {
+	color: #f1f3f5;
+}
+
 /* Discover more: 4-card strip after comments */
 
 .wr-discover {

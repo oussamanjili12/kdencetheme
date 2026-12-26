@@ -34,6 +34,7 @@ get_header();
 				</div>
 				<div class="col-lg-4 wr-single-sidebar-col">
 					<?php get_sidebar( 'single' ); ?>
+					<?php get_template_part( 'template-parts/single-sidebar-posts' ); ?>
 				</div>
 			</div>
 			<?php
