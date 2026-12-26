@@ -1775,7 +1775,7 @@ body.dark-mode .wr-post-header__read-time {
 		max-width: none;
 	}
 
-	.wr-related__grid {
+	.wr-card-grid {
 		grid-template-columns: 1fr;
 	}
 }
@@ -2969,6 +2969,230 @@ body#error-page {
 	background: var(--wr-page-bg);
 	color: var(--wr-ink);
 	font-family: inherit;
+}
+
+/* In-article table of contents: sticky in sidebar on desktop, details on mobile */
+
+.toc {
+	position: sticky;
+	top: calc(var(--header-offset) + 24px);
+	max-height: calc(100vh - var(--header-offset) - 48px);
+	overflow-y: auto;
+	padding: 16px 0;
+	border-top: 1px solid var(--color-border);
+}
+
+.toc__title {
+	margin: 0 0 12px;
+	color: var(--color-text-muted);
+	font-size: var(--fs-small);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.toc ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.toc li + li {
+	margin-top: 4px;
+}
+
+.toc a {
+	display: block;
+	padding: 6px 0 6px 14px;
+	border-left: 2px solid var(--color-border);
+	color: var(--color-text-muted);
+	font-size: 15px;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.toc a:hover {
+	color: var(--color-text);
+}
+
+.toc a[aria-current="true"] {
+	color: var(--color-accent);
+	border-left-color: var(--color-accent);
+	font-weight: 600;
+}
+
+.toc .toc__item--h3 a {
+	padding-left: 26px;
+}
+
+.toc-mobile {
+	display: none;
+	margin-bottom: 24px;
+	padding: 12px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	color: var(--color-text);
+}
+
+.toc-mobile summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.toc-mobile ol {
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.toc-mobile li + li {
+	margin-top: 6px;
+}
+
+.toc-mobile a {
+	color: var(--color-accent);
+	font-size: 15px;
+	text-decoration: none;
+}
+
+.toc-mobile a:hover {
+	text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+	.toc-desktop {
+		display: none;
+	}
+
+	.toc-mobile {
+		display: block;
+	}
+}
+
+/* Tags and share buttons after the article body */
+
+.wr-post-tags-share {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 28px 0;
+	padding: 18px 0;
+	border-top: 1px solid var(--color-border);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.wr-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.wr-tags a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 4px 14px;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	color: var(--color-text);
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.wr-tags a:hover {
+	color: var(--color-accent);
+	border-color: var(--color-accent);
+}
+
+.wr-share {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wr-share__label {
+	color: var(--color-text-muted);
+	font-size: 13px;
+	font-weight: 600;
+	margin-right: 4px;
+}
+
+.wr-share__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	color: var(--color-text);
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.wr-share__btn:hover {
+	background: var(--color-accent);
+	border-color: var(--color-accent);
+	color: #ffffff;
+}
+
+/* Author box */
+
+.wr-author-box {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr);
+	gap: 18px;
+	align-items: start;
+	margin: 28px 0;
+	padding: 20px 0;
+	border-top: 1px solid var(--color-border);
+	border-bottom: 1px solid var(--color-border);
+}
+
+.wr-author-box__avatar {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: #d9d9d9;
+}
+
+.wr-author-box__avatar-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.wr-author-box__name {
+	margin: 0 0 8px;
+	color: var(--color-text);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.wr-author-box__name a {
+	color: var(--color-text);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.wr-author-box__bio {
+	margin: 0 0 8px;
+	color: var(--color-text-body);
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.wr-author-box__guidelines {
+	color: var(--color-text-muted);
+	font-size: 13px;
 }
 
 /* --------------------------------------------------------------------------
