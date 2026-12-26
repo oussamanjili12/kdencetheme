@@ -526,14 +526,16 @@ body.dark-mode .wr-icon-btn {
 }
 
 /* Desktop category / link directory below the black bar */
-.wr-header-mega {
+.wr-header-mega,
+.wr-header-mega.collapse.show {
 	display: none;
 	background: #ffffff;
 	border-bottom: 1px solid var(--wr-border);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
 }
 
 @media (min-width: 1200px) {
-	.wr-header-mega {
+	.wr-header-mega.collapse.show {
 		display: block;
 	}
 }

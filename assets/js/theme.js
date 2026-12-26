@@ -196,6 +196,49 @@
 		}
 	});
 
+	// Desktop hamburger opens the topic directory downward; offcanvas is only for small screens.
+	var menuToggle = document.querySelector('.wr-menu-toggle');
+	var megaMenu = document.getElementById('wrMegaMenu');
+	if (menuToggle && megaMenu) {
+		var setMegaState = function (open) {
+			menuToggle.classList.toggle('is-open', open);
+			menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			var icon = menuToggle.querySelector('.bi');
+			if (icon) {
+				icon.classList.toggle('bi-list', !open);
+				icon.classList.toggle('bi-x-lg', open);
+			}
+			if (window.bootstrap && window.bootstrap.Collapse) {
+				var collapse = window.bootstrap.Collapse.getOrCreateInstance(megaMenu, { toggle: false });
+				if (open) { collapse.show(); } else { collapse.hide(); }
+			} else {
+				megaMenu.classList.toggle('show', open);
+			}
+		};
+		menuToggle.addEventListener('click', function (event) {
+			if (window.innerWidth < 1200) { return; }
+			event.preventDefault();
+			event.stopPropagation();
+			setMegaState(!megaMenu.classList.contains('show'));
+		}, true);
+		document.addEventListener('click', function (event) {
+			if (!megaMenu.classList.contains('show')) { return; }
+			if (megaMenu.contains(event.target) || menuToggle.contains(event.target)) { return; }
+			setMegaState(false);
+		});
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape' && megaMenu.classList.contains('show')) {
+				setMegaState(false);
+				menuToggle.focus();
+			}
+		});
+		window.addEventListener('resize', function () {
+			if (window.innerWidth < 1200 && megaMenu.classList.contains('show')) {
+				setMegaState(false);
+			}
+		});
+	}
+
 	// Collapsible comments section toggle.
 	var comments = document.querySelector('.wr-comments');
 	if (comments) {

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $columns = kdence_mega_columns();
 ?>
-<nav class="wr-header-mega" aria-label="<?php esc_attr_e( 'Topic directory', 'kdencetheme' ); ?>">
+<nav id="wrMegaMenu" class="wr-header-mega collapse" aria-label="<?php esc_attr_e( 'Topic directory', 'kdencetheme' ); ?>">
 	<div class="wr-container wr-header-mega__grid">
 		<?php foreach ( $columns as $column ) : ?>
 			<div class="wr-header-mega__col">
