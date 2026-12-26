@@ -1,6 +1,6 @@
 <?php
 /**
- * Single post main column: featured image, TOC, article body, tags, author and related posts.
+ * Article hero image and body copy.
  *
  * @package FixGeekGuide
  */
@@ -8,32 +8,39 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$thumb_id  = (int) get_post_thumbnail_id();
+$alt       = $thumb_id ? get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) : '';
+$caption   = get_the_post_thumbnail_caption();
+$fallback  = get_the_title();
+$hero_alt  = is_string( $alt ) && '' !== trim( $alt ) ? $alt : $fallback;
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'wr-single' ); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'ed-entry' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
-		<?php $caption = get_the_post_thumbnail_caption(); ?>
-		<figure class="wr-single__image">
-			<?php the_post_thumbnail( 'kdence-hero', array( 'class' => 'img-fluid', 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+		<figure class="ed-hero">
+			<?php
+			the_post_thumbnail( 'kdence-hero', array(
+				'class'         => 'ed-hero__img',
+				'alt'           => $hero_alt,
+				'loading'       => 'eager',
+				'fetchpriority' => 'high',
+				'decoding'      => 'async',
+			) );
+			?>
 			<?php if ( $caption ) : ?>
-				<figcaption class="wr-single__caption"><?php echo esc_html( $caption ); ?></figcaption>
+				<figcaption><?php echo esc_html( $caption ); ?></figcaption>
 			<?php endif; ?>
 		</figure>
 	<?php endif; ?>
 
-	<?php get_template_part( 'template-parts/single-toc' ); ?>
-
-	<div class="wr-single__content">
+	<div class="ed-entry-content">
 		<?php the_content(); ?>
 	</div>
 
-	<?php wp_link_pages( array(
+	<?php
+	wp_link_pages( array(
 		'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'kdencetheme' ),
 		'after'  => '</div>',
-	) ); ?>
-
-	<?php
-	get_template_part( 'template-parts/single-tags-share' );
-	get_template_part( 'template-parts/single-author-box' );
-	get_template_part( 'template-parts/single-related' );
+	) );
 	?>
 </article>

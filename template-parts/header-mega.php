@@ -22,5 +22,6 @@ $columns = kdence_mega_columns();
 				</ul>
 			</div>
 		<?php endforeach; ?>
+		<a class="wr-subscribe-btn wr-subscribe-btn--menu" href="#kdence-newsletter"><?php esc_html_e( 'Subscribe', 'kdencetheme' ); ?></a>
 	</div>
 </nav>

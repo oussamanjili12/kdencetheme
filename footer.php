@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</div>
 
-			<div class="wr-footer-newsletter">
+			<div class="wr-footer-newsletter" id="kdence-newsletter">
 				<h2 class="wr-footer-newsletter__title"><?php echo esc_html( kdence_option( 'kdence_footer_newsletter_title', __( 'The Best Tech Newsletter Anywhere', 'kdencetheme' ) ) ); ?></h2>
 				<form class="wr-footer-newsletter__form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 					<input type="hidden" name="action" value="kdence_footer_subscribe">

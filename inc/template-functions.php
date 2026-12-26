@@ -190,7 +190,7 @@ if ( ! function_exists( 'kdence_content_enhancements' ) ) {
 		return $toc . $content;
 	}
 }
-add_filter( 'the_content', 'kdence_content_enhancements', 9 );
+// Editorial single posts keep the body clean without an injected table of contents.
 
 if ( ! function_exists( 'kdence_badge' ) ) {
 	/**

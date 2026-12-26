@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
-	<link rel="preload" href="<?php echo esc_url( kdence_asset( 'fonts/inter-400.woff2' ) ); ?>" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="<?php echo esc_url( kdence_asset( 'fonts/roboto-400.woff2' ) ); ?>" as="font" type="font/woff2" crossorigin>
 	<?php wp_head(); ?>
 </head>
 
@@ -33,11 +33,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </header>
 <?php
-// On articles, Trending sits directly under the nav like a topic bar, then the ad.
-if ( is_singular( 'post' ) ) {
-	get_template_part( 'template-parts/tags-trending' );
-	get_template_part( 'template-parts/header-ad' );
-} else {
+// Articles stay visually dominant: just the black nav and the white reading area.
+if ( ! is_singular( 'post' ) ) {
 	get_template_part( 'template-parts/header-ad' );
 	get_template_part( 'template-parts/tags-trending' );
 }
