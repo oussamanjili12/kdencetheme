@@ -615,3 +615,28 @@ if ( ! function_exists( 'kdence_tags_trending_items' ) ) {
 		return apply_filters( 'kdence_tags_trending_items', $items );
 	}
 }
+
+if ( ! function_exists( 'kdence_breadcrumbs' ) ) {
+	/**
+	 * Category breadcrumbs for single posts.
+	 */
+	function kdence_breadcrumbs() {
+		$categories = get_the_category();
+		if ( empty( $categories ) ) {
+			return;
+		}
+
+		$category = $categories[0];
+		$ancestors = array_reverse( get_ancestors( $category->term_id, 'category' ) );
+		echo '<nav class="wr-crumb-nav" aria-label="' . esc_attr__( 'Breadcrumb', 'kdencetheme' ) . '">';
+		foreach ( $ancestors as $ancestor_id ) {
+			$ancestor = get_term( $ancestor_id, 'category' );
+			if ( $ancestor && ! is_wp_error( $ancestor ) ) {
+				echo '<a href="' . esc_url( get_category_link( $ancestor->term_id ) ) . '">' . esc_html( $ancestor->name ) . '</a>';
+				echo '<span class="wr-crumb-nav__sep" aria-hidden="true">&gt;</span>';
+			}
+		}
+		echo '<a href="' . esc_url( get_category_link( $category->term_id ) ) . '">' . esc_html( $category->name ) . '</a>';
+		echo '</nav>';
+	}
+}

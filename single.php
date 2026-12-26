@@ -17,6 +17,7 @@ get_header();
 		<?php
 		while ( have_posts() ) :
 			the_post();
+			get_template_part( 'template-parts/single-header' );
 			?>
 			<div class="row wr-single-layout">
 				<div class="col-lg-8 wr-single-main">
