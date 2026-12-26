@@ -608,3 +608,29 @@ if ( ! function_exists( 'kdence_header_nav_items' ) ) {
 		return apply_filters( 'kdence_header_nav_items', $items );
 	}
 }
+
+if ( ! function_exists( 'kdence_trending_items' ) ) {
+	/**
+	 * Trending links shown in the strip below the header.
+	 * Override with the `kdence_trending_items` filter.
+	 *
+	 * @return array
+	 */
+	function kdence_trending_items() {
+		$labels = array(
+			__( 'Remove Recall AI', 'kdencetheme' ),
+			__( 'New Start menu', 'kdencetheme' ),
+			__( 'Windows 11 25H2', 'kdencetheme' ),
+			__( 'New Windows 11 ISO', 'kdencetheme' ),
+			__( 'Windows 11 24H2', 'kdencetheme' ),
+			__( 'Windows 11 AI requirement:', 'kdencetheme' ),
+		);
+
+		$items = array();
+		foreach ( $labels as $label ) {
+			$items[ $label ] = home_url( '/?s=' . rawurlencode( $label ) );
+		}
+
+		return apply_filters( 'kdence_trending_items', $items );
+	}
+}
