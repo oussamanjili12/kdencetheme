@@ -718,6 +718,86 @@ body.dark-mode .wr-header-ad__inner {
 	}
 }
 
+/* Tags trending bar below the header ad */
+.wr-tags-trending {
+	padding: 7px 0 8px;
+	background: #ffffff;
+}
+
+.wr-tags-trending__inner {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	min-height: 60px;
+	padding-left: 16px;
+	padding-right: 16px;
+	background: #f5f5f5;
+	border-radius: 4px;
+	white-space: nowrap;
+	overflow-x: auto;
+}
+
+.wr-tags-trending__label {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	gap: 6px;
+	color: #1abab2;
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.wr-tags-trending__label .bi {
+	color: #21c895;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.wr-tags-trending__list {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+	gap: 32px;
+}
+
+.wr-tags-trending__list a {
+	color: #1b1d21;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.wr-tags-trending__list a:hover,
+.wr-tags-trending__list a:focus-visible {
+	color: #0078b8;
+}
+
+body.dark-mode .wr-tags-trending {
+	background: #12161b;
+}
+
+body.dark-mode .wr-tags-trending__inner {
+	background: #1c2026;
+}
+
+body.dark-mode .wr-tags-trending__list a {
+	color: #e6edf3;
+}
+
+@media (max-width: 575.98px) {
+	.wr-tags-trending__inner {
+		gap: 20px;
+	}
+
+	.wr-tags-trending__list {
+		gap: 20px;
+	}
+
+	.wr-tags-trending__list a {
+		font-size: 14px;
+	}
+}
+
 .wr-search-form {
 	display: flex;
 	gap: 8px;

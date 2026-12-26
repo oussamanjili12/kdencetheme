@@ -31,6 +31,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 </header>
-<?php get_template_part( 'template-parts/header-ad' ); ?>
+<?php
+get_template_part( 'template-parts/header-ad' );
+get_template_part( 'template-parts/tags-trending' );
+?>
 
 <main id="primary" class="site-main">

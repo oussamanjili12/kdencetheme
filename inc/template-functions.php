@@ -608,3 +608,29 @@ if ( ! function_exists( 'kdence_header_nav_items' ) ) {
 		return apply_filters( 'kdence_header_nav_items', $items );
 	}
 }
+
+if ( ! function_exists( 'kdence_tags_trending_items' ) ) {
+	/**
+	 * Tag links shown in the trending bar below the header ad.
+	 * Override with the `kdence_tags_trending_items` filter.
+	 *
+	 * @return array
+	 */
+	function kdence_tags_trending_items() {
+		$labels = array(
+			__( 'Creativity by Adobe', 'kdencetheme' ),
+			__( 'Security by Avast', 'kdencetheme' ),
+			__( 'Streaming', 'kdencetheme' ),
+			__( 'Games', 'kdencetheme' ),
+			__( 'AI', 'kdencetheme' ),
+			__( 'GTA 6 Community', 'kdencetheme' ),
+		);
+
+		$items = array();
+		foreach ( $labels as $label ) {
+			$items[ $label ] = home_url( '/?s=' . rawurlencode( $label ) );
+		}
+
+		return apply_filters( 'kdence_tags_trending_items', $items );
+	}
+}
