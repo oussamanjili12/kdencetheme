@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header: dark bar, topic directory, search panel and offcanvas menu.
+ * Site header: dark bar, downward dropdown topic directory and search panel.
  *
  * @package FixGeekGuide
  */
@@ -23,7 +23,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <header id="masthead" class="site-header">
 	<?php get_template_part( 'template-parts/header-bar' ); ?>
-
 	<?php get_template_part( 'template-parts/header-mega' ); ?>
 
 	<div id="wrSearchPanel" class="collapse wr-search-panel">
@@ -32,29 +31,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 </header>
-
-<div class="offcanvas offcanvas-start wr-offcanvas" tabindex="-1" id="wrOffcanvas" aria-labelledby="wrOffcanvasLabel">
-	<div class="offcanvas-header">
-		<span class="offcanvas-title" id="wrOffcanvasLabel"><?php esc_html_e( 'Menu', 'kdencetheme' ); ?></span>
-		<button type="button" class="wr-offcanvas-close" data-bs-dismiss="offcanvas" aria-label="<?php esc_attr_e( 'Close', 'kdencetheme' ); ?>">
-			<i class="bi bi-x-lg" aria-hidden="true"></i>
-		</button>
-	</div>
-	<div class="offcanvas-body">
-		<nav class="wr-offcanvas-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
-			<ul class="wr-offcanvas-menu list-unstyled mb-0">
-				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'kdencetheme' ); ?></a></li>
-				<?php foreach ( kdence_header_nav_items() as $label => $url ) : ?>
-					<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
-				<?php endforeach; ?>
-				<?php foreach ( kdence_mega_columns() as $column ) : ?>
-					<?php foreach ( $column as $label => $url ) : ?>
-						<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
-					<?php endforeach; ?>
-				<?php endforeach; ?>
-			</ul>
-		</nav>
-	</div>
-</div>
 
 <main id="primary" class="site-main">

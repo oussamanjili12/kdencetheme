@@ -1,6 +1,6 @@
 /* ==========================================================================
    FixGeekGuide Theme interactions
-   Requires Bootstrap 5 bundle (data-bs-toggle / offcanvas / collapse).
+   Requires Bootstrap 5 bundle (data-bs-toggle / collapse).
    ========================================================================== */
 (function () {
 	'use strict';
@@ -196,7 +196,7 @@
 		}
 	});
 
-	// Desktop hamburger opens the topic directory downward; offcanvas is only for small screens.
+	// Hamburger opens the topic directory downward at every screen size.
 	var menuToggle = document.querySelector('.wr-menu-toggle');
 	var megaMenu = document.getElementById('wrMegaMenu');
 	if (menuToggle && megaMenu) {
@@ -215,12 +215,9 @@
 				megaMenu.classList.toggle('show', open);
 			}
 		};
-		menuToggle.addEventListener('click', function (event) {
-			if (window.innerWidth < 1200) { return; }
-			event.preventDefault();
-			event.stopPropagation();
+		menuToggle.addEventListener('click', function () {
 			setMegaState(!megaMenu.classList.contains('show'));
-		}, true);
+		});
 		document.addEventListener('click', function (event) {
 			if (!megaMenu.classList.contains('show')) { return; }
 			if (megaMenu.contains(event.target) || menuToggle.contains(event.target)) { return; }
@@ -230,11 +227,6 @@
 			if (event.key === 'Escape' && megaMenu.classList.contains('show')) {
 				setMegaState(false);
 				menuToggle.focus();
-			}
-		});
-		window.addEventListener('resize', function () {
-			if (window.innerWidth < 1200 && megaMenu.classList.contains('show')) {
-				setMegaState(false);
 			}
 		});
 	}
