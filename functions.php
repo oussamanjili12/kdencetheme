@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KDENCE_VERSION', '1.8.9' );
+define( 'KDENCE_VERSION', '1.9.0' );
 define( 'KDENCE_BOOTSTRAP_VERSION', '5.3.3' );
 define( 'KDENCE_BOOTSTRAP_ICONS_VERSION', '1.13.2' );
 
@@ -17,6 +17,7 @@ require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/enqueue.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/template-functions.php';
+require_once get_template_directory() . '/inc/newsletter.php';
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/ajax.php';
 require_once get_template_directory() . '/inc/demo-content.php';

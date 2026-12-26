@@ -507,6 +507,25 @@ if ( ! function_exists( 'kdence_social_links' ) ) {
 			'facebook' => kdence_option( 'kdence_facebook_url', 'https://www.facebook.com/FixGeekGuide' ),
 			'x'        => kdence_option( 'kdence_x_url', 'https://x.com/FixGeekGuide' ),
 			'youtube'  => kdence_option( 'kdence_youtube_url', 'https://www.youtube.com/@FixGeekGuide' ),
+			'linkedin' => kdence_option( 'kdence_linkedin_url', 'https://www.linkedin.com/company/fixgeekguide/' ),
+		);
+	}
+}
+
+if ( ! function_exists( 'kdence_footer_links' ) ) {
+	/**
+	 * Single link column in the footer.
+	 *
+	 * @return array
+	 */
+	function kdence_footer_links() {
+		return array(
+			__( 'About Us', 'kdencetheme' )       => home_url( '/about/' ),
+			__( 'Contact Us', 'kdencetheme' )     => home_url( '/contact/' ),
+			__( 'Join Our Team', 'kdencetheme' )  => home_url( '/join-our-team/' ),
+			__( 'Advertising', 'kdencetheme' )    => home_url( '/advertising/' ),
+			__( 'Privacy Policy', 'kdencetheme' ) => kdence_option( 'kdence_privacy_url', home_url( '/privacy-policy/' ) ),
+			__( 'Terms of Use', 'kdencetheme' )   => home_url( '/terms-of-use/' ),
 		);
 	}
 }

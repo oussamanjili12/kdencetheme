@@ -2366,70 +2366,144 @@ body.dark-mode .wr-comments__list .comment-content {
    -------------------------------------------------------------------------- */
 
 .site-footer {
-	background: var(--wr-footer-bg);
-	color: var(--wr-footer-text);
+	background: #000000;
+	color: #ffffff;
 	margin-top: 0;
 }
 
 .wr-footer-top {
 	display: grid;
-	grid-template-columns: 1.65fr repeat(4, 1fr);
-	column-gap: 16px;
-	padding: 30px 0 32px;
+	grid-template-columns: 220px minmax(0, 360px) minmax(0, 190px);
+	align-items: start;
+	justify-content: space-between;
+	column-gap: 48px;
+	padding: 56px 0 40px;
 }
 
-.wr-footer-logo .wr-logo-img {
-	width: 172px;
-	height: 28px;
+.wr-footer-logo .wr-logo-img,
+.wr-footer-logo .custom-logo {
+	width: 220px;
+	height: 52px;
+	object-fit: contain;
+	object-position: left center;
+}
+
+.wr-footer-logo .wr-wordmark {
+	color: #ffffff;
+	font-size: 44px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1;
 }
 
 body.dark-mode .wr-footer-logo .wr-logo-img {
 	filter: none;
 }
 
-.wr-footer-tagline {
-	margin: 12px 0 18px;
-	font-size: 12px;
-	line-height: 1.5;
-	color: var(--wr-footer-muted);
-}
-
-.wr-social-links {
+.wr-footer-socials {
 	display: flex;
-	gap: 10px;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 16px;
 }
 
-.wr-social-link {
-	width: 24px;
-	height: 24px;
-	border-radius: 50%;
-	background: #26282c;
-	color: #ffffff;
-	display: inline-flex;
+.wr-footer-social {
+	display: flex;
 	align-items: center;
-	justify-content: center;
+	gap: 18px;
+	width: 220px;
+	min-height: 48px;
+	padding: 0 20px;
+	border-radius: 0;
+	color: #ffffff;
+	font-size: 17px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: filter 0.15s ease;
 }
 
-.wr-social-link:hover {
-	background: var(--wr-cyan);
+.wr-footer-social:hover,
+.wr-footer-social:focus-visible {
+	color: #ffffff;
+	filter: brightness(1.1);
+	text-decoration: none;
 }
 
-.wr-social-link .bi {
-	font-size: 13px;
+.wr-footer-social .bi {
+	font-size: 26px;
 	line-height: 1;
 }
 
-.wr-footer-heading {
+.wr-footer-social--facebook {
+	background: #3b5998;
+}
+
+.wr-footer-social--twitter {
+	background: #2aa3f0;
+}
+
+.wr-footer-social--linkedin {
+	background: #0077b5;
+}
+
+.wr-footer-newsletter__title {
 	margin: 2px 0 16px;
-	font-size: 12px;
+	color: #ffffff;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.wr-footer-newsletter__form {
+	display: flex;
+	width: 100%;
+	min-height: 48px;
+}
+
+.wr-footer-newsletter__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 48px;
+	padding: 0 16px;
+	background: #ffffff;
+	border: 0;
+	border-radius: 0;
+	color: #1b1d21;
+	font-size: 16px;
+}
+
+.wr-footer-newsletter__input::placeholder {
+	color: #8a8f96;
+	opacity: 1;
+}
+
+.wr-footer-newsletter__submit {
+	flex: 0 0 auto;
+	min-width: 96px;
+	height: 48px;
+	padding: 0 18px;
+	background: #f79826;
+	border: 0;
+	border-radius: 0;
+	color: #000000;
+	font-size: 16px;
 	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	color: var(--wr-footer-muted);
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.wr-footer-newsletter__submit:hover {
+	background: #ffad42;
+}
+
+.wr-footer-newsletter__status {
+	margin: 10px 0 0;
+	color: #f79826;
+	font-size: 13px;
 }
 
 .wr-footer-menu li {
-	margin-bottom: 14px;
+	margin-bottom: 16px;
 }
 
 .wr-footer-menu li:last-child {
@@ -2437,25 +2511,28 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 }
 
 .wr-footer-menu a {
-	color: #e6e9ed;
-	font-size: 13px;
-	font-weight: 500;
+	color: #ffffff;
+	font-size: 17px;
+	font-weight: 400;
 	line-height: 1.4;
 }
 
 .wr-footer-menu a:hover {
-	color: var(--wr-cyan);
+	color: #f79826;
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
 .wr-footer-bottom {
-	border-top: 1px solid #26282c;
-	padding: 16px 0 18px;
+	padding: 28px 0 36px;
+	text-align: center;
 }
 
 .wr-footer-bottom p {
 	margin: 0;
-	font-size: 11px;
-	color: var(--wr-footer-muted);
+	color: #ffffff;
+	font-size: 13px;
+	line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -2500,8 +2577,9 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 
 
 	.wr-footer-top {
-		grid-template-columns: repeat(2, 1fr);
-		row-gap: 24px;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 32px;
+		row-gap: 32px;
 	}
 
 	.wr-footer-brand {
@@ -2623,7 +2701,22 @@ body.dark-mode .wr-footer-logo .wr-logo-img {
 
 	.wr-footer-top {
 		grid-template-columns: 1fr;
-		row-gap: 24px;
+		row-gap: 28px;
+		padding: 40px 0 28px;
+	}
+
+	.wr-footer-logo .wr-logo-img,
+	.wr-footer-logo .custom-logo {
+		width: 180px;
+		height: 44px;
+	}
+
+	.wr-footer-logo .wr-wordmark {
+		font-size: 36px;
+	}
+
+	.wr-footer-social {
+		width: 100%;
 	}
 
 	.wr-article__title {

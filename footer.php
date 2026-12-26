@@ -1,6 +1,6 @@
 <?php
 /**
- * Site footer.
+ * Site footer: brand with social buttons, newsletter signup and link list.
  *
  * @package FixGeekGuide
  */
@@ -18,53 +18,84 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a class="wr-footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
 					<?php kdence_logo( true ); ?>
 				</a>
-				<p class="wr-footer-tagline"><?php echo esc_html( kdence_option( 'kdence_footer_tagline', 'Practical fixes, tutorials, and tech guides.' ) ); ?></p>
-				<div class="wr-social-links">
+				<div class="wr-footer-socials">
 					<?php
 					$socials = kdence_social_links();
-					$icons   = array(
-						'facebook' => '<i class="bi bi-facebook" aria-hidden="true"></i>',
-						'x'        => '<i class="bi bi-twitter-x" aria-hidden="true"></i>',
-						'youtube'  => '<i class="bi bi-youtube" aria-hidden="true"></i>',
+					$buttons = array(
+						'facebook' => array(
+							'label' => __( 'Facebook', 'kdencetheme' ),
+							'icon'  => 'bi-facebook',
+							'class' => 'wr-footer-social--facebook',
+						),
+						'x'        => array(
+							'label' => __( 'Twitter', 'kdencetheme' ),
+							'icon'  => 'bi-twitter',
+							'class' => 'wr-footer-social--twitter',
+						),
+						'linkedin' => array(
+							'label' => __( 'LinkedIn', 'kdencetheme' ),
+							'icon'  => 'bi-linkedin',
+							'class' => 'wr-footer-social--linkedin',
+						),
 					);
-					foreach ( $socials as $key => $url ) {
+					foreach ( $buttons as $key => $button ) {
+						if ( empty( $socials[ $key ] ) ) {
+							continue;
+						}
 						printf(
-							'<a class="wr-social-link" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s">%s</a>',
-							esc_url( $url ),
-							esc_attr( ucfirst( $key ) ),
-							$icons[ $key ] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							'<a class="wr-footer-social %s" href="%s" target="_blank" rel="noopener noreferrer"><i class="bi %s" aria-hidden="true"></i><span>%s</span></a>',
+							esc_attr( $button['class'] ),
+							esc_url( $socials[ $key ] ),
+							esc_attr( $button['icon'] ),
+							esc_html( $button['label'] )
 						);
 					}
 					?>
 				</div>
 			</div>
 
-			<?php
-			$columns = kdence_footer_columns();
-			foreach ( $columns as $location => $column ) {
-				echo '<div class="wr-footer-col">';
-				echo '<h2 class="wr-footer-heading">' . esc_html( $column['title'] ) . '</h2>';
-				if ( has_nav_menu( $location ) ) {
+			<div class="wr-footer-newsletter">
+				<h2 class="wr-footer-newsletter__title"><?php echo esc_html( kdence_option( 'kdence_footer_newsletter_title', __( 'The Best Tech Newsletter Anywhere', 'kdencetheme' ) ) ); ?></h2>
+				<form class="wr-footer-newsletter__form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+					<input type="hidden" name="action" value="kdence_footer_subscribe">
+					<input type="hidden" name="kdence_newsletter_nonce" value="<?php echo esc_attr( wp_create_nonce( 'kdence_footer_subscribe' ) ); ?>">
+					<input type="hidden" name="kdence_newsletter_redirect" value="<?php echo esc_attr( home_url( add_query_arg( array(), $GLOBALS['wp']->request ) ) ); ?>">
+					<label class="screen-reader-text" for="kdence-footer-email"><?php esc_html_e( 'Email address', 'kdencetheme' ); ?></label>
+					<input class="wr-footer-newsletter__input" id="kdence-footer-email" type="email" name="kdence_newsletter_email" placeholder="<?php esc_attr_e( 'Enter Your Email', 'kdencetheme' ); ?>" required>
+					<button class="wr-footer-newsletter__submit" type="submit"><?php esc_html_e( 'Sign Up', 'kdencetheme' ); ?></button>
+				</form>
+				<?php if ( isset( $_GET['kdence_subscribe'] ) ) : ?>
+					<?php $status = sanitize_key( wp_unslash( $_GET['kdence_subscribe'] ) ); ?>
+					<?php if ( 'success' === $status ) : ?>
+						<p class="wr-footer-newsletter__status"><?php esc_html_e( 'Thanks for subscribing!', 'kdencetheme' ); ?></p>
+					<?php elseif ( 'error' === $status ) : ?>
+						<p class="wr-footer-newsletter__status"><?php esc_html_e( 'Please enter a valid email address.', 'kdencetheme' ); ?></p>
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
+
+			<div class="wr-footer-links">
+				<?php
+				if ( has_nav_menu( 'footer-about' ) ) {
 					wp_nav_menu( array(
-						'theme_location' => $location,
+						'theme_location' => 'footer-about',
 						'container'      => false,
 						'menu_class'     => 'wr-footer-menu list-unstyled mb-0',
 						'depth'          => 1,
 					) );
 				} else {
 					echo '<ul class="wr-footer-menu list-unstyled mb-0">';
-					foreach ( $column['links'] as $label => $url ) {
+					foreach ( kdence_footer_links() as $label => $url ) {
 						echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
 					}
 					echo '</ul>';
 				}
-				echo '</div>';
-			}
-			?>
+				?>
+			</div>
 		</div>
 
 		<div class="wr-footer-bottom">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( kdence_option( 'kdence_copyright', 'FixGeekGuide. Independent tech guides.' ) ); ?></p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( kdence_option( 'kdence_copyright', 'FixGeekGuide. All Rights Reserved' ) ); ?></p>
 		</div>
 	</div>
 
