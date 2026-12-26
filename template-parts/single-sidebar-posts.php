@@ -34,17 +34,17 @@ if ( empty( $items ) ) {
 			$categories = get_the_category( $item->ID );
 			$cat_name   = ! empty( $categories ) ? $categories[0]->name : '';
 			?>
-			<a class="wr-sidebar-post" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
+			<a class="wr-card wr-card--compact" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
 				<?php if ( $image_url ) : ?>
-					<span class="wr-sidebar-post__media">
-						<img src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" width="100" height="75">
+					<span class="wr-card__media">
+						<img src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" decoding="async" width="100" height="75">
 					</span>
 				<?php endif; ?>
-				<span class="wr-sidebar-post__body">
+				<span class="wr-card__body">
 					<?php if ( $cat_name ) : ?>
-						<span class="wr-sidebar-post__category"><?php echo esc_html( $cat_name ); ?></span>
+						<span class="wr-card__category"><?php echo esc_html( $cat_name ); ?></span>
 					<?php endif; ?>
-					<span class="wr-sidebar-post__title"><?php echo esc_html( get_the_title( $item ) ); ?></span>
+					<span class="wr-card__title"><?php echo esc_html( get_the_title( $item ) ); ?></span>
 				</span>
 			</a>
 		<?php endforeach; ?>

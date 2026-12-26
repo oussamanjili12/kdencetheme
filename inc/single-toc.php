@@ -18,10 +18,9 @@ if ( ! function_exists( 'kdence_strip_inline_toc' ) ) {
 	 */
 	function kdence_strip_inline_toc( $content ) {
 		return preg_replace(
-			'/^\s*<h[23][^>]*>\s*(?:In this article|In This Article)\s*<\/h[23]>\s*(?:<p[^>]*>\s*<\/p>\s*)*<ol[^>]*>.*?<\/ol>\s*/is',
+			'/<h[23][^>]*>\s*(?:In this article|In This Article)\s*<\/h[23]>\s*(?:<p[^>]*>\s*<\/p>\s*)*<ol[^>]*>.*?<\/ol>\s*/is',
 			'',
-			$content,
-			1
+			$content
 		);
 	}
 }

@@ -29,4 +29,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</a>
 		</div>
 	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/single-sidebar-toc' ); ?>
 </aside>

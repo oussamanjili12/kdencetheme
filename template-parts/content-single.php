@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( has_post_thumbnail() ) : ?>
 		<?php $caption = get_the_post_thumbnail_caption(); ?>
 		<figure class="wr-single__image">
-			<?php the_post_thumbnail( 'kdence-hero', array( 'class' => 'img-fluid' ) ); ?>
+			<?php the_post_thumbnail( 'kdence-hero', array( 'class' => 'img-fluid', 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
 			<?php if ( $caption ) : ?>
 				<figcaption class="wr-single__caption"><?php echo esc_html( $caption ); ?></figcaption>
 			<?php endif; ?>

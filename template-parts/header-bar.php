@@ -29,8 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-expanded="false" aria-controls="wrSearchPanel" aria-label="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
 				<i class="bi bi-search" aria-hidden="true"></i>
 			</button>
-			<button class="wr-icon-btn wr-theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'kdencetheme' ); ?>" aria-pressed="false">
-				<i class="bi bi-circle-half" aria-hidden="true"></i>
+			<button class="wr-icon-btn wr-theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Switch to dark mode', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Switch to dark mode', 'kdencetheme' ); ?>" aria-pressed="false">
+				<i class="bi bi-moon-stars" aria-hidden="true"></i>
 			</button>
 			<button class="wr-menu-toggle" type="button" aria-controls="wrMegaMenu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open menu', 'kdencetheme' ); ?>">
 				<i class="bi bi-list" aria-hidden="true"></i>

@@ -29,7 +29,12 @@
 			themeToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
 		}
 		if (themeIcon) {
-			themeIcon.className = enabled ? 'bi bi-moon-stars-fill' : 'bi bi-circle-half';
+			themeIcon.className = enabled ? 'bi bi-sun-fill' : 'bi bi-moon-stars';
+		}
+		if (themeToggle) {
+			var label = enabled ? 'Switch to light mode' : 'Switch to dark mode';
+			themeToggle.setAttribute('aria-label', label);
+			themeToggle.setAttribute('title', label);
 		}
 		try {
 			window.localStorage.setItem('kdence-theme', enabled ? 'dark' : 'light');
@@ -212,19 +217,27 @@
 		});
 	}
 
-	// Collapsible "In this article" TOC: closed by default on mobile, open on desktop.
-	var tocDetails = document.querySelector('.wr-article-toc__details');
-	if (tocDetails) {
-		var syncToc = function () {
-			if (!tocDetails.dataset.userToggled) {
-				tocDetails.open = window.innerWidth > 767;
-			}
-		};
-		tocDetails.addEventListener('toggle', function () {
-			tocDetails.dataset.userToggled = 'true';
-		});
-		syncToc();
-		window.addEventListener('resize', syncToc);
+	// Highlight the current section in the table of contents.
+	var tocLinks = new Map();
+	document.querySelectorAll('.toc a, .toc-mobile a').forEach(function (a) {
+		if (a.hash) {
+			tocLinks.set(a.hash.slice(1), a);
+		}
+	});
+	var articleHeadings = document.querySelectorAll('.wr-single__content h2[id], .wr-single__content h3[id]');
+	if (tocLinks.size && articleHeadings.length && 'IntersectionObserver' in window) {
+		var tocObserver = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					tocLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+					var active = tocLinks.get(entry.target.id);
+					if (active) {
+						active.setAttribute('aria-current', 'true');
+					}
+				}
+			});
+		}, { rootMargin: '0px 0px -70% 0px' });
+		articleHeadings.forEach(function (heading) { tocObserver.observe(heading); });
 	}
 
 	// Inline share link copy button.

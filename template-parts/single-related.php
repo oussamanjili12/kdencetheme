@@ -24,7 +24,7 @@ if ( empty( $items ) ) {
 ?>
 <section class="wr-related" aria-labelledby="wr-related-title">
 	<h2 class="wr-related__title" id="wr-related-title"><?php esc_html_e( 'Related posts', 'kdencetheme' ); ?></h2>
-	<div class="wr-related__grid">
+	<div class="wr-card-grid">
 		<?php foreach ( $items as $item ) : ?>
 			<?php
 			$image_url  = has_post_thumbnail( $item->ID )
@@ -33,15 +33,17 @@ if ( empty( $items ) ) {
 			$categories = get_the_category( $item->ID );
 			$cat_name   = ! empty( $categories ) ? $categories[0]->name : '';
 			?>
-			<a class="wr-related__card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
+			<a class="wr-card wr-card--related" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
 				<?php if ( $image_url ) : ?>
-					<span class="wr-related__media"><img src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" width="300" height="169"></span>
+					<span class="wr-card__media">
+						<img src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" decoding="async" width="640" height="360">
+					</span>
 				<?php endif; ?>
-				<span class="wr-related__body">
+				<span class="wr-card__body">
 					<?php if ( $cat_name ) : ?>
-						<span class="wr-related__category"><?php echo esc_html( $cat_name ); ?></span>
+						<span class="wr-card__category"><?php echo esc_html( $cat_name ); ?></span>
 					<?php endif; ?>
-					<span class="wr-related__headline"><?php echo esc_html( get_the_title( $item ) ); ?></span>
+					<span class="wr-card__title"><?php echo esc_html( get_the_title( $item ) ); ?></span>
 				</span>
 			</a>
 		<?php endforeach; ?>

@@ -602,7 +602,6 @@ if ( ! function_exists( 'kdence_header_nav_items' ) ) {
 			__( 'Features', 'kdencetheme' )   => home_url( '/category/features/' ),
 			__( 'Windows', 'kdencetheme' )    => home_url( '/category/windows/' ),
 			__( 'Smart Home', 'kdencetheme' ) => home_url( '/category/smart-home/' ),
-			__( 'Explore', 'kdencetheme' )    => home_url( '/category/reviews/' ),
 		);
 
 		return apply_filters( 'kdence_header_nav_items', $items );
