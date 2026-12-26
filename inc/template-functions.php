@@ -73,8 +73,9 @@ if ( ! function_exists( 'kdence_logo' ) ) {
 		$name = kdence_site_name();
 		if ( 0 === stripos( $name, 'fixgeekguide' ) ) {
 			printf(
-				'<span class="wr-wordmark%s"><span class="wr-wordmark__lead">Fix</span><span class="wr-wordmark__mid">Geek</span><span class="wr-wordmark__tail">Guide</span></span>',
-				$footer ? ' wr-wordmark--footer' : ''
+				'<span class="wr-wordmark%s"><span class="wr-wordmark__lead">Fix</span>%s</span>',
+				$footer ? ' wr-wordmark--footer' : '',
+				esc_html( substr( $name, 3 ) )
 			);
 			return;
 		}
@@ -656,10 +657,6 @@ if ( ! function_exists( 'kdence_breadcrumbs' ) ) {
 			}
 		}
 		echo '<a href="' . esc_url( get_category_link( $category->term_id ) ) . '">' . esc_html( $category->name ) . '</a>';
-		if ( is_singular( 'post' ) ) {
-			echo '<span class="wr-crumb-nav__sep" aria-hidden="true">&rsaquo;</span>';
-			echo '<span class="wr-crumb-nav__current">' . esc_html( get_the_title() ) . '</span>';
-		}
 		echo '</nav>';
 	}
 }

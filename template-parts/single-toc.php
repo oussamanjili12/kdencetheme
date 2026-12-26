@@ -1,6 +1,6 @@
 <?php
 /**
- * Collapsible "In this article" table of contents box.
+ * Mobile collapsible "In this article" table of contents.
  *
  * @package FixGeekGuide
  */
@@ -14,15 +14,13 @@ if ( count( $items ) < 2 ) {
 	return;
 }
 ?>
-<nav class="fgg-toc" aria-label="<?php esc_attr_e( 'In this article', 'kdencetheme' ); ?>">
-	<details>
-		<summary><?php esc_html_e( 'In this article', 'kdencetheme' ); ?><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
-		<ol>
-			<?php foreach ( $items as $item ) : ?>
-				<li class="fgg-toc__item--h<?php echo esc_attr( (string) $item['level'] ); ?>">
-					<a href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
-				</li>
-			<?php endforeach; ?>
-		</ol>
-	</details>
-</nav>
+<details class="toc-mobile" aria-label="<?php esc_attr_e( 'In this article', 'kdencetheme' ); ?>">
+	<summary><?php esc_html_e( 'In this article', 'kdencetheme' ); ?></summary>
+	<ol>
+		<?php foreach ( $items as $item ) : ?>
+			<li class="toc__item--h<?php echo esc_attr( (string) $item['level'] ); ?>">
+				<a href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
+			</li>
+		<?php endforeach; ?>
+	</ol>
+</details>
