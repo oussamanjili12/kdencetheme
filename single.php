@@ -1,6 +1,6 @@
 <?php
 /**
- * Single post template: full-width header + featured image/content + sidebar.
+ * Single post template: header and footer only.
  *
  * @package FixGeekGuide
  */
@@ -10,34 +10,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
-?>
-
-<section id="page" class="wr-page-content">
-	<div class="wr-container">
-		<?php
-		while ( have_posts() ) :
-			the_post();
-			get_template_part( 'template-parts/single-header' );
-			?>
-			<div class="row wr-single-layout">
-				<div class="col-lg-8 wr-single-main">
-					<?php
-					get_template_part( 'template-parts/content', 'single' );
-
-					if ( comments_open() || get_comments_number() ) {
-						comments_template();
-					}
-					?>
-				</div>
-				<div class="col-lg-4 wr-single-sidebar-col">
-					<?php get_sidebar( 'single' ); ?>
-					<?php get_template_part( 'template-parts/single-sidebar-posts' ); ?>
-				</div>
-			</div>
-			<?php
-		endwhile;
-		?>
-	</div>
-</section>
-
-<?php get_footer(); ?>
+get_footer();
