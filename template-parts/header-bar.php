@@ -1,6 +1,6 @@
 <?php
 /**
- * Dark top bar: branding, centered primary nav, subscribe block and social icons.
+ * Dark top bar: branding, centered primary nav, search, theme toggle and menu button.
  *
  * @package FixGeekGuide
  */
@@ -8,15 +8,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-$follow = kdence_follow_links();
-$social = array(
-	'facebook' => array( 'bi-facebook', $follow['facebook'], __( 'Facebook', 'kdencetheme' ) ),
-	'x'        => array( 'bi-twitter-x', $follow['x'], __( 'X', 'kdencetheme' ) ),
-	'linkedin' => array( 'bi-linkedin', kdence_option( 'kdence_linkedin_url', 'https://www.linkedin.com/company/fixgeekguide' ), __( 'LinkedIn', 'kdencetheme' ) ),
-	'rss'      => array( 'bi-rss', get_bloginfo( 'rss2_url' ), __( 'RSS Feed', 'kdencetheme' ) ),
-	'mail'     => array( 'bi-envelope', '#wr-subscribe', __( 'Newsletter', 'kdencetheme' ) ),
-);
 ?>
 <div class="wr-header-bar">
 	<div class="wr-container wr-header-inner">
@@ -35,16 +26,6 @@ $social = array(
 		</nav>
 
 		<div class="wr-header-actions">
-			<a class="wr-header-subscribe" href="#wr-subscribe"><?php esc_html_e( 'Subscribe', 'kdencetheme' ); ?></a>
-
-			<div class="wr-header-socials">
-				<?php foreach ( $social as $item ) : ?>
-					<a class="wr-header-social" href="<?php echo esc_url( $item[1] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $item[2] ); ?>">
-						<i class="bi <?php echo esc_attr( $item[0] ); ?>" aria-hidden="true"></i>
-					</a>
-				<?php endforeach; ?>
-			</div>
-
 			<button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-expanded="false" aria-controls="wrSearchPanel" aria-label="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
 				<i class="bi bi-search" aria-hidden="true"></i>
 			</button>

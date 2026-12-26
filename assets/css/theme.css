@@ -449,46 +449,6 @@ body.dark-mode .wr-primary-nav ul.children a:hover {
 	min-width: 0;
 }
 
-.wr-header-subscribe {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	height: 54px;
-	padding: 0 20px;
-	background: #e07d02;
-	color: #ffffff;
-	font-size: 14px;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
-.wr-header-subscribe:hover {
-	background: #c96e02;
-	color: #ffffff;
-}
-
-.wr-header-socials {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-}
-
-.wr-header-social {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 30px;
-	height: 44px;
-	color: #ffffff;
-	font-size: 17px;
-}
-
-.wr-header-social:hover {
-	color: #00a1f1;
-}
-
 .wr-icon-btn {
 	display: inline-flex;
 	align-items: center;
@@ -2991,12 +2951,6 @@ body.dark-mode .wr-subscribe__right .wr-google-btn {
 	}
 }
 
-@media (max-width: 1199.98px) {
-	.wr-header-socials {
-		display: none;
-	}
-}
-
 .wr-header-bar :focus-visible {
 	outline-color: #00a1f1;
 }
@@ -3004,10 +2958,6 @@ body.dark-mode .wr-subscribe__right .wr-google-btn {
 @media (max-width: 575.98px) {
 	.wr-header-inner {
 		height: 54px;
-	}
-
-	.wr-header-subscribe {
-		display: none;
 	}
 
 	.wr-header-left {
