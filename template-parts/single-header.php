@@ -28,7 +28,7 @@ $excerpt      = has_excerpt()
 	<div class="wr-post-header__meta">
 		<div class="article-editor">
 			<a class="article-editor__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-label="<?php echo esc_attr( get_the_author() ); ?>">
-				<?php echo get_avatar( $author_id, 88, '', get_the_author(), array( 'class' => 'article-editor__avatar-img' ) ); ?>
+				<?php echo get_avatar( $author_id, 40, '', get_the_author(), array( 'class' => 'article-editor__avatar-img' ) ); ?>
 			</a>
 		</div>
 		<div class="wr-post-header__byline">
