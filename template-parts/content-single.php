@@ -29,7 +29,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 		'after'  => '</div>',
 	) ); ?>
 
-	<footer class="wr-single__footer">
-		<?php the_tags( '<span class="wr-tags">', ' ', '</span>' ); ?>
-	</footer>
 </article>

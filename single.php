@@ -24,9 +24,6 @@ get_header();
 					<?php
 					get_template_part( 'template-parts/content', 'single' );
 
-					get_template_part( 'template-parts/single-author-box' );
-					get_template_part( 'template-parts/single-keep-up' );
-
 					if ( comments_open() || get_comments_number() ) {
 						comments_template();
 					}
@@ -40,10 +37,6 @@ get_header();
 			<?php
 		endwhile;
 		?>
-	</div>
-
-	<div class="wr-container wr-container--wide">
-		<?php get_template_part( 'template-parts/single-discover' ); ?>
 	</div>
 </section>
 
