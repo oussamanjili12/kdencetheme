@@ -15,15 +15,19 @@ if ( post_password_required() ) {
 
 $comment_count = get_comments_number();
 ?>
+<?php
+/*
+ * When Disqus is active it renders in an iframe: set Roboto, #333333 text,
+ * #075A98 links and #F2A000 accent in Disqus Admin → Appearance. Theme CSS
+ * here only controls the container, header row toggle and spacing.
+ */
+?>
 <section class="wr-comments" id="comments" aria-labelledby="wr-comments-title">
 	<div class="wr-comments__header">
-		<div class="wr-comments__heading">
-			<i class="bi bi-chat wr-comments__icon" aria-hidden="true"></i>
-			<h2 class="wr-comments__title" id="wr-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></h2>
+		<button type="button" class="wr-comments__toggle" aria-expanded="true" aria-controls="wr-comments-body">
+			<span class="wr-comments__label" id="wr-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></span>
 			<span class="wr-comments__count"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
-		</div>
-		<button type="button" class="btn wr-comments__toggle" aria-expanded="true" aria-controls="wr-comments-body" aria-label="<?php esc_attr_e( 'Toggle comments', 'kdencetheme' ); ?>">
-			<i class="bi bi-chevron-up" aria-hidden="true"></i>
+			<i class="bi bi-chevron-up wr-comments__chevron" aria-hidden="true"></i>
 		</button>
 	</div>
 

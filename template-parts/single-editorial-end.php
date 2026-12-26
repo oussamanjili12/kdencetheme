@@ -24,11 +24,16 @@ $author_bio  = get_the_author_meta( 'description' );
 if ( ! $author_bio ) {
 	$author_bio = __( 'Writes practical guides and tech coverage.', 'kdencetheme' );
 }
+
+$disqus_active = function_exists( 'dsq_is_installed' )
+	|| defined( 'DISQUS_VERSION' )
+	|| get_option( 'disqus_shortname' )
+	|| get_option( 'dsq_shortname' );
 ?>
 <div class="ed-end">
 	<?php if ( ! empty( $related ) ) : ?>
 		<section class="ed-related" aria-labelledby="ed-related-title">
-			<h2 class="ed-end__title" id="ed-related-title"><?php esc_html_e( 'Related articles', 'kdencetheme' ); ?></h2>
+			<h2 class="section-title" id="ed-related-title"><?php esc_html_e( 'Related articles', 'kdencetheme' ); ?></h2>
 			<ul class="ed-related__list">
 				<?php foreach ( $related as $item ) : ?>
 					<li>
@@ -40,8 +45,8 @@ if ( ! $author_bio ) {
 		</section>
 	<?php endif; ?>
 
-	<section class="ed-author" aria-labelledby="ed-author-name">
-		<h2 class="ed-end__title" id="ed-author-name"><?php esc_html_e( 'About the author', 'kdencetheme' ); ?></h2>
+	<section class="ed-author" aria-labelledby="ed-author-title">
+		<h2 class="section-title" id="ed-author-title"><?php esc_html_e( 'About the author', 'kdencetheme' ); ?></h2>
 		<div class="ed-author__inner">
 			<a class="ed-author__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-hidden="true" tabindex="-1">
 				<?php echo get_avatar( $author_id, 64, '', $author_name, array( 'class' => 'ed-author__avatar-img' ) ); ?>
@@ -53,9 +58,19 @@ if ( ! $author_bio ) {
 		</div>
 	</section>
 
-	<?php
-	if ( comments_open() || get_comments_number() ) {
-		comments_template();
-	}
-	?>
+	<?php if ( $disqus_active ) : ?>
+		<?php
+		/*
+		 * Disqus renders inside an iframe: theme CSS cannot style its typography.
+		 * Configure font (Roboto), text (#333333), links (#075A98) and accent
+		 * (#F2A000) in Disqus Admin → Appearance; CSS here styles container and spacing only.
+		 */
+		?>
+		<section class="ed-disqus" id="comments" aria-labelledby="ed-comments-title">
+			<h2 class="section-title" id="ed-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></h2>
+			<div id="disqus_thread" class="ed-disqus__thread"></div>
+		</section>
+	<?php elseif ( comments_open() || get_comments_number() ) : ?>
+		<?php comments_template(); ?>
+	<?php endif; ?>
 </div>

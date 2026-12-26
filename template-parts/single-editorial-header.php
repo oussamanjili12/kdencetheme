@@ -1,6 +1,6 @@
 <?php
 /**
- * Article heading: one H1, author/avatar and publication date.
+ * Article heading: wayfinding breadcrumb, one H1, author/avatar, date and read time.
  *
  * @package FixGeekGuide
  */
@@ -10,17 +10,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $author_id = (int) get_the_author_meta( 'ID' );
+$words     = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', get_the_ID() ) ) );
+$speed     = max( 50, absint( get_theme_mod( 'kdence_byline_reading_speed', 200 ) ) );
+$minutes   = max( 1, (int) ceil( $words / $speed ) );
+$category  = get_the_category();
+$category  = ! empty( $category ) ? $category[0] : null;
 ?>
 <header class="ed-entry-header">
+	<?php if ( $category ) : ?>
+		<nav class="ed-wayfinding" aria-label="<?php esc_attr_e( 'Breadcrumb', 'kdencetheme' ); ?>">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'kdencetheme' ); ?></a>
+			<span class="ed-wayfinding__sep" aria-hidden="true">&rsaquo;</span>
+			<a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
+		</nav>
+	<?php endif; ?>
+
 	<h1 class="ed-entry-title"><?php the_title(); ?></h1>
+
 	<div class="ed-byline">
 		<a class="ed-byline__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-label="<?php echo esc_attr( get_the_author() ); ?>">
 			<?php echo get_avatar( $author_id, 40, '', get_the_author(), array( 'class' => 'ed-byline__avatar-img' ) ); ?>
 		</a>
-		<span class="ed-byline__text">
+		<div class="ed-byline__text">
 			<a class="ed-byline__author" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php the_author(); ?></a>
-			<span class="ed-byline__sep" aria-hidden="true">&middot;</span>
+			<span class="ed-byline__sep" aria-hidden="true">|</span>
 			<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
-		</span>
+			<span class="ed-byline__sep" aria-hidden="true">|</span>
+			<span><?php echo esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'kdencetheme' ), absint( $minutes ) ) ); ?></span>
+		</div>
 	</div>
 </header>
