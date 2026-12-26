@@ -1,6 +1,6 @@
 <?php
 /**
- * Four related posts in the single post sidebar column.
+ * Most read posts in the single post sidebar column.
  *
  * @package FixGeekGuide
  */
@@ -9,11 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$title = get_theme_mod( 'kdence_sidebar_posts_title', __( 'You may also like', 'kdencetheme' ) );
+$title = get_theme_mod( 'kdence_sidebar_posts_title', __( 'Most read', 'kdencetheme' ) );
 $items = get_posts( array(
 	'post_type'           => 'post',
 	'post_status'         => 'publish',
 	'posts_per_page'      => 4,
+	'orderby'             => 'comment_count',
+	'order'               => 'DESC',
 	'exclude'             => array( get_the_ID() ),
 	'ignore_sticky_posts' => true,
 	'suppress_filters'    => false,
@@ -28,24 +30,17 @@ if ( empty( $items ) ) {
 	<div class="wr-sidebar-posts__list">
 		<?php foreach ( $items as $item ) : ?>
 			<?php
-			$image_url  = has_post_thumbnail( $item->ID )
+			$image_url = has_post_thumbnail( $item->ID )
 				? get_the_post_thumbnail_url( $item->ID, 'medium' )
 				: ( function_exists( 'kdence_hero_image_url' ) ? kdence_hero_image_url( $item->ID ) : '' );
-			$categories = get_the_category( $item->ID );
-			$cat_name   = ! empty( $categories ) ? $categories[0]->name : '';
 			?>
-			<a class="wr-card wr-card--compact" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
+			<a class="mini-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
 				<?php if ( $image_url ) : ?>
-					<span class="wr-card__media">
-						<img src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" decoding="async" width="100" height="75">
+					<span class="mini-card__media">
+						<img src="<?php echo esc_url( $image_url ); ?>" alt="" loading="lazy" decoding="async" width="96" height="60">
 					</span>
 				<?php endif; ?>
-				<span class="wr-card__body">
-					<?php if ( $cat_name ) : ?>
-						<span class="wr-card__category"><?php echo esc_html( $cat_name ); ?></span>
-					<?php endif; ?>
-					<span class="wr-card__title"><?php echo esc_html( get_the_title( $item ) ); ?></span>
-				</span>
+				<span class="mini-card__title"><?php echo esc_html( get_the_title( $item ) ); ?></span>
 			</a>
 		<?php endforeach; ?>
 	</div>

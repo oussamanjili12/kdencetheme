@@ -25,6 +25,7 @@
 
 	function applyDarkMode(enabled) {
 		document.body.classList.toggle('dark-mode', enabled);
+		document.documentElement.setAttribute('data-theme', enabled ? 'dark' : 'light');
 		if (themeToggle) {
 			themeToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
 		}

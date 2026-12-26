@@ -43,9 +43,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 							continue;
 						}
 						printf(
-							'<a class="wr-footer-social %s" href="%s" target="_blank" rel="noopener noreferrer"><i class="bi %s" aria-hidden="true"></i><span>%s</span></a>',
+							'<a class="wr-footer-social %s" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s"><i class="bi %s" aria-hidden="true"></i><span>%s</span></a>',
 							esc_attr( $button['class'] ),
 							esc_url( $socials[ $key ] ),
+							esc_attr( $button['label'] ),
 							esc_attr( $button['icon'] ),
 							esc_html( $button['label'] )
 						);
@@ -75,6 +76,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 
 			<div class="wr-footer-links">
+				<h2 class="wr-footer-heading"><?php esc_html_e( 'Site links', 'kdencetheme' ); ?></h2>
 				<?php
 				if ( has_nav_menu( 'footer-about' ) ) {
 					wp_nav_menu( array(

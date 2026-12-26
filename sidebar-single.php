@@ -21,11 +21,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<a class="wr-ad__card" href="<?php echo esc_url( kdence_option( 'kdence_sidebar_ad_url', 'https://www.opera.com/download' ) ); ?>" target="_blank" rel="noopener noreferrer sponsored">
 				<img class="wr-ad__logo" src="<?php echo esc_url( kdence_asset( 'images/opera-ad.png' ) ); ?>" alt="Opera">
 				<span class="wr-ad__button"><?php esc_html_e( 'DOWNLOAD', 'kdencetheme' ); ?></span>
-				<span class="wr-ad__steps">
-					<span>1. <?php esc_html_e( 'Click “Download”', 'kdencetheme' ); ?></span>
-					<span>2. <?php esc_html_e( 'Install Opera browser', 'kdencetheme' ); ?></span>
-					<span>3. <?php esc_html_e( 'Open &amp; enjoy', 'kdencetheme' ); ?></span>
-				</span>
+				<ol class="wr-ad__steps">
+					<li>1. <?php esc_html_e( 'Click “Download”', 'kdencetheme' ); ?></li>
+					<li>2. <?php esc_html_e( 'Install Opera browser', 'kdencetheme' ); ?></li>
+					<li>3. <?php esc_html_e( 'Open &amp; enjoy', 'kdencetheme' ); ?></li>
+				</ol>
 			</a>
 		</div>
 	<?php endif; ?>

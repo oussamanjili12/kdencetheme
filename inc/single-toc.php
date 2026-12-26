@@ -17,11 +17,14 @@ if ( ! function_exists( 'kdence_strip_inline_toc' ) ) {
 	 * @return string
 	 */
 	function kdence_strip_inline_toc( $content ) {
-		return preg_replace(
-			'/<h[23][^>]*>\s*(?:In this article|In This Article)\s*<\/h[23]>\s*(?:<p[^>]*>\s*<\/p>\s*)*<ol[^>]*>.*?<\/ol>\s*/is',
-			'',
-			$content
+		$patterns = array(
+			'/<h[1-6][^>]*>\s*(?:In this article|In This Article|Table of Contents)\s*<\/h[1-6]>\s*(?:<(?:p|div)[^>]*>\s*<\/(?:p|div)>\s*)*<(?:ol|ul)[^>]*>.*?<\/(?:ol|ul)>(?:\s*<\/div>)?/is',
+			'/<h[1-6][^>]*>\s*(?:In this article|In This Article)\s*<\/h[1-6]>\s*/is',
 		);
+		foreach ( $patterns as $pattern ) {
+			$content = preg_replace( $pattern, '', $content );
+		}
+		return $content;
 	}
 }
 
