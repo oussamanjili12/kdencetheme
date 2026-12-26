@@ -1,6 +1,6 @@
 <?php
 /**
- * Single post sidebar: widget area + default 300x250 advertisement.
+ * Single post sidebar — controlled entirely from Appearance → Widgets → Single Post Sidebar.
  *
  * @package FixGeekGuide
  */
@@ -12,23 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 <aside class="wr-single-sidebar" aria-label="<?php esc_attr_e( 'Article sidebar', 'kdencetheme' ); ?>">
 	<?php if ( is_active_sidebar( 'single-sidebar' ) ) : ?>
 		<?php dynamic_sidebar( 'single-sidebar' ); ?>
-	<?php elseif ( get_theme_mod( 'kdence_show_sidebar_ad', true ) ) : ?>
-		<div class="wr-ad">
-			<div class="wr-ad__label">
-				<span><?php esc_html_e( 'Advertisement', 'kdencetheme' ); ?></span>
-				<span class="wr-ad__controls"><i class="bi bi-info-circle" aria-hidden="true"></i><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></span>
-			</div>
-			<a class="wr-ad__card" href="<?php echo esc_url( kdence_option( 'kdence_sidebar_ad_url', 'https://www.opera.com/download' ) ); ?>" target="_blank" rel="noopener noreferrer sponsored">
-				<img class="wr-ad__logo" src="<?php echo esc_url( kdence_asset( 'images/opera-ad.png' ) ); ?>" alt="Opera">
-				<span class="wr-ad__button"><?php esc_html_e( 'DOWNLOAD', 'kdencetheme' ); ?></span>
-				<ol class="wr-ad__steps">
-					<li>1. <?php esc_html_e( 'Click “Download”', 'kdencetheme' ); ?></li>
-					<li>2. <?php esc_html_e( 'Install Opera browser', 'kdencetheme' ); ?></li>
-					<li>3. <?php esc_html_e( 'Open &amp; enjoy', 'kdencetheme' ); ?></li>
-				</ol>
-			</a>
+	<?php elseif ( current_user_can( 'edit_theme_options' ) ) : ?>
+		<div class="wr-widget wr-widget--empty">
+			<h2 class="wr-widget__title"><?php esc_html_e( 'Single Post Sidebar', 'kdencetheme' ); ?></h2>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: link to the WordPress widgets screen */
+					esc_html__( 'Add widgets to control this sidebar from %s.', 'kdencetheme' ),
+					'<a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">' . esc_html__( 'Appearance → Widgets', 'kdencetheme' ) . '</a>'
+				);
+				?>
+			</p>
 		</div>
 	<?php endif; ?>
-
-	<?php get_template_part( 'template-parts/single-sidebar-toc' ); ?>
 </aside>

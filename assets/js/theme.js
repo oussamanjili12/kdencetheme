@@ -220,7 +220,7 @@
 
 	// Highlight the current section in the table of contents.
 	var tocLinks = new Map();
-	document.querySelectorAll('.toc a, .toc-mobile a').forEach(function (a) {
+	document.querySelectorAll('.fgg-toc a, .toc a, .toc-mobile a').forEach(function (a) {
 		if (a.hash) {
 			tocLinks.set(a.hash.slice(1), a);
 		}
@@ -242,7 +242,7 @@
 	}
 
 	// Inline share link copy button.
-	var copyBtn = document.querySelector('.wr-share__copy');
+	var copyBtn = document.querySelector('.fgg-share-copy, .wr-share__copy');
 	if (copyBtn) {
 		copyBtn.addEventListener('click', function () {
 			var icon = copyBtn.querySelector('.bi');
