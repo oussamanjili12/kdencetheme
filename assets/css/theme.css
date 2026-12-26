@@ -194,26 +194,28 @@ body.dark-mode .site-header {
 }
 
 .wr-menu-toggle {
-	display: none;
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 44px;
-	height: 44px;
+	flex: 0 0 auto;
+	width: 54px;
+	height: 54px;
 	padding: 0;
-	border: 0;
-	background: transparent;
+	border: 1px solid #3a3a3a;
+	border-left: 0;
+	background: #141414;
 	color: #ffffff;
 	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
 }
 
-@media (max-width: 1199.98px) {
-	.wr-menu-toggle {
-		display: inline-flex;
-	}
+.wr-menu-toggle:hover {
+	background: #222222;
+	color: #00a1f1;
 }
 
 .wr-menu-toggle .bi {
-	font-size: 28px;
+	font-size: 24px;
 	line-height: 1;
 }
 
