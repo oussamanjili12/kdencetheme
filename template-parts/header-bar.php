@@ -27,23 +27,11 @@ $social = array(
 		</div>
 
 		<nav class="wr-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
-			<?php
-			if ( has_nav_menu( 'primary' ) ) {
-				wp_nav_menu( array(
-					'theme_location' => 'primary',
-					'container'      => false,
-					'menu_class'     => 'menu list-unstyled mb-0',
-					'depth'          => 3,
-				) );
-			} else {
-				echo '<ul class="wr-primary-nav__list list-unstyled mb-0">';
-				wp_list_categories( array(
-					'title_li' => '',
-					'number'   => 5,
-				) );
-				echo '</ul>';
-			}
-			?>
+			<ul class="wr-primary-nav__list list-unstyled mb-0">
+				<?php foreach ( kdence_header_nav_items() as $label => $url ) : ?>
+					<li class="cat-item"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
 		</nav>
 
 		<div class="wr-header-actions">

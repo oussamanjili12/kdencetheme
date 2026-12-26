@@ -587,3 +587,24 @@ if ( ! function_exists( 'kdence_mega_columns' ) ) {
 		return apply_filters( 'kdence_mega_columns', $columns );
 	}
 }
+
+if ( ! function_exists( 'kdence_header_nav_items' ) ) {
+	/**
+	 * Curated links for the new dark header bar. The legacy WordPress `primary`
+	 * menu is intentionally not used so old demo items cannot reappear.
+	 * Override with the `kdence_header_nav_items` filter.
+	 *
+	 * @return array
+	 */
+	function kdence_header_nav_items() {
+		$items = array(
+			__( 'News', 'kdencetheme' )       => home_url( '/category/news/' ),
+			__( 'Features', 'kdencetheme' )   => home_url( '/category/features/' ),
+			__( 'Windows', 'kdencetheme' )    => home_url( '/category/windows/' ),
+			__( 'Smart Home', 'kdencetheme' ) => home_url( '/category/smart-home/' ),
+			__( 'Explore', 'kdencetheme' )    => home_url( '/category/reviews/' ),
+		);
+
+		return apply_filters( 'kdence_header_nav_items', $items );
+	}
+}

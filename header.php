@@ -42,26 +42,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 	<div class="offcanvas-body">
 		<nav class="wr-offcanvas-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
-			<?php
-			if ( has_nav_menu( 'secondary' ) ) {
-				wp_nav_menu( array(
-					'theme_location' => 'secondary',
-					'container'      => false,
-					'menu_class'     => 'wr-offcanvas-menu list-unstyled mb-0',
-					'depth'          => 2,
-				) );
-			} else {
-				?>
-				<ul class="wr-offcanvas-menu list-unstyled mb-0">
-					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'kdencetheme' ); ?></a></li>
-				</ul>
-				<?php
-				wp_list_categories( array(
-					'title_li' => '',
-					'number'   => 12,
-				) );
-			}
-			?>
+			<ul class="wr-offcanvas-menu list-unstyled mb-0">
+				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'kdencetheme' ); ?></a></li>
+				<?php foreach ( kdence_header_nav_items() as $label => $url ) : ?>
+					<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+				<?php endforeach; ?>
+				<?php foreach ( kdence_mega_columns() as $column ) : ?>
+					<?php foreach ( $column as $label => $url ) : ?>
+						<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+					<?php endforeach; ?>
+				<?php endforeach; ?>
+			</ul>
 		</nav>
 	</div>
 </div>
