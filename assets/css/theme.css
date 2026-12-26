@@ -750,24 +750,29 @@ body.dark-mode .wr-header-ad__inner {
 .wr-tags-trending__inner {
 	display: flex;
 	align-items: center;
-	flex-wrap: wrap;
-	gap: 12px 24px;
+	flex-wrap: nowrap;
+	gap: 32px;
 	min-height: 60px;
-	padding: 10px 16px;
+	padding: 0 16px 6px;
 	background: #f5f5f5;
 	border-radius: 4px;
-	white-space: normal;
-	overflow-x: visible;
-	scrollbar-width: none;
+	white-space: nowrap;
+	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: #a8bbbf #f5f5f5;
 }
 
 .wr-tags-trending__inner::-webkit-scrollbar {
-	display: none;
+	height: 6px;
 }
 
-.wr-tags-trending__list {
-	flex-wrap: wrap;
-	gap: 10px 24px;
+.wr-tags-trending__inner::-webkit-scrollbar-track {
+	background: #f5f5f5;
+}
+
+.wr-tags-trending__inner::-webkit-scrollbar-thumb {
+	background: #a8bbbf;
+	border-radius: 3px;
 }
 
 .wr-tags-trending__label {
@@ -790,16 +795,17 @@ body.dark-mode .wr-header-ad__inner {
 .wr-tags-trending__list {
 	display: flex;
 	align-items: center;
-	flex: 1 1 auto;
-	min-width: 0;
-	flex-wrap: wrap;
-	gap: 10px 24px;
+	flex: 0 0 auto;
+	flex-wrap: nowrap;
+	gap: 32px;
+	white-space: nowrap;
 }
 
 .wr-tags-trending__list a {
 	color: #1b1d21;
 	font-size: 15px;
 	font-weight: 500;
+	white-space: nowrap;
 }
 
 .wr-tags-trending__list a:hover,
@@ -813,6 +819,15 @@ body.dark-mode .wr-tags-trending {
 
 body.dark-mode .wr-tags-trending__inner {
 	background: #1c2026;
+	scrollbar-color: #333b45 #1c2026;
+}
+
+body.dark-mode .wr-tags-trending__inner::-webkit-scrollbar-track {
+	background: #1c2026;
+}
+
+body.dark-mode .wr-tags-trending__inner::-webkit-scrollbar-thumb {
+	background: #333b45;
 }
 
 body.dark-mode .wr-tags-trending__list a {
@@ -820,17 +835,13 @@ body.dark-mode .wr-tags-trending__list a {
 }
 
 @media (max-width: 575.98px) {
-	.wr-tags-trending__inner {
-		gap: 10px 16px;
-	}
-
+	.wr-tags-trending__inner,
 	.wr-tags-trending__list {
-		gap: 8px 16px;
+		gap: 24px;
 	}
 
 	.wr-tags-trending__list a {
 		font-size: 14px;
-		white-space: normal;
 	}
 }
 
