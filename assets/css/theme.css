@@ -334,7 +334,7 @@ body.dark-mode .site-header {
 	min-height: 54px;
 	white-space: nowrap;
 	color: #ffffff;
-	font-size: 14px;
+	font-size: 16px;
 	font-weight: 700;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
@@ -604,6 +604,7 @@ body.dark-mode .wr-header-mega__col {
 /* Ad slot 12px below the header */
 .wr-header-ad {
 	padding-top: 12px;
+	margin-bottom: 32px;
 	background: #ffffff;
 	background-image: radial-gradient(#eceff3 1px, transparent 1px);
 	background-size: 8px 8px;
@@ -806,14 +807,14 @@ body.dark-mode .wr-header-ad {
 	flex: 0 0 auto;
 	gap: 6px;
 	padding-left: 14px;
-	color: #0b7e78;
+	color: #0b6bcb;
 	font-size: 16px;
 	font-weight: 700;
 	text-transform: uppercase;
 }
 
 .wr-tags-trending__label .bi {
-	color: #21c895;
+	color: #0b6bcb;
 	font-size: 18px;
 	line-height: 1;
 }
@@ -830,14 +831,14 @@ body.dark-mode .wr-header-ad {
 
 .wr-tags-trending__list a {
 	color: #1b1d21;
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 500;
 	white-space: nowrap;
 }
 
 .wr-tags-trending__list a:hover,
 .wr-tags-trending__list a:focus-visible {
-	color: #0078b8;
+	color: #0b6bcb;
 }
 
 body.dark-mode .wr-tags-trending {
@@ -868,7 +869,7 @@ body.dark-mode .wr-tags-trending__list a {
 	}
 
 	.wr-tags-trending__list a {
-		font-size: 14px;
+		font-size: 16px;
 	}
 }
 
@@ -1524,12 +1525,12 @@ body.dark-mode .wr-articles__heading {
 
 .wr-crumb-nav {
 	margin-bottom: 14px;
-	font-size: 16px;
+	font-size: 15px;
 	line-height: 1.4;
 }
 
 .wr-crumb-nav a {
-	color: #0078b8;
+	color: #0b6bcb;
 }
 
 .wr-crumb-nav a:hover {
@@ -1543,17 +1544,17 @@ body.dark-mode .wr-articles__heading {
 
 .wr-post-header__title {
 	margin: 0 0 18px;
-	color: #333333;
-	font-size: 36px;
-	font-weight: 400;
-	line-height: 1.18;
+	color: #1a1a1a;
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 1.2;
 }
 
 .wr-post-header__excerpt {
 	margin: 0 0 20px;
-	color: #333333;
+	color: #4b5563;
 	font-size: 21px;
-	line-height: 1.45;
+	line-height: 1.6;
 }
 
 .wr-post-header__meta {
@@ -1667,7 +1668,7 @@ body.dark-mode .wr-post-header__read-time {
 	}
 
 	.wr-post-header__excerpt {
-		font-size: 17px;
+		font-size: 18px;
 	}
 }
 
