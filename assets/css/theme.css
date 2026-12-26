@@ -1562,16 +1562,30 @@ body.dark-mode .wr-articles__heading {
 
 .wr-post-header__byline {
 	min-width: 0;
+	flex: 1 1 auto;
+	overflow-x: auto;
+	scrollbar-width: none;
 	color: #333333;
 	line-height: 1.45;
+}
+
+.wr-post-header__byline::-webkit-scrollbar {
+	display: none;
 }
 
 .wr-post-header__author-line {
 	display: flex;
 	align-items: center;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	gap: 8px;
 	font-size: 14px;
+	white-space: nowrap;
+}
+
+.wr-post-header__by {
+	color: #70737a;
+	font-size: 14px;
+	white-space: nowrap;
 }
 
 .wr-post-header__author {
@@ -1598,10 +1612,10 @@ body.dark-mode .wr-articles__heading {
 }
 
 .wr-post-header__read-time {
-	margin-top: 4px;
 	color: #70737a;
-	font-size: 13px;
+	font-size: 14px;
 	line-height: 1.45;
+	white-space: nowrap;
 }
 
 body.dark-mode .wr-post-header__title,

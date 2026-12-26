@@ -37,6 +37,7 @@ $excerpt     = has_excerpt()
 		</div>
 		<div class="wr-post-header__byline">
 			<div class="wr-post-header__author-line">
+				<span class="wr-post-header__by"><?php esc_html_e( 'By:', 'kdencetheme' ); ?></span>
 				<a class="wr-post-header__author" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php the_author(); ?></a>
 				<time class="wr-post-header__meta-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
 				<?php if ( $updated > $published ) : ?>
@@ -63,9 +64,8 @@ $excerpt     = has_excerpt()
 						?>
 					</span>
 				<?php endif; ?>
-			</div>
-			<div class="wr-post-header__read-time">
-				<?php echo esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'kdencetheme' ), absint( $minutes ) ) ); ?>
+				<span class="wr-post-header__sep" aria-hidden="true">|</span>
+				<span class="wr-post-header__read-time"><?php echo esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'kdencetheme' ), absint( $minutes ) ) ); ?></span>
 			</div>
 		</div>
 	</div>
