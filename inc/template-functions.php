@@ -548,3 +548,42 @@ if ( ! function_exists( 'kdence_follow_links' ) ) {
 		);
 	}
 }
+
+if ( ! function_exists( 'kdence_mega_columns' ) ) {
+	/**
+	 * Four link columns for the desktop topic directory below the header.
+	 * Override with the `kdence_mega_columns` filter.
+	 *
+	 * @return array
+	 */
+	function kdence_mega_columns() {
+		$columns = array(
+			array(
+				'Windows'  => home_url( '/category/windows/' ),
+				'Mac'      => home_url( '/category/mac/' ),
+				'iPhone'   => home_url( '/category/iphone/' ),
+				'Android'  => home_url( '/category/android/' ),
+			),
+			array(
+				'Smart Home' => home_url( '/category/smart-home/' ),
+				'Office'     => home_url( '/category/office/' ),
+				'Security'   => home_url( '/category/security/' ),
+				'Linux'      => home_url( '/category/linux/' ),
+			),
+			array(
+				'News'     => home_url( '/category/news/' ),
+				'Features' => home_url( '/category/features/' ),
+				'Reviews'  => home_url( '/category/reviews/' ),
+				'Guides'   => home_url( '/category/how-to/' ),
+			),
+			array(
+				__( 'About Us', 'kdencetheme' )        => home_url( '/about/' ),
+				__( 'Contact Us', 'kdencetheme' )      => home_url( '/contact/' ),
+				__( 'Tech Help Forum', 'kdencetheme' ) => home_url( '/forum/' ),
+				__( 'Privacy Policy', 'kdencetheme' )  => kdence_option( 'kdence_privacy_url', home_url( '/privacy-policy/' ) ),
+			),
+		);
+
+		return apply_filters( 'kdence_mega_columns', $columns );
+	}
+}

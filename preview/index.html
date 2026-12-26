@@ -11,8 +11,8 @@
 <body class="home page-template-default">
 
 <header id="masthead" class="site-header">
-  <div class="wr-container">
-    <div class="wr-header-inner">
+  <div class="wr-header-bar">
+    <div class="wr-container wr-header-inner">
       <div class="wr-header-left">
         <button class="wr-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#wrOffcanvas" aria-label="Open menu">
           <i class="bi bi-list" aria-hidden="true"></i>
@@ -21,7 +21,24 @@
           <img class="wr-logo-img" src="../assets/images/logo.png" alt="FixGeekGuide" width="144" height="24">
         </a>
       </div>
+      <nav class="wr-primary-nav" aria-label="Primary navigation">
+        <ul class="wr-primary-nav__list list-unstyled mb-0">
+          <li class="cat-item"><a href="#">News</a></li>
+          <li class="cat-item"><a href="#">Features</a></li>
+          <li class="cat-item"><a href="#">Windows</a></li>
+          <li class="cat-item"><a href="#">Smart Home</a></li>
+          <li class="cat-item"><a href="#">Explore</a></li>
+        </ul>
+      </nav>
       <div class="wr-header-actions">
+        <a class="wr-header-subscribe" href="#wr-subscribe">Subscribe</a>
+        <div class="wr-header-socials">
+          <a class="wr-header-social" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a class="wr-header-social" href="#" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a class="wr-header-social" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a class="wr-header-social" href="#" aria-label="RSS"><i class="bi bi-rss" aria-hidden="true"></i></a>
+          <a class="wr-header-social" href="#" aria-label="Newsletter"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+        </div>
         <button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-label="Search">
           <i class="bi bi-search" aria-hidden="true"></i>
         </button>
@@ -31,6 +48,14 @@
       </div>
     </div>
   </div>
+  <nav class="wr-header-mega" aria-label="Topic directory">
+    <div class="wr-container wr-header-mega__grid">
+      <div class="wr-header-mega__col"><ul class="wr-header-mega__list list-unstyled mb-0"><li><a href="#">Windows</a></li><li><a href="#">Mac</a></li><li><a href="#">iPhone</a></li><li><a href="#">Android</a></li></ul></div>
+      <div class="wr-header-mega__col"><ul class="wr-header-mega__list list-unstyled mb-0"><li><a href="#">Smart Home</a></li><li><a href="#">Office</a></li><li><a href="#">Security</a></li><li><a href="#">Linux</a></li></ul></div>
+      <div class="wr-header-mega__col"><ul class="wr-header-mega__list list-unstyled mb-0"><li><a href="#">News</a></li><li><a href="#">Features</a></li><li><a href="#">Reviews</a></li><li><a href="#">Guides</a></li></ul></div>
+      <div class="wr-header-mega__col"><ul class="wr-header-mega__list list-unstyled mb-0"><li><a href="#">About Us</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Tech Help Forum</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+  </nav>
   <div id="wrSearchPanel" class="collapse wr-search-panel">
     <div class="wr-container">
       <form role="search" class="wr-search-form" action="#"><input type="search" class="wr-search-form__input" placeholder="Search FixGeekGuide…"><button type="submit" class="btn wr-search-form__submit">Search</button></form>
@@ -69,7 +94,7 @@
   </div>
 </section>
 
-<section class="wr-subscribe" aria-label="Subscribe and follow">
+<section class="wr-subscribe" id="wr-subscribe" aria-label="Subscribe and follow">
   <div class="wr-container">
     <div class="wr-subscribe__inner">
       <div class="wr-subscribe__left">

@@ -34,6 +34,7 @@ if ( ! function_exists( 'kdence_customize_register' ) ) {
 			'kdence_telegram_url'    => array( 'https://t.me/FixGeekGuide', __( 'Telegram URL', 'kdencetheme' ), 'url' ),
 			'kdence_instagram_url'   => array( 'https://www.instagram.com/fixgeekguide/', __( 'Instagram URL', 'kdencetheme' ), 'url' ),
 			'kdence_tiktok_url'      => array( 'https://www.tiktok.com/@fixgeekguide', __( 'TikTok URL', 'kdencetheme' ), 'url' ),
+			'kdence_linkedin_url'    => array( 'https://www.linkedin.com/company/fixgeekguide', __( 'LinkedIn URL', 'kdencetheme' ), 'url' ),
 			'kdence_copyright'       => array( 'FixGeekGuide. Independent tech guides.', __( 'Copyright Text', 'kdencetheme' ), 'text' ),
 		);
 

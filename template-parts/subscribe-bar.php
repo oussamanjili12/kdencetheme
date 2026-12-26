@@ -20,7 +20,7 @@ $newsletter_url  = get_theme_mod( 'kdence_newsletter_url', '' );
 $form_action     = $newsletter_url ? $newsletter_url : admin_url( 'admin-post.php' );
 ?>
 
-<section class="wr-subscribe" aria-label="<?php esc_attr_e( 'Subscribe and follow', 'kdencetheme' ); ?>">
+<section class="wr-subscribe" id="wr-subscribe" aria-label="<?php esc_attr_e( 'Subscribe and follow', 'kdencetheme' ); ?>">
 	<div class="wr-container">
 		<div class="wr-subscribe__inner">
 			<div class="wr-subscribe__left">
