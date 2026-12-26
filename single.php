@@ -33,7 +33,6 @@ get_header();
 					?>
 				</div>
 				<div class="col-lg-4 wr-single-sidebar-col">
-					<?php get_template_part( 'template-parts/single-latest-news' ); ?>
 					<?php get_sidebar( 'single' ); ?>
 				</div>
 			</div>
