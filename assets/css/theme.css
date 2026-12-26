@@ -153,7 +153,7 @@ button {
 
 .wr-container {
 	width: 100%;
-	max-width: 1360px;
+	max-width: 1080px;
 	margin: 0 auto;
 	padding-left: 15px;
 	padding-right: 15px;
@@ -1285,11 +1285,6 @@ body.dark-mode .wr-articles__heading {
 
 .wr-page-content {
 	padding: 36px 0 55px;
-}
-
-/* Single posts: 1024px content area (1054px incl. 15px side padding). */
-body.single .wr-page-content > .wr-container:not(.wr-container--wide) {
-	max-width: 1054px;
 }
 
 .wr-archive-header {
