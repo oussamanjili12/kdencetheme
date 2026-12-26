@@ -59,7 +59,8 @@ $excerpt      = has_excerpt()
 					esc_html( get_the_date( 'F j, Y' ) )
 				);
 				?>
-				<span class="wr-post-header__bullet" aria-hidden="true">&bull;</span>
+			</div>
+			<div class="wr-post-header__read-time">
 				<?php echo esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'kdencetheme' ), absint( $minutes ) ) ); ?>
 			</div>
 		</div>

@@ -1564,15 +1564,12 @@ body.dark-mode .wr-articles__heading {
 	color: #8a8f96;
 }
 
-.wr-post-header__date-line {
+.wr-post-header__date-line,
+.wr-post-header__read-time {
 	margin-top: 2px;
 	color: #70737a;
 	font-size: 14px;
-}
-
-.wr-post-header__bullet {
-	margin: 0 4px;
-	color: #ce0e5f;
+	line-height: 1.45;
 }
 
 .wr-post-header__excerpt {
@@ -1592,7 +1589,8 @@ body.dark-mode .wr-post-header__meta {
 	border-color: #333b45;
 }
 
-body.dark-mode .wr-post-header__date-line {
+body.dark-mode .wr-post-header__date-line,
+body.dark-mode .wr-post-header__read-time {
 	color: #9aa3ad;
 }
 
