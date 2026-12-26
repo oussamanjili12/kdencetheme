@@ -1555,20 +1555,46 @@ body.dark-mode .wr-articles__heading {
 }
 
 .wr-post-header__byline {
+	min-width: 0;
 	color: #333333;
-	font-size: 15px;
 	line-height: 1.45;
 }
 
-.wr-post-header__sep {
-	color: #8a8f96;
+.wr-post-header__author-line {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 14px;
 }
 
-.wr-post-header__date-line,
-.wr-post-header__read-time {
-	margin-top: 2px;
+.wr-post-header__author {
+	color: #1b1d21;
+	font-size: 14px;
+	font-weight: 700;
+	text-transform: uppercase;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.wr-post-header__author:hover {
+	color: var(--wr-link);
+}
+
+.wr-post-header__meta-date {
 	color: #70737a;
 	font-size: 14px;
+	white-space: nowrap;
+}
+
+.wr-post-header__sep {
+	color: #c5c5c5;
+}
+
+.wr-post-header__read-time {
+	margin-top: 4px;
+	color: #70737a;
+	font-size: 13px;
 	line-height: 1.45;
 }
 
@@ -1581,6 +1607,7 @@ body.dark-mode .wr-articles__heading {
 
 body.dark-mode .wr-post-header__title,
 body.dark-mode .wr-post-header__byline,
+body.dark-mode .wr-post-header__author,
 body.dark-mode .wr-post-header__excerpt {
 	color: #e6edf3;
 }
@@ -1589,7 +1616,7 @@ body.dark-mode .wr-post-header__meta {
 	border-color: #333b45;
 }
 
-body.dark-mode .wr-post-header__date-line,
+body.dark-mode .wr-post-header__meta-date,
 body.dark-mode .wr-post-header__read-time {
 	color: #9aa3ad;
 }
