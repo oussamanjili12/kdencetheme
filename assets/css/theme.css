@@ -580,11 +580,9 @@ body.dark-mode .wr-header-mega__col {
 	color: var(--wr-link);
 }
 
-/* Trending strip below the header, constrained to the same 1080px container */
+/* Trending strip: full-width background, content aligned to the 1080px header container */
 .wr-trending {
 	width: 100%;
-	max-width: 1080px;
-	margin: 0 auto;
 	background: #d1dce8;
 	overflow-x: auto;
 }
@@ -593,7 +591,10 @@ body.dark-mode .wr-header-mega__col {
 	display: flex;
 	align-items: center;
 	gap: 24px;
+	width: 100%;
+	max-width: 1080px;
 	height: 54px;
+	margin: 0 auto;
 	padding-left: 15px;
 	padding-right: 15px;
 	white-space: nowrap;
