@@ -2614,14 +2614,47 @@ body.dark-mode .wr-comments__list .comment-content {
 	color: #c9ced6;
 }
 
+.wr-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 18px;
+	padding: 14px;
+	background: #f6f6f6;
+	border-radius: 8px;
+}
+
 .wr-tags a {
-	display: inline-block;
-	margin-right: 6px;
-	padding: 4px 10px;
-	background: var(--wr-surface);
-	border-radius: 4px;
-	font-size: 11px;
+	display: inline-flex;
+	align-items: center;
+	min-height: 46px;
+	padding: 8px 20px;
+	background: transparent;
+	border: 1px solid #c4c4c4;
+	border-radius: 999px;
+	font-family: Roboto, Arial, sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: #2e2e2e;
+	text-decoration: none;
+	transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.wr-tags a:hover,
+.wr-tags a:focus-visible {
 	color: var(--wr-blue);
+	border-color: var(--wr-blue);
+	text-decoration: none;
+}
+
+body.dark-mode .wr-tags {
+	background: #1c2026;
+}
+
+body.dark-mode .wr-tags a {
+	border-color: #333b45;
+	color: #e6edf3;
 }
 
 .wr-empty,
