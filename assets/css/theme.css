@@ -998,7 +998,7 @@ body.dark-mode .wr-header-mega__col {
 }
 
 .wr-tags-trending__label .bi {
-	color: #fa0100;
+	color: var(--red);
 	font-size: 16px;
 	line-height: 1;
 }
@@ -4432,7 +4432,7 @@ body.dark-mode .ed-end .wr-comments__count,
 }
 
 .trending__label .bi {
-	color: #fa0100;
+	color: var(--red);
 }
 
 /* ==========================================================================
@@ -5049,8 +5049,8 @@ input[type="submit"]:hover,
 	gap: 6px;
 	padding: 4px 10px;
 	border-radius: 4px;
-	background: var(--red);
-	color: var(--ink);
+	background: var(--ink);
+	color: var(--yellow);
 	font-family: var(--font-sans);
 	font-size: 13px;
 	font-weight: 800;
@@ -5334,4 +5334,97 @@ body.dark-mode .site-header .wr-header-bar {
 	text-decoration-color: var(--yellow);
 	text-decoration-thickness: 3px;
 	text-underline-offset: 8px;
+}
+
+/* ==========================================================================
+   Refinements: readable body links, neutral quotes, restrained trending/red
+   ========================================================================== */
+
+/* 1. Inline body links: ink text, green underline, yellow only on hover */
+.ed-entry-content a,
+.entry-content a {
+	color: var(--ink);
+	background: none;
+	box-shadow: none;
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: var(--green);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+.ed-entry-content a:hover,
+.ed-entry-content a:focus-visible,
+.entry-content a:hover,
+.entry-content a:focus-visible {
+	background: var(--yellow);
+	color: var(--ink);
+	text-decoration-color: var(--ink);
+}
+
+/* 2. Blockquotes: neutral by default, yellow only for highlighted notes */
+.ed-entry-content blockquote,
+.ed-entry-content blockquote.callout--note,
+.entry-content blockquote {
+	background: var(--surface);
+	border-left: 4px solid var(--ink);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	color: var(--ink);
+}
+
+.ed-entry-content blockquote.is-highlight,
+.entry-content blockquote.is-highlight {
+	background: #fffbd1;
+}
+
+.ed-entry-content blockquote.is-quote,
+.entry-content blockquote.is-quote {
+	border-left-color: var(--green);
+}
+
+/* 3. Trending label: black pill with yellow text, red flame icon only */
+.wr-tags-trending__label,
+.trending__label {
+	background: var(--ink);
+	color: var(--yellow);
+	border-radius: 4px;
+	padding: 4px 10px;
+}
+
+.wr-tags-trending__label .bi,
+.trending__label .bi,
+.trending__label svg {
+	color: var(--red);
+}
+
+/* 4. Sidebar and section headings: one H2 style */
+.widget-title,
+.section-title,
+.ed-sidebar .wr-widget__title,
+.ed-sidebar .widget__title,
+.ed-sidebar .widget-title {
+	font-size: var(--fs-h2);
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ink);
+}
+
+/* 5. Next/discover cards: clear hover without red or extra color */
+.next-card:hover {
+	border-color: var(--ink);
+}
+
+.next-card:hover .next-card__title {
+	color: var(--green-text);
+	text-decoration: underline;
+}
+
+.next-card__category {
+	color: var(--green-text);
+}
+
+/* 6. Red only for alerts, LIVE badges and error states */
+.badge-live {
+	background: var(--red);
+	color: var(--ink);
 }
