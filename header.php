@@ -33,11 +33,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </header>
 <?php
-// Articles stay visually dominant: just the black nav and the white reading area.
-if ( ! is_singular( 'post' ) ) {
-	get_template_part( 'template-parts/header-ad' );
-	get_template_part( 'template-parts/tags-trending' );
-}
+// Header ad and trending bar appear on every page, including single posts.
+get_template_part( 'template-parts/header-ad' );
+get_template_part( 'template-parts/tags-trending' );
 ?>
 
 <main id="primary" class="site-main">
