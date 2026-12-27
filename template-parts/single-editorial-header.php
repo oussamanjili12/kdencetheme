@@ -58,13 +58,16 @@ $category  = ! empty( $category ) ? $category[0] : null;
 	if ( count( $toc_items ) >= 3 ) :
 		?>
 		<nav class="ed-toc" aria-label="<?php esc_attr_e( 'In this article', 'kdencetheme' ); ?>">
-			<details>
+			<details open>
 				<summary>
 					<span class="ed-toc__title"><i class="bi bi-list-ul" aria-hidden="true"></i><?php esc_html_e( 'In this article', 'kdencetheme' ); ?></span>
-					<span class="ed-toc__toggle" aria-hidden="true">
-						<span class="ed-toc__action--closed"><?php esc_html_e( 'Show', 'kdencetheme' ); ?></span>
-						<span class="ed-toc__action--open"><?php esc_html_e( 'Hide', 'kdencetheme' ); ?></span>
-						<i class="bi bi-chevron-down"></i>
+					<span class="ed-toc__meta">
+						<span class="ed-toc__count"><?php echo esc_html( sprintf( _n( '%d section', '%d sections', count( $toc_items ), 'kdencetheme' ), count( $toc_items ) ) ); ?></span>
+						<span class="ed-toc__toggle" aria-hidden="true">
+							<span class="ed-toc__action--closed"><?php esc_html_e( 'Show', 'kdencetheme' ); ?></span>
+							<span class="ed-toc__action--open"><?php esc_html_e( 'Hide', 'kdencetheme' ); ?></span>
+							<i class="bi bi-chevron-down"></i>
+						</span>
 					</span>
 				</summary>
 				<ol>

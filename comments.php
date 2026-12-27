@@ -18,8 +18,8 @@ $in_panel      = ! empty( $GLOBALS['fgg_comments_in_panel'] );
 ?>
 <?php
 /*
- * When Disqus is active it renders in an iframe: set Roboto, #333333 text,
- * #075A98 links and #F2A000 accent in Disqus Admin → Appearance. Theme CSS
+ * When Disqus is active it renders in an iframe: set Inter, #1E293B text,
+ * #0066CC links and #1A7DFF accent in Disqus Admin → Appearance. Theme CSS
  * here only controls the container, header row toggle and spacing.
  */
 ?>

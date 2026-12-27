@@ -218,14 +218,26 @@
 		});
 	}
 
+	// In-article TOC: open by default on desktop, collapsed on mobile.
+	var tocDetails = document.querySelector('.ed-toc details');
+	var tocDesktopQuery = window.matchMedia('(min-width: 768px)');
+	if (tocDetails && tocDesktopQuery.matches) {
+		tocDetails.open = true;
+	}
+	if (tocDetails && tocDesktopQuery.addEventListener) {
+		tocDesktopQuery.addEventListener('change', function (event) {
+			tocDetails.open = event.matches;
+		});
+	}
+
 	// Highlight the current section in the table of contents.
 	var tocLinks = new Map();
-	document.querySelectorAll('.toc a, .toc-mobile a').forEach(function (a) {
+	document.querySelectorAll('.ed-toc a, .toc a, .toc-mobile a').forEach(function (a) {
 		if (a.hash) {
 			tocLinks.set(a.hash.slice(1), a);
 		}
 	});
-	var articleHeadings = document.querySelectorAll('.wr-single__content h2[id], .wr-single__content h3[id]');
+	var articleHeadings = document.querySelectorAll('.ed-entry-content h2[id], .ed-entry-content h3[id], .wr-single__content h2[id], .wr-single__content h3[id]');
 	if (tocLinks.size && articleHeadings.length && 'IntersectionObserver' in window) {
 		var tocObserver = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
