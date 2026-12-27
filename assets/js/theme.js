@@ -13,47 +13,6 @@
 		loadingLabel: 'Loading…'
 	};
 
-	/* Dark mode ----------------------------------------------------------- */
-	var themeToggle = document.querySelector('.wr-theme-toggle');
-	var themeIcon = themeToggle ? themeToggle.querySelector('.bi') : null;
-	var storedTheme = null;
-	try {
-		storedTheme = window.localStorage.getItem('kdence-theme');
-	} catch (e) {
-		storedTheme = null;
-	}
-
-	function applyDarkMode(enabled) {
-		document.body.classList.toggle('dark-mode', enabled);
-		document.documentElement.setAttribute('data-theme', enabled ? 'dark' : 'light');
-		if (themeToggle) {
-			themeToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-		}
-		if (themeIcon) {
-			themeIcon.className = enabled ? 'bi bi-sun-fill' : 'bi bi-moon-stars';
-		}
-		if (themeToggle) {
-			var label = enabled ? 'Switch to light mode' : 'Switch to dark mode';
-			themeToggle.setAttribute('aria-label', label);
-			themeToggle.setAttribute('title', label);
-		}
-		try {
-			window.localStorage.setItem('kdence-theme', enabled ? 'dark' : 'light');
-		} catch (e) {
-			/* storage unavailable */
-		}
-	}
-
-	if (storedTheme === 'dark') {
-		applyDarkMode(true);
-	}
-
-	if (themeToggle) {
-		themeToggle.addEventListener('click', function () {
-			applyDarkMode(!document.body.classList.contains('dark-mode'));
-		});
-	}
-
 	/* AJAX Load more ----------------------------------------------------- */
 	var loadMoreWrap = document.querySelector('.wr-load-more');
 	var loadMoreBtn = document.getElementById('wr-load-more-btn');
@@ -156,65 +115,6 @@
 				.catch(function () {
 					feedback.textContent = 'Could not subscribe. Please try again.';
 				});
-		});
-	}
-
-	// Keyboard / touch support for desktop nav dropdowns.
-	var navParents = document.querySelectorAll('.wr-primary-nav .menu-item-has-children, .wr-primary-nav .cat-item:has(> ul.children)');
-	navParents.forEach(function (parent) {
-		var trigger = parent.querySelector(':scope > a');
-		if (!trigger) { return; }
-		trigger.setAttribute('aria-expanded', 'false');
-		trigger.addEventListener('click', function (event) {
-			var otherOpen = document.querySelector('.wr-primary-nav .is-open');
-			if (otherOpen && otherOpen !== parent) { otherOpen.classList.remove('is-open'); }
-			var open = parent.classList.toggle('is-open');
-			trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-			if (open) { event.preventDefault(); }
-		});
-	});
-	document.addEventListener('keydown', function (event) {
-		if (event.key === 'Escape') {
-			document.querySelectorAll('.wr-primary-nav .is-open').forEach(function (item) {
-				item.classList.remove('is-open');
-				var link = item.querySelector(':scope > a');
-				if (link) { link.setAttribute('aria-expanded', 'false'); }
-			});
-		}
-	});
-
-	// Hamburger opens the topic directory downward at every screen size.
-	var menuToggle = document.querySelector('.wr-menu-toggle');
-	var megaMenu = document.getElementById('wrMegaMenu');
-	if (menuToggle && megaMenu) {
-		var setMegaState = function (open) {
-			menuToggle.classList.toggle('is-open', open);
-			menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			var icon = menuToggle.querySelector('.bi');
-			if (icon) {
-				icon.classList.toggle('bi-list', !open);
-				icon.classList.toggle('bi-x-lg', open);
-			}
-			if (window.bootstrap && window.bootstrap.Collapse) {
-				var collapse = window.bootstrap.Collapse.getOrCreateInstance(megaMenu, { toggle: false });
-				if (open) { collapse.show(); } else { collapse.hide(); }
-			} else {
-				megaMenu.classList.toggle('show', open);
-			}
-		};
-		menuToggle.addEventListener('click', function () {
-			setMegaState(!megaMenu.classList.contains('show'));
-		});
-		document.addEventListener('click', function (event) {
-			if (!megaMenu.classList.contains('show')) { return; }
-			if (megaMenu.contains(event.target) || menuToggle.contains(event.target)) { return; }
-			setMegaState(false);
-		});
-		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape' && megaMenu.classList.contains('show')) {
-				setMegaState(false);
-				menuToggle.focus();
-			}
 		});
 	}
 

@@ -66,6 +66,14 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 		);
 
 		wp_enqueue_script(
+			'kdence-header',
+			$uri . '/assets/js/header.js',
+			array(),
+			kdence_file_version( 'assets/js/header.js' ),
+			true
+		);
+
+		wp_enqueue_script(
 			'kdence-theme',
 			$uri . '/assets/js/theme.js',
 			array( 'bootstrap-bundle' ),

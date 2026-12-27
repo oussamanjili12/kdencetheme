@@ -1,6 +1,6 @@
 <?php
 /**
- * Dark top bar: branding, centered primary nav, search, theme toggle and menu button.
+ * Header rows 1 and 2: standalone logo row and dark navigation bar with More dropdown.
  *
  * @package FixGeekGuide
  */
@@ -8,34 +8,65 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$nav_items  = kdence_header_nav_items();
+$more_items = kdence_header_more_items();
+$home_url   = home_url( '/' );
 ?>
-<div class="wr-header-bar">
-	<div class="wr-container wr-header-inner">
-		<div class="wr-header-left">
-			<a class="wr-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
-				<?php kdence_logo(); ?>
-			</a>
-		</div>
+<div class="header-top">
+	<div class="container">
+		<a class="logo" href="<?php echo esc_url( $home_url ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
+			<?php kdence_logo(); ?>
+		</a>
+	</div>
+</div>
 
-		<nav class="wr-primary-nav" aria-label="<?php esc_attr_e( 'Primary navigation', 'kdencetheme' ); ?>">
-			<ul class="wr-primary-nav__list list-unstyled mb-0">
-				<?php foreach ( kdence_header_nav_items() as $label => $url ) : ?>
-					<li class="cat-item"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
-				<?php endforeach; ?>
-			</ul>
-		</nav>
+<nav class="main-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'kdencetheme' ); ?>">
+	<div class="container nav-inner">
+		<button class="menu-toggle" id="menuToggle" type="button" aria-label="<?php esc_attr_e( 'Open menu', 'kdencetheme' ); ?>" aria-expanded="false" aria-controls="navList">
+			<span></span><span></span><span></span>
+		</button>
 
-		<div class="wr-header-actions">
-			<a class="wr-subscribe-btn" href="#kdence-newsletter"><?php esc_html_e( 'Subscribe', 'kdencetheme' ); ?></a>
-			<button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-expanded="false" aria-controls="wrSearchPanel" aria-label="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
-				<i class="bi bi-search" aria-hidden="true"></i>
-			</button>
-			<button class="wr-icon-btn wr-theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Switch to dark mode', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Switch to dark mode', 'kdencetheme' ); ?>" aria-pressed="false">
-				<i class="bi bi-moon-stars" aria-hidden="true"></i>
-			</button>
-			<button class="wr-menu-toggle" type="button" aria-controls="wrMegaMenu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open menu', 'kdencetheme' ); ?>">
-				<i class="bi bi-list" aria-hidden="true"></i>
+		<ul class="nav-list" id="navList">
+			<?php
+			$first = true;
+			foreach ( $nav_items as $label => $url ) :
+				$is_home = $first;
+				$active  = $is_home ? ( is_front_page() || is_home() ) : false;
+				?>
+				<li<?php echo $is_home ? ' class="nav-home-item"' : ''; ?>>
+					<a class="<?php echo $active ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url ); ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+				</li>
+				<?php
+				if ( $is_home ) :
+					?>
+					<li class="brand-badge-item">
+						<a class="brand-badge" href="<?php echo esc_url( $home_url ); ?>" aria-label="<?php esc_attr_e( 'FixGeekGuide home', 'kdencetheme' ); ?>">FG</a>
+					</li>
+					<?php
+				endif;
+				$first = false;
+				?>
+			<?php endforeach; ?>
+
+			<?php if ( $more_items ) : ?>
+				<li class="has-dropdown">
+					<button type="button" aria-expanded="false" aria-haspopup="true">
+						<?php esc_html_e( 'More', 'kdencetheme' ); ?> <span class="dots" aria-hidden="true">•••</span>
+					</button>
+					<ul class="dropdown">
+						<?php foreach ( $more_items as $label => $url ) : ?>
+							<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</li>
+			<?php endif; ?>
+		</ul>
+
+		<div class="nav-actions">
+			<button class="icon-btn" id="searchToggle" type="button" aria-label="<?php esc_attr_e( 'Open search', 'kdencetheme' ); ?>" aria-expanded="false" aria-controls="searchPanel" title="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
 			</button>
 		</div>
 	</div>
-</div>
+</nav>

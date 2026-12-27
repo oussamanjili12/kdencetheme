@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header: dark bar, downward dropdown topic directory and search panel.
+ * Site header: logo row, dark navigation bar with More dropdown, search panel and trending strip.
  *
  * @package FixGeekGuide
  */
@@ -23,20 +23,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 <a class="skip-link" href="#primary"><?php esc_html_e( 'Skip to content', 'kdencetheme' ); ?></a>
 <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar"></span></div>
 
-<header id="masthead" class="site-header">
+<header class="site-header" id="siteHeader">
 	<?php get_template_part( 'template-parts/header-bar' ); ?>
-	<?php get_template_part( 'template-parts/header-mega' ); ?>
 
-	<div id="wrSearchPanel" class="collapse wr-search-panel">
-		<div class="wr-container">
+	<div class="search-panel" id="searchPanel" hidden>
+		<div class="container">
 			<?php get_search_form(); ?>
 		</div>
 	</div>
+
+	<?php get_template_part( 'template-parts/tags-trending' ); ?>
 </header>
-<?php
-// Header ad and trending bar appear on every page, including single posts.
-get_template_part( 'template-parts/header-ad' );
-get_template_part( 'template-parts/tags-trending' );
-?>
 
 <main id="primary" class="site-main">

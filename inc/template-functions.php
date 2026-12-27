@@ -589,42 +589,79 @@ if ( ! function_exists( 'kdence_mega_columns' ) ) {
 
 if ( ! function_exists( 'kdence_header_nav_items' ) ) {
 	/**
-	 * Curated links for the new dark header bar. The legacy WordPress `primary`
-	 * menu is intentionally not used so old demo items cannot reappear.
+	 * Primary navigation items shown in the dark nav bar.
 	 * Override with the `kdence_header_nav_items` filter.
 	 *
 	 * @return array
 	 */
 	function kdence_header_nav_items() {
 		$items = array(
-			__( 'News', 'kdencetheme' )       => home_url( '/category/news/' ),
-			__( 'Features', 'kdencetheme' )   => home_url( '/category/features/' ),
+			__( 'Home', 'kdencetheme' )       => home_url( '/' ),
 			__( 'Windows', 'kdencetheme' )    => home_url( '/category/windows/' ),
+			__( 'Mac', 'kdencetheme' )        => home_url( '/category/mac/' ),
+			__( 'iPhone', 'kdencetheme' )     => home_url( '/category/iphone/' ),
+			__( 'Android', 'kdencetheme' )    => home_url( '/category/android/' ),
 			__( 'Smart Home', 'kdencetheme' ) => home_url( '/category/smart-home/' ),
+			__( 'Security', 'kdencetheme' )   => home_url( '/category/security/' ),
 		);
 
 		return apply_filters( 'kdence_header_nav_items', $items );
 	}
 }
 
+if ( ! function_exists( 'kdence_header_more_items' ) ) {
+	/**
+	 * Secondary navigation items inside the "More" dropdown.
+	 * Override with the `kdence_header_more_items` filter.
+	 *
+	 * @return array
+	 */
+	function kdence_header_more_items() {
+		$items = array(
+			__( 'Office', 'kdencetheme' )        => home_url( '/category/office/' ),
+			__( 'Linux', 'kdencetheme' )         => home_url( '/category/linux/' ),
+			__( 'News', 'kdencetheme' )          => home_url( '/category/news/' ),
+			__( 'Reviews', 'kdencetheme' )       => home_url( '/category/reviews/' ),
+			__( 'Guides', 'kdencetheme' )        => home_url( '/category/guides/' ),
+			__( 'Tech Help Forum', 'kdencetheme' ) => home_url( '/tech-help-forum/' ),
+		);
+
+		return apply_filters( 'kdence_header_more_items', $items );
+	}
+}
+
 if ( ! function_exists( 'kdence_tags_trending_items' ) ) {
 	/**
-	 * Tag links shown in the trending bar below the header ad.
+	 * Tag links shown in the trending strip below the nav bar. Uses live WordPress
+	 * tags by popularity, falling back to curated links when no tags exist.
 	 * Override with the `kdence_tags_trending_items` filter.
 	 *
 	 * @return array
 	 */
 	function kdence_tags_trending_items() {
-		$labels = array(
-			__( 'Creativity by Adobe', 'kdencetheme' ),
-			__( 'Security by Avast', 'kdencetheme' ),
-			__( 'Streaming', 'kdencetheme' ),
-			__( 'Games', 'kdencetheme' ),
-			__( 'AI', 'kdencetheme' ),
-			__( 'GTA 6 Community', 'kdencetheme' ),
-		);
+		$tags = get_tags( array(
+			'orderby' => 'count',
+			'order'   => 'DESC',
+			'number'  => 8,
+		) );
 
 		$items = array();
+		if ( ! empty( $tags ) && ! is_wp_error( $tags ) ) {
+			foreach ( $tags as $tag ) {
+				$items[ $tag->name ] = get_tag_link( $tag->term_id );
+			}
+			return apply_filters( 'kdence_tags_trending_items', $items );
+		}
+
+		$labels = array(
+			'Windows 11 Update',
+			'Fix Blue Screen',
+			'WiFi Problems',
+			'Office 365',
+			'iPhone Tips',
+			'Smart Home',
+			'Security Alerts',
+		);
 		foreach ( $labels as $label ) {
 			$items[ $label ] = home_url( '/?s=' . rawurlencode( $label ) );
 		}
@@ -685,28 +722,5 @@ if ( ! function_exists( 'fgg_ad_slot' ) ) {
 		}
 
 		echo '</div></div>';
-	}
-}
-
-if ( ! function_exists( 'kdence_header_ad_creative' ) ) {
-	/**
-	 * Default leaderboard creative shown inside fgg_ad_slot() above the trending bar.
-	 */
-	function kdence_header_ad_creative() {
-		?>
-		<a class="wr-header-ad__creative" href="<?php echo esc_url( kdence_option( 'kdence_header_ad_url', 'https://www.namecheap.com/domains/' ) ); ?>" target="_blank" rel="noopener noreferrer sponsored">
-			<span class="wr-header-ad__icons" aria-hidden="true"><i class="bi bi-info-circle"></i><i class="bi bi-info-circle"></i></span>
-			<span class="wr-header-ad__card">
-				<svg class="wr-header-ad__logo" width="48" height="28" viewBox="0 0 64 36" role="img" aria-label="Domain offer">
-					<path d="M6 30 L20 6 L34 30 L48 6" fill="none" stroke="#ff5c16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-				</svg>
-				<span class="wr-header-ad__text">
-					<strong class="wr-header-ad__headline"><?php esc_html_e( '.COM domain for only for $6.49', 'kdencetheme' ); ?></strong>
-					<span class="wr-header-ad__copy"><?php esc_html_e( 'Affordable Domains &amp; Easy Registration.', 'kdencetheme' ); ?></span>
-				</span>
-				<span class="wr-header-ad__button btn-secondary"><?php esc_html_e( 'Open', 'kdencetheme' ); ?></span>
-			</span>
-		</a>
-		<?php
 	}
 }
