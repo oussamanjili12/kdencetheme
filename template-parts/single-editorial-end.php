@@ -1,6 +1,6 @@
 <?php
 /**
- * Post-footer block: promo box, tags, like, dividers, comments and next article.
+ * Post-footer block: author, promo, tags, divider, comments, next article and dark divider.
  *
  * @package FixGeekGuide
  */
@@ -30,6 +30,19 @@ if ( ! $author_bio ) {
 ?>
 <div class="ed-end">
 	<div class="post-footer">
+		<section class="ed-author" aria-labelledby="ed-author-title">
+			<h2 class="section-title" id="ed-author-title"><?php esc_html_e( 'About the author', 'kdencetheme' ); ?></h2>
+			<div class="ed-author__inner">
+				<a class="ed-author__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-hidden="true" tabindex="-1">
+					<?php echo get_avatar( $author_id, 64, '', $author_name, array( 'class' => 'ed-author__avatar-img' ) ); ?>
+				</a>
+				<div>
+					<p class="ed-author__name"><a href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php echo esc_html( $author_name ); ?></a></p>
+					<p class="ed-author__bio"><?php echo esc_html( $author_bio ); ?></p>
+				</div>
+			</div>
+		</section>
+
 		<aside class="promo-box" aria-label="<?php esc_attr_e( 'Follow us', 'kdencetheme' ); ?>">
 			<p>
 				<?php esc_html_e( 'Want More?', 'kdencetheme' ); ?>
@@ -50,13 +63,6 @@ if ( ! $author_bio ) {
 				</ul>
 			</section>
 		<?php endif; ?>
-
-		<button class="like-btn" type="button" aria-pressed="false" data-post-id="<?php echo esc_attr( (string) $current_id ); ?>">
-			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-				<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1.1a5.5 5.5 0 0 0 0-7.7z"/>
-			</svg>
-			<span><?php esc_html_e( 'Like', 'kdencetheme' ); ?></span>
-		</button>
 
 		<div class="divider-label" role="separator">
 			<span><?php esc_html_e( 'Scroll Down For The Next Article', 'kdencetheme' ); ?></span>
@@ -97,10 +103,6 @@ if ( ! $author_bio ) {
 			?>
 		</div>
 
-		<div class="divider-label divider-label--dark" id="next-divider" role="separator">
-			<span><?php esc_html_e( 'Next Article', 'kdencetheme' ); ?></span>
-		</div>
-
 		<div class="next-article"
 			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
 			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"
@@ -119,18 +121,9 @@ if ( ! $author_bio ) {
 				</a>
 			<?php endif; ?>
 		</div>
-	</div>
 
-	<section class="ed-author" aria-labelledby="ed-author-title">
-		<h2 class="section-title" id="ed-author-title"><?php esc_html_e( 'About the author', 'kdencetheme' ); ?></h2>
-		<div class="ed-author__inner">
-			<a class="ed-author__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-hidden="true" tabindex="-1">
-				<?php echo get_avatar( $author_id, 64, '', $author_name, array( 'class' => 'ed-author__avatar-img' ) ); ?>
-			</a>
-			<div>
-				<p class="ed-author__name"><a href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php echo esc_html( $author_name ); ?></a></p>
-				<p class="ed-author__bio"><?php echo esc_html( $author_bio ); ?></p>
-			</div>
+		<div class="divider-label divider-label--dark" id="next-divider" role="separator">
+			<span><?php esc_html_e( 'Next Article', 'kdencetheme' ); ?></span>
 		</div>
-	</section>
+	</div>
 </div>
