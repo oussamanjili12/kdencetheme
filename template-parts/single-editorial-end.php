@@ -1,6 +1,6 @@
 <?php
 /**
- * Post-footer block: author, promo, tags, divider, comments, next article and dark divider.
+ * Post-footer block: author, promo, tags, divider, next articles and comments.
  *
  * @package FixGeekGuide
  */
@@ -15,7 +15,30 @@ $categories    = (array) get_the_category();
 $tag_ids       = wp_list_pluck( $tags, 'term_id' );
 $cat_ids       = wp_list_pluck( $categories, 'term_id' );
 $comment_count = get_comments_number();
-$fallback      = get_next_post( true, '', 'category' ); // no-JS fallback: newer post in the same category.
+
+// No-JS fallback: up to four newer posts in the same category, then recent posts.
+$fallback_args = array(
+	'post_type'           => 'post',
+	'post_status'         => 'publish',
+	'posts_per_page'      => 4,
+	'exclude'             => array( $current_id ),
+	'ignore_sticky_posts' => true,
+	'suppress_filters'    => false,
+);
+if ( ! empty( $cat_ids ) ) {
+	$fallback_args['category__in'] = $cat_ids;
+}
+$fallback_posts = get_posts( $fallback_args );
+if ( count( $fallback_posts ) < 4 ) {
+	$fallback_posts = array_merge( $fallback_posts, get_posts( array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => 4 - count( $fallback_posts ),
+		'exclude'             => array_merge( array( $current_id ), wp_list_pluck( $fallback_posts, 'ID' ) ),
+		'ignore_sticky_posts' => true,
+		'suppress_filters'    => false,
+	) ) );
+}
 
 $disqus_shortname = get_option( 'disqus_shortname' ) ? get_option( 'disqus_shortname' ) : get_option( 'dsq_shortname' );
 $disqus_active    = function_exists( 'dsq_is_installed' ) || defined( 'DISQUS_VERSION' ) || $disqus_shortname;
@@ -65,7 +88,30 @@ if ( ! $author_bio ) {
 		<?php endif; ?>
 
 		<div class="divider-label" role="separator">
-			<span><?php esc_html_e( 'Scroll Down For The Next Article', 'kdencetheme' ); ?></span>
+			<span><?php esc_html_e( 'Discover More', 'kdencetheme' ); ?></span>
+		</div>
+
+		<div class="next-article"
+			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
+			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"
+			data-post-date="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"
+			data-tags="<?php echo esc_attr( implode( ',', $tag_ids ) ); ?>"
+			data-categories="<?php echo esc_attr( implode( ',', $cat_ids ) ); ?>">
+			<?php if ( ! empty( $fallback_posts ) ) : ?>
+				<div class="next-article__grid">
+					<?php foreach ( $fallback_posts as $fallback ) : ?>
+						<a class="next-article__fallback" href="<?php echo esc_url( get_permalink( $fallback ) ); ?>">
+							<?php
+							printf(
+								/* translators: %s: next post title */
+								esc_html__( 'Next: %s', 'kdencetheme' ),
+								esc_html( get_the_title( $fallback ) )
+							);
+							?>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php
@@ -101,29 +147,6 @@ if ( ! $author_bio ) {
 				echo $comments_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			?>
-		</div>
-
-		<div class="next-article"
-			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
-			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"
-			data-post-date="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"
-			data-tags="<?php echo esc_attr( implode( ',', $tag_ids ) ); ?>"
-			data-categories="<?php echo esc_attr( implode( ',', $cat_ids ) ); ?>">
-			<?php if ( $fallback ) : ?>
-				<a class="next-article__fallback" href="<?php echo esc_url( get_permalink( $fallback ) ); ?>">
-					<?php
-					printf(
-						/* translators: %s: next post title */
-						esc_html__( 'Next: %s', 'kdencetheme' ),
-						esc_html( get_the_title( $fallback ) )
-					);
-					?>
-				</a>
-			<?php endif; ?>
-		</div>
-
-		<div class="divider-label divider-label--dark" id="next-divider" role="separator">
-			<span><?php esc_html_e( 'Next Article', 'kdencetheme' ); ?></span>
 		</div>
 	</div>
 </div>

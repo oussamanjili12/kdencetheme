@@ -1,9 +1,9 @@
 (() => {
   const container = document.querySelector('.next-article');
-  const divider = document.getElementById('next-divider');
   if (!container) return;
 
   const { restUrl, postId, postDate, tags, categories } = container.dataset;
+  const limit = 4;
 
   // WordPress returns HTML entities in titles (e.g. &#8217;), so decode them safely
   const decodeEntities = (html) =>
@@ -15,7 +15,7 @@
   async function query(params) {
     const url = new URL(restUrl);
     url.search = new URLSearchParams({
-      per_page: '1',
+      per_page: String(limit),
       _embed: '1',
       exclude: postId,
       ...params,
@@ -27,25 +27,33 @@
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    const [post] = await res.json();
-    return post ?? null;
+    return await res.json();
   }
 
-  // Prefer a shared tag (more specific), then fall back to the category.
-  // For each scope, look for a newer post first, then an older one.
-  async function findNextPost() {
+  // Prefer newer posts sharing a tag, then same-category posts; dedupe up to four.
+  async function findNextPosts() {
     const scopes = [];
     if (tags) scopes.push({ tags });
     if (categories) scopes.push({ categories });
 
-    for (const scope of scopes) {
-      const newer = await query({ ...scope, after: postDate, orderby: 'date', order: 'asc' });
-      if (newer) return newer;
+    const seen = new Set();
+    const posts = [];
+    const add = (items) => {
+      for (const post of items || []) {
+        if (seen.has(post.id)) continue;
+        seen.add(post.id);
+        posts.push(post);
+        if (posts.length >= limit) return;
+      }
+    };
 
-      const older = await query({ ...scope, before: postDate, orderby: 'date', order: 'desc' });
-      if (older) return older;
+    for (const scope of scopes) {
+      if (posts.length >= limit) break;
+      add(await query({ ...scope, after: postDate, orderby: 'date', order: 'asc' }));
+      if (posts.length >= limit) break;
+      add(await query({ ...scope, before: postDate, orderby: 'date', order: 'desc' }));
     }
-    return null;
+    return posts;
   }
 
   function buildCard(post) {
@@ -94,15 +102,17 @@
 
   async function load() {
     try {
-      const post = await findNextPost();
-      if (!post) {
+      const posts = await findNextPosts();
+      if (!posts.length) {
         container.hidden = true;
-        if (divider) divider.hidden = true;
         return;
       }
-      container.replaceChildren(buildCard(post));
+      const grid = document.createElement('div');
+      grid.className = 'next-article__grid';
+      posts.forEach((post) => grid.append(buildCard(post)));
+      container.replaceChildren(grid);
     } catch (err) {
-      // Keep the no-JS fallback link if the request fails
+      // Keep the no-JS fallback links if the request fails
       console.warn('Next article unavailable:', err);
     }
   }
