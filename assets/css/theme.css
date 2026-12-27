@@ -95,11 +95,11 @@
 	--lh-tight: 1.2;
 	--lh-body: 1.6;
 
-	--container: 1000px;
-	--article-w: 620px;
+	--container: 1100px;
+	--article-w: 740px;
 	--sidebar-w: 300px;
-	--gap: 44px;
-	--content-max: 620px;
+	--gap: 60px;
+	--content-max: 680px;
 	--radius: 4px;
 	--header-h: 64px;
 	--header-offset: calc(var(--header-h) + var(--admin-offset));
