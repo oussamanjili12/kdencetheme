@@ -286,7 +286,9 @@
 			commentsToggle.setAttribute('aria-expanded', String(!isOpen));
 			var toggleLabel = commentsToggle.querySelector('.comments-toggle__label');
 			if (toggleLabel) {
-				toggleLabel.textContent = isOpen ? 'Show Comments' : 'Hide Comments';
+				toggleLabel.textContent = isOpen
+					? (commentsToggle.getAttribute('data-show-label') || 'Show Comments')
+					: (commentsToggle.getAttribute('data-hide-label') || 'Hide comments');
 			}
 			commentsPanel.hidden = isOpen;
 

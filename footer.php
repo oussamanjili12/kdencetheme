@@ -61,7 +61,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<input type="hidden" name="action" value="kdence_footer_subscribe">
 					<input type="hidden" name="kdence_newsletter_nonce" value="<?php echo esc_attr( wp_create_nonce( 'kdence_footer_subscribe' ) ); ?>">
 					<input type="hidden" name="kdence_newsletter_redirect" value="<?php echo esc_attr( home_url( add_query_arg( array(), $GLOBALS['wp']->request ) ) ); ?>">
-					<label class="screen-reader-text" for="kdence-footer-email"><?php esc_html_e( 'Email address', 'kdencetheme' ); ?></label>
+					<label class="wr-footer-newsletter__label" for="kdence-footer-email"><?php esc_html_e( 'Email address', 'kdencetheme' ); ?></label>
 					<input class="wr-footer-newsletter__input" id="kdence-footer-email" type="email" name="kdence_newsletter_email" placeholder="<?php esc_attr_e( 'Enter Your Email', 'kdencetheme' ); ?>" required>
 					<button class="wr-footer-newsletter__submit" type="submit"><?php esc_html_e( 'Sign Up', 'kdencetheme' ); ?></button>
 				</form>

@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<div class="wr-header-actions">
 			<a class="wr-subscribe-btn" href="#kdence-newsletter"><?php esc_html_e( 'Subscribe', 'kdencetheme' ); ?></a>
-			<button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-expanded="false" aria-controls="wrSearchPanel" aria-label="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
+			<button class="wr-icon-btn wr-search-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#wrSearchPanel" aria-expanded="false" aria-controls="wrSearchPanel" aria-label="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Search', 'kdencetheme' ); ?>">
 				<i class="bi bi-search" aria-hidden="true"></i>
 			</button>
 			<button class="wr-icon-btn wr-theme-toggle" type="button" aria-label="<?php esc_attr_e( 'Switch to dark mode', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Switch to dark mode', 'kdencetheme' ); ?>" aria-pressed="false">

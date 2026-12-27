@@ -90,8 +90,10 @@ if ( ! $author_bio ) {
 			number_format_i18n( $comment_count )
 		);
 		?>
-		<button class="comments-toggle" type="button" aria-expanded="false" aria-controls="comments-panel">
-			<span class="comments-toggle__label"><?php esc_html_e( 'Show Comments', 'kdencetheme' ); ?></span>
+		<button class="comments-toggle" type="button" aria-expanded="false" aria-controls="comments-panel"
+			data-show-label="<?php echo esc_attr( sprintf( _n( 'Show %s comment', 'Show %s comments', $comment_count, 'kdencetheme' ), number_format_i18n( $comment_count ) ) ); ?>"
+			data-hide-label="<?php esc_attr_e( 'Hide comments', 'kdencetheme' ); ?>">
+			<span class="comments-toggle__label"><?php echo esc_html( sprintf( _n( 'Show %s comment', 'Show %s comments', $comment_count, 'kdencetheme' ), number_format_i18n( $comment_count ) ) ); ?></span>
 			<span class="comments-toggle__count" aria-label="<?php echo esc_attr( $comments_label ); ?>"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
 			<svg class="comments-toggle__chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<path d="M6 9l6 6 6-6"/>

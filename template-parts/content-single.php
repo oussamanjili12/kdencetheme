@@ -33,6 +33,24 @@ $hero_alt  = is_string( $alt ) && '' !== trim( $alt ) ? $alt : $fallback;
 		</figure>
 	<?php endif; ?>
 
+	<?php
+	$toc_items = function_exists( 'kdence_post_toc_items' ) ? kdence_post_toc_items( get_the_ID() ) : array();
+	if ( count( $toc_items ) >= 3 ) :
+		?>
+		<nav class="ed-toc" aria-label="<?php esc_attr_e( 'In this article', 'kdencetheme' ); ?>">
+			<details>
+				<summary><?php esc_html_e( 'In this article', 'kdencetheme' ); ?><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+				<ol>
+					<?php foreach ( $toc_items as $item ) : ?>
+						<li class="ed-toc__item--h<?php echo esc_attr( (string) $item['level'] ); ?>">
+							<a href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</details>
+		</nav>
+	<?php endif; ?>
+
 	<div class="ed-entry-content">
 		<?php the_content(); ?>
 	</div>

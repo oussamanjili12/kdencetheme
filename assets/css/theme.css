@@ -109,9 +109,9 @@
 	--font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-display: "Roboto Condensed", "Roboto", sans-serif;
 	--fs-nav: 16px;
-	--fs-h1: 35px;
-	--fs-h2: 24px;
-	--fs-h3: 20px;
+	--fs-h1: 38px;
+	--fs-h2: 26px;
+	--fs-h3: 22px;
 	--fs-dek: 22px;
 	--fs-body: 19px;
 	--fs-small: 13px;
@@ -5654,5 +5654,211 @@ body.dark-mode .site-header .wr-header-bar {
 
 	.comments-toggle {
 		letter-spacing: 0.04em;
+	}
+}
+
+/* ==========================================================================
+   Simulated user review fixes: readability, targets, navigation and a11y
+   ========================================================================== */
+
+/* 1–10. Typography and reading comfort */
+.ed-entry-content {
+	max-width: 68ch;
+}
+
+.ed-entry-content li + li {
+	margin-top: 0.5em;
+}
+
+.ed-wayfinding,
+.ed-byline {
+	font-size: 14px;
+}
+
+.ed-wayfinding a {
+	display: inline-block;
+	padding-block: 4px;
+	min-height: 32px;
+}
+
+.ed-byline__text {
+	gap: 10px;
+}
+
+.ed-hero__img {
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+/* 30. Compact table of contents for long articles */
+.ed-toc {
+	margin: 0 0 28px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+}
+
+.ed-toc summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 18px;
+	color: var(--ink);
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ed-toc summary::-webkit-details-marker {
+	display: none;
+}
+
+.ed-toc summary .bi {
+	transition: transform 0.2s ease;
+}
+
+.ed-toc details[open] summary .bi {
+	transform: rotate(180deg);
+}
+
+.ed-toc ol {
+	margin: 0;
+	padding: 0 18px 16px 38px;
+	color: var(--text-body);
+	font-size: 15px;
+}
+
+.ed-toc li + li {
+	margin-top: 6px;
+}
+
+.ed-toc a {
+	color: var(--green-text);
+	text-decoration: underline;
+}
+
+.ed-toc a:hover {
+	color: var(--ink);
+}
+
+.ed-toc .ed-toc__item--h3 {
+	padding-left: 16px;
+}
+
+/* 11–20. Header and navigation */
+.site-header .wr-header-bar .wr-primary-nav ul,
+.site-header .wr-header-bar .wr-primary-nav ul.children,
+.site-header .wr-header-bar .wr-primary-nav__list {
+	gap: 24px;
+}
+
+.wr-tags-trending__list a {
+	padding-block: 6px;
+}
+
+.ad-slot__label,
+.wr-header-ad__label {
+	font-size: 13px;
+}
+
+/* 22–29. Sidebar and article details */
+.ed-sidebar a,
+.ed-sidebar .wr-widget a {
+	font-size: 15px;
+}
+
+.ed-sidebar li + li {
+	margin-top: 10px;
+}
+
+.ed-sidebar .wr-widget ul li + li:not(.trending-widget li) {
+	padding-top: 8px;
+	border-top: 1px solid var(--border);
+}
+
+/* 31–40. Post-footer, cards, author, newsletter, footer */
+.post-tags a {
+	font-size: 16px;
+}
+
+.share__btn {
+	width: 44px;
+	height: 44px;
+}
+
+.divider-label span {
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.comments-toggle {
+	text-transform: none;
+	letter-spacing: 0.01em;
+}
+
+.next-card__category {
+	font-size: 13px;
+}
+
+.next-card__title {
+	font-size: 18px;
+	line-height: 1.35;
+}
+
+.next-card__meta {
+	font-size: 14px;
+}
+
+.ed-author {
+	margin-top: 32px;
+	padding-top: 24px;
+	border-top: 1px solid var(--border);
+}
+
+.ed-author__name {
+	font-size: 18px;
+}
+
+.ed-author__bio {
+	font-size: 15px;
+}
+
+.wr-footer-newsletter__form {
+	flex-wrap: wrap;
+}
+
+.wr-footer-newsletter__label {
+	display: block;
+	flex: 0 0 100%;
+	margin-bottom: 6px;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.site-footer,
+.wr-footer-menu a {
+	font-size: 15px;
+}
+
+.wr-footer-bottom p {
+	font-size: 14px;
+}
+
+/* Dark mode readability for white cards */
+body.dark-mode .promo-box,
+body.dark-mode .post-tags a,
+body.dark-mode .comments-toggle,
+body.dark-mode .share__btn,
+body.dark-mode .next-card,
+body.dark-mode .ed-toc {
+	background: var(--color-surface);
+}
+
+@media (max-width: 767.98px) {
+	.ed-entry-title {
+		font-size: 32px;
 	}
 }
