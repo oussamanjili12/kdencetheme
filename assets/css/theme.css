@@ -4455,7 +4455,7 @@ body.dark-mode .ed-end .wr-comments__count,
 }
 
 /* ==========================================================================
-   Post-footer block: promo, tags, like, dividers, comments, also-from card
+   Post-footer block: promo, tags, like, dividers, comments, next article
    ========================================================================== */
 
 .ed-end {
@@ -4669,69 +4669,97 @@ body.dark-mode .divider-label--dark span,
 	display: none;
 }
 
-/* 6. Also From (one horizontal card) */
+/* 6. Next Article (REST-loaded card, PHP fallback link) */
 
-.also-from {
-	margin-top: 32px;
+.next-article {
+	margin-top: 24px;
 }
 
-.also-from__card {
-	padding: 20px;
+.next-article[hidden] {
+	display: none;
+}
+
+.next-article__fallback {
+	display: inline-block;
+	font-family: var(--font-sans);
+	font-weight: 600;
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.next-article__fallback:hover,
+.next-article__fallback:focus-visible {
+	color: var(--color-accent-hover);
+}
+
+.next-card {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 16px;
+	align-items: center;
+	padding: 16px;
 	border: 1px solid var(--color-border);
 	border-radius: 12px;
 	background: var(--color-bg);
-}
-
-.also-from__title {
-	margin: 0 0 16px;
-}
-
-.also-from__item {
-	display: grid;
-	grid-template-columns: 160px minmax(0, 1fr);
-	gap: 16px;
-	align-items: start;
-	color: inherit;
+	color: var(--color-text);
 	text-decoration: none;
 }
 
-.also-from__item--no-image {
-	grid-template-columns: 1fr;
+.next-card:hover,
+.next-card:focus-visible {
+	text-decoration: none;
 }
 
-.also-from__media {
-	aspect-ratio: 4 / 3;
+.next-card:hover .next-card__title {
+	color: var(--color-accent);
+	text-decoration: underline;
+}
+
+.next-card:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 4px;
+}
+
+.next-card__media {
+	aspect-ratio: 16 / 10;
 	border-radius: 8px;
 	overflow: hidden;
 	background: var(--color-surface);
 }
 
-.also-from__media img {
+.next-card__media img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.also-from__headline {
+.next-card__category {
+	margin: 0 0 6px;
+	font-family: var(--font-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.next-card__title {
 	margin: 0;
-	font: 600 16px/1.4 var(--font-sans);
+	font: 600 1.125rem/1.35 var(--font-sans);
 	color: var(--color-text);
 	display: -webkit-box;
-	-webkit-line-clamp: 3;
-	line-clamp: 3;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 }
 
-.also-from__item:hover .also-from__headline {
-	color: var(--color-accent);
-	text-decoration: underline;
-}
-
-.also-from__item:focus-visible {
-	outline: 2px solid var(--color-accent);
-	outline-offset: 4px;
-	border-radius: 8px;
+.next-card__meta {
+	margin: 8px 0 0;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	color: var(--color-text-muted);
 }
 
 .ed-author {
@@ -4746,7 +4774,7 @@ body.dark-mode .divider-label--dark span,
 }
 
 @media (max-width: 560px) {
-	.also-from__item {
+	.next-card {
 		grid-template-columns: 1fr;
 	}
 

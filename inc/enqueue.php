@@ -80,9 +80,39 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 			'loadMoreLabel'  => __( 'Load more', 'kdencetheme' ),
 			'loadingLabel'   => __( 'Loading&hellip;', 'kdencetheme' ),
 		) );
+
+		if ( is_singular( 'post' ) ) {
+			wp_enqueue_script(
+				'kdence-next-article',
+				$uri . '/assets/js/next-article.js',
+				array(),
+				kdence_file_version( 'assets/js/next-article.js' ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'kdence_enqueue_assets' );
+
+if ( ! function_exists( 'kdence_defer_next_article_script' ) ) {
+	/**
+	 * Guarantee defer on the next-article script for older WordPress versions.
+	 *
+	 * @param string $tag    Script HTML tag.
+	 * @param string $handle Script handle.
+	 * @return string
+	 */
+	function kdence_defer_next_article_script( $tag, $handle ) {
+		if ( 'kdence-next-article' === $handle && false === strpos( $tag, 'defer' ) ) {
+			$tag = str_replace( ' src=', ' defer src=', $tag );
+		}
+		return $tag;
+	}
+}
+add_filter( 'script_loader_tag', 'kdence_defer_next_article_script', 10, 2 );
 
 if ( ! function_exists( 'kdence_enqueue_editor_style' ) ) {
 	/**

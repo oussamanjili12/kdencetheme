@@ -1,6 +1,6 @@
 <?php
 /**
- * Post-footer block: promo box, tags, like, dividers, comments, related card and author bio.
+ * Post-footer block: promo box, tags, like, dividers, comments and next article.
  *
  * @package FixGeekGuide
  */
@@ -10,37 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $current_id    = get_the_ID();
-$category_ids  = wp_get_post_categories( $current_id );
-$tags          = get_the_tags();
+$tags          = (array) get_the_tags();
+$categories    = (array) get_the_category();
+$tag_ids       = wp_list_pluck( $tags, 'term_id' );
+$cat_ids       = wp_list_pluck( $categories, 'term_id' );
 $comment_count = get_comments_number();
-
-$related_args = array(
-	'post_type'           => 'post',
-	'post_status'         => 'publish',
-	'posts_per_page'      => 1,
-	'exclude'             => array( $current_id ),
-	'ignore_sticky_posts' => true,
-	'suppress_filters'    => false,
-);
-if ( ! empty( $category_ids ) ) {
-	$related_args['category__in'] = $category_ids;
-}
-$also_from = get_posts( $related_args );
-if ( empty( $also_from ) ) {
-	$also_from = get_posts( array(
-		'post_type'           => 'post',
-		'post_status'         => 'publish',
-		'posts_per_page'      => 1,
-		'exclude'             => array( $current_id ),
-		'ignore_sticky_posts' => true,
-		'suppress_filters'    => false,
-	) );
-}
-$also_from      = ! empty( $also_from ) ? $also_from[0] : null;
-$also_from_img  = $also_from ? get_the_post_thumbnail_url( $also_from->ID, 'medium' ) : '';
-if ( ! $also_from_img && $also_from && function_exists( 'kdence_hero_image_url' ) ) {
-	$also_from_img = kdence_hero_image_url( $also_from->ID );
-}
+$fallback      = get_next_post( true, '', 'category' ); // no-JS fallback: newer post in the same category.
 
 $disqus_shortname = get_option( 'disqus_shortname' ) ? get_option( 'disqus_shortname' ) : get_option( 'dsq_shortname' );
 $disqus_active    = function_exists( 'dsq_is_installed' ) || defined( 'DISQUS_VERSION' ) || $disqus_shortname;
@@ -122,32 +97,27 @@ if ( ! $author_bio ) {
 			?>
 		</div>
 
-		<?php if ( $also_from ) : ?>
-			<section class="also-from" aria-labelledby="also-from-title">
-				<div class="also-from__card">
-					<h2 class="section-title also-from__title" id="also-from-title">
-						<?php
-						printf(
-							/* translators: %s: site name */
-							esc_html__( 'Also From %s', 'kdencetheme' ),
-							esc_html( kdence_site_name() )
-						);
-						?>
-					</h2>
-					<a class="also-from__item<?php echo $also_from_img ? '' : ' also-from__item--no-image'; ?>" href="<?php echo esc_url( get_permalink( $also_from ) ); ?>">
-						<?php if ( $also_from_img ) : ?>
-							<div class="also-from__media">
-								<img src="<?php echo esc_url( $also_from_img ); ?>" width="640" height="480" alt="" loading="lazy" decoding="async">
-							</div>
-						<?php endif; ?>
-						<h3 class="also-from__headline"><?php echo esc_html( get_the_title( $also_from ) ); ?></h3>
-					</a>
-				</div>
-			</section>
-		<?php endif; ?>
-
-		<div class="divider-label divider-label--dark" role="separator">
+		<div class="divider-label divider-label--dark" id="next-divider" role="separator">
 			<span><?php esc_html_e( 'Next Article', 'kdencetheme' ); ?></span>
+		</div>
+
+		<div class="next-article"
+			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
+			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"
+			data-post-date="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"
+			data-tags="<?php echo esc_attr( implode( ',', $tag_ids ) ); ?>"
+			data-categories="<?php echo esc_attr( implode( ',', $cat_ids ) ); ?>">
+			<?php if ( $fallback ) : ?>
+				<a class="next-article__fallback" href="<?php echo esc_url( get_permalink( $fallback ) ); ?>">
+					<?php
+					printf(
+						/* translators: %s: next post title */
+						esc_html__( 'Next: %s', 'kdencetheme' ),
+						esc_html( get_the_title( $fallback ) )
+					);
+					?>
+				</a>
+			<?php endif; ?>
 		</div>
 	</div>
 
