@@ -705,7 +705,7 @@ if ( ! function_exists( 'kdence_header_ad_creative' ) ) {
 					<strong class="wr-header-ad__headline"><?php esc_html_e( '.COM domain for only for $6.49', 'kdencetheme' ); ?></strong>
 					<span class="wr-header-ad__copy"><?php esc_html_e( 'Affordable Domains &amp; Easy Registration.', 'kdencetheme' ); ?></span>
 				</span>
-				<span class="wr-header-ad__button"><?php esc_html_e( 'Open', 'kdencetheme' ); ?></span>
+				<span class="wr-header-ad__button btn-secondary"><?php esc_html_e( 'Open', 'kdencetheme' ); ?></span>
 			</span>
 		</a>
 		<?php

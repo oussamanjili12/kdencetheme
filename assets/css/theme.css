@@ -68,21 +68,43 @@
 }
 
 :root {
-	/* Editorial direction tokens */
+	/* Brand palette — four colors by role */
 	--admin-offset: 0px;
-	--color-bg: #ffffff;
-	--color-surface: #f7f7f7;
-	--color-border: #e5e5e5;
-	--color-text: #333333;
-	--color-text-body: #333333;
-	--color-text-muted: #666666;
-	--color-accent: #075a98;
-	--color-accent-hover: #05456f;
-	--color-primary: #050505;
+	--ink: #020202;
+	--yellow: #fef617;
+	--yellow-hover: #e9dc00;
+	--green: #03a406;
+	--green-text: #027d03;
+	--red: #fc0301;
+
+	--bg: #ffffff;
+	--surface: #f4f4f4;
+	--border: #e0e0e0;
+	--text-muted: #5c5c5c;
+
+	/* Semantic aliases */
+	--text: var(--ink);
+	--text-body: #1a1a1a;
+	--link: var(--green-text);
+	--link-hover: var(--ink);
+	--cta: var(--yellow);
+	--cta-hover: var(--yellow-hover);
+	--cta-text: var(--ink);
+
+	/* Existing theme aliases mapped to the palette */
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-border: var(--border);
+	--color-text: var(--ink);
+	--color-text-body: var(--text-body);
+	--color-text-muted: var(--text-muted);
+	--color-accent: var(--link);
+	--color-accent-hover: var(--link-hover);
+	--color-primary: var(--ink);
 	--color-primary-text: #ffffff;
-	--color-warm: #fef504;
-	--color-warm-hover: #e6da00;
-	--color-warm-text: #000000;
+	--color-warm: var(--yellow);
+	--color-warm-hover: var(--yellow-hover);
+	--color-warm-text: var(--ink);
 
 	--font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-display: "Roboto Condensed", "Roboto", sans-serif;
@@ -113,33 +135,33 @@
 	--space-unit: 8px;
 
 	/* Legacy aliases */
-	--wr-blue: var(--color-accent);
-	--wr-blue-hover: var(--color-accent-hover);
+	--wr-blue: var(--green-text);
+	--wr-blue-hover: var(--ink);
 	--wr-btn-bg: var(--color-primary);
-	--wr-btn-hover: #222222;
-	--wr-cyan: var(--color-accent);
+	--wr-btn-hover: var(--yellow-hover);
+	--wr-cyan: var(--green);
 	--wr-dark: var(--color-text);
 	--wr-muted: var(--color-text-muted);
 	--wr-border: var(--color-border);
 	--wr-surface: var(--color-surface);
-	--wr-badge-bg: #eaf2f8;
+	--wr-badge-bg: var(--yellow);
 	--wr-footer-bg: var(--color-primary);
-	--wr-footer-muted: #a3a3a3;
-	--wr-footer-text: #e5e5e5;
+	--wr-footer-muted: #f2f2f2;
+	--wr-footer-text: #ffffff;
 	--wr-page-bg: var(--color-bg);
 	--wr-card-text: var(--color-text);
 	--wr-ink: var(--color-text);
 	--wr-text: var(--color-text-body);
 	--wr-subtle: var(--color-text-muted);
 	--wr-line: var(--color-border);
-	--wr-line-strong: #cfcfcf;
-	--wr-accent: var(--color-warm);
-	--wr-link: var(--color-accent);
-	--wr-navy: #050505;
+	--wr-line-strong: var(--ink);
+	--wr-accent: var(--yellow);
+	--wr-link: var(--green-text);
+	--wr-navy: var(--ink);
 	--wr-soft: var(--color-surface);
-	--wr-success: #7cbb00;
+	--wr-success: var(--green);
 	--wr-highlight: var(--color-warm);
-	--wr-warning: var(--color-warm);
+	--wr-warning: var(--red);
 	--wr-radius: var(--radius);
 	--wr-radius-sm: 4px;
 	--wr-font: var(--font-sans);
@@ -163,12 +185,13 @@ body.dark-mode,
 	--color-text: #f2f2f2;
 	--color-text-body: #d4d4d4;
 	--color-text-muted: #a3a3a3;
-	--color-accent: #66b8ee;
-	--color-accent-hover: #9ad4f7;
-	--color-primary: #050505;
+	--color-accent: #4ade4a;
+	--color-accent-hover: #fef617;
+	--color-primary: #020202;
 	--color-primary-text: #ffffff;
-	--color-warm: #fef504;
-	--color-warm-text: #000000;
+	--color-warm: #fef617;
+	--color-warm-hover: #e9dc00;
+	--color-warm-text: #020202;
 
 	--wr-page-bg: #141414;
 	--wr-card-text: #f2f2f2;
@@ -185,7 +208,7 @@ body.dark-mode,
 	--wr-blue: #66b8ee;
 	--wr-link: #66b8ee;
 	--wr-cyan: #66b8ee;
-	--wr-accent: #fef504;
+	--wr-accent: #fef617;
 	--wr-footer-bg: #050505;
 	--wr-footer-muted: #a3a3a3;
 	--wr-footer-text: #e5e5e5;
@@ -4881,4 +4904,434 @@ input[type="submit"]:focus-visible {
 	.ed-entry-content {
 		line-height: 1.65;
 	}
+}
+
+/* ==========================================================================
+   Four-color theme by role: ink, yellow, green, red (contrast-safe)
+   ========================================================================== */
+
+/* Focus and selection */
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 2px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible {
+	outline-color: var(--yellow);
+}
+
+::selection {
+	background: var(--yellow);
+	color: var(--ink);
+}
+
+/* Buttons: primary yellow + black border, secondary outlined black */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 20px;
+	border: 2px solid transparent;
+	border-radius: 6px;
+	font: 700 16px/1 var(--font-sans);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn-primary,
+.wr-subscribe-btn,
+.wr-footer-newsletter__submit,
+.wr-comments__submit,
+.wr-btn-primary,
+button[type="submit"],
+input[type="submit"] {
+	background: var(--yellow);
+	border: 2px solid var(--yellow);
+	border-radius: 6px;
+	color: var(--ink);
+	font-size: 16px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.btn-primary:hover,
+.wr-subscribe-btn:hover,
+.wr-footer-newsletter__submit:hover,
+.wr-comments__submit:hover,
+.wr-btn-primary:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+.wr-header-ad__creative:hover .wr-header-ad__button {
+	background: var(--yellow-hover);
+	border-color: var(--yellow-hover);
+	color: var(--ink);
+}
+
+.btn-secondary,
+.wr-header-ad__button {
+	background: #ffffff;
+	border: 2px solid var(--ink);
+	border-radius: 6px;
+	color: var(--ink);
+	font-size: 16px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.btn-secondary:hover,
+.wr-header-ad__button:hover {
+	background: var(--yellow);
+	border-color: var(--ink);
+	color: var(--ink);
+}
+
+/* Header and navigation */
+.site-header,
+.site-header .wr-header-bar,
+.wr-search-panel {
+	background: var(--ink);
+	color: #ffffff;
+}
+
+.wr-primary-nav .menu-item > a,
+.wr-primary-nav .cat-item > a,
+.site-header .wr-header-bar .wr-primary-nav .menu-item > a,
+.site-header .wr-header-bar .wr-primary-nav .cat-item > a {
+	color: #ffffff;
+}
+
+.wr-primary-nav .menu-item > a:hover,
+.wr-primary-nav .cat-item > a:hover,
+.wr-primary-nav .current-menu-item > a,
+.wr-primary-nav .current-cat > a {
+	color: var(--yellow);
+	text-decoration: underline;
+	text-decoration-color: var(--yellow);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 8px;
+}
+
+.wr-icon-btn:hover,
+.wr-icon-btn:focus-visible,
+.wr-menu-toggle:hover,
+.wr-menu-toggle:focus-visible {
+	background: rgba(254, 246, 23, 0.18);
+	color: var(--yellow);
+}
+
+.wr-header-mega,
+.wr-header-mega__col {
+	background: var(--bg);
+	border-bottom-color: var(--border);
+}
+
+.wr-header-mega__list a {
+	color: var(--ink);
+}
+
+.wr-header-mega__list a:hover {
+	color: var(--green-text);
+}
+
+/* Trending bar */
+.wr-tags-trending,
+.wr-tags-trending__inner {
+	background: var(--surface);
+}
+
+.wr-tags-trending__label,
+.trending__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: var(--red);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	font-size: 13px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.wr-tags-trending__label .bi,
+.trending__label .bi {
+	color: var(--ink);
+}
+
+.wr-tags-trending__list a {
+	color: var(--ink);
+}
+
+.wr-tags-trending__list a:hover,
+.wr-tags-trending__list a:focus-visible {
+	color: var(--green-text);
+	text-decoration: underline;
+}
+
+/* Article text and links */
+.ed-wayfinding a,
+.ed-byline__author,
+.promo-box a,
+.ed-entry-content a,
+.ed-author__name a {
+	color: var(--green-text);
+	font-weight: 700;
+	text-transform: none;
+}
+
+.ed-wayfinding a:hover,
+.ed-byline__author:hover,
+.promo-box a:hover,
+.ed-entry-content a:hover,
+.ed-author__name a:hover {
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+.ed-entry-title,
+.ed-entry-content h2,
+.ed-entry-content h3,
+.ed-entry-content h4,
+.section-title,
+.ed-author__name {
+	color: var(--ink);
+}
+
+.ed-entry-dek,
+.entry-dek {
+	color: var(--text-muted);
+}
+
+.ed-entry-content,
+.ed-entry-content p,
+.ed-entry-content li,
+.ed-author__bio,
+.ed-byline,
+.ed-related__list time,
+.next-card__meta,
+.trending-widget li::before {
+	color: var(--text-body);
+}
+
+.ed-entry-content blockquote {
+	background: #fffbd1;
+	border-left: 4px solid var(--ink);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	color: var(--ink);
+}
+
+.ed-entry-content blockquote.callout--note {
+	background: #fffbd1;
+	border-left-color: var(--ink);
+}
+
+.ed-entry-content blockquote.is-quote {
+	background: #eef9ef;
+	border-left-color: var(--green);
+}
+
+/* Post-footer: promo, tags, dividers, comments, cards */
+.promo-box {
+	background: #ffffff;
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--green);
+}
+
+.post-tags a {
+	background: #ffffff;
+	border: 1px solid var(--ink);
+	color: var(--ink);
+}
+
+.post-tags a:hover,
+.post-tags a:focus-visible {
+	background: var(--yellow);
+	border-color: var(--ink);
+	color: var(--ink);
+}
+
+.divider-label span {
+	background: var(--yellow);
+	color: var(--ink);
+}
+
+.divider-label--dark span {
+	background: var(--ink);
+	color: var(--yellow);
+}
+
+.comments-toggle {
+	background: #ffffff;
+	border: 2px solid var(--ink);
+	color: var(--ink);
+}
+
+.comments-toggle:hover {
+	background: var(--yellow);
+	color: var(--ink);
+}
+
+.comments-toggle__count {
+	background: var(--yellow);
+	color: var(--ink);
+}
+
+.next-card {
+	border: 1px solid var(--border);
+	background: #ffffff;
+}
+
+.next-card:hover .next-card__title,
+.also-from__item:hover .also-from__headline {
+	color: var(--green-text);
+	text-decoration: underline;
+}
+
+.next-card__category {
+	color: var(--green-text);
+}
+
+.next-card__meta {
+	color: var(--text-muted);
+}
+
+.next-article__fallback {
+	color: var(--green-text);
+}
+
+.next-article__fallback:hover {
+	color: var(--ink);
+}
+
+/* Sidebar widgets and links */
+.ed-sidebar .wr-widget__title,
+.ed-sidebar .widget__title,
+.ed-sidebar .widget-title {
+	color: var(--ink);
+	border-bottom-color: var(--border);
+}
+
+.ed-sidebar a,
+.ed-sidebar .wr-widget a,
+.ed-sidebar__item a {
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.ed-sidebar a:hover,
+.ed-sidebar .wr-widget a:hover,
+.ed-sidebar__item a:hover {
+	color: var(--green-text);
+	text-decoration: underline;
+}
+
+/* Ads: neutral frame and label, ad artwork keeps its own colors */
+.ad-slot__label {
+	color: var(--text-muted);
+}
+
+.ad-slot__frame {
+	border: 1px solid var(--border);
+}
+
+/* Footer on black surface */
+.site-footer,
+body.dark-mode .site-footer {
+	background: var(--ink);
+	border-top: 4px solid var(--yellow);
+	color: #ffffff;
+}
+
+.wr-footer-logo .wr-wordmark,
+.wr-footer-logo .wr-wordmark__lead,
+.wr-footer-newsletter__title,
+.wr-footer-heading {
+	color: var(--yellow);
+}
+
+.wr-footer-social {
+	border: 2px solid #ffffff;
+	color: #ffffff;
+}
+
+.wr-footer-social:hover {
+	background: var(--yellow);
+	border-color: var(--yellow);
+	color: var(--ink);
+}
+
+.site-footer a,
+.wr-footer-menu a {
+	color: #ffffff;
+}
+
+.site-footer a:hover,
+.wr-footer-menu a:hover {
+	color: var(--yellow);
+	text-decoration: underline;
+}
+
+.wr-footer-newsletter__input {
+	background: #ffffff;
+	border: 0;
+	border-radius: 0;
+	color: var(--ink);
+}
+
+.wr-footer-newsletter__submit {
+	border-radius: 0;
+}
+
+.wr-footer-bottom,
+.wr-footer-bottom p {
+	color: #f2f2f2;
+}
+
+/* Status colors */
+.badge-live {
+	background: var(--red);
+	color: var(--ink);
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	padding: 3px 8px;
+	border-radius: 4px;
+}
+
+.form-error {
+	color: var(--ink);
+	background: #ffe5e5;
+	border-left: 4px solid var(--red);
+	padding: 8px 12px;
+}
+
+.form-success {
+	color: var(--ink);
+	background: #e8f8e9;
+	border-left: 4px solid var(--green);
+	padding: 8px 12px;
+}
+
+/* Dark mode surfaces keep yellow/black focus and green links */
+body.dark-mode .site-header,
+body.dark-mode .site-header .wr-header-bar {
+	background: var(--ink);
+}
+
+.site-header .wr-header-bar .wr-primary-nav .menu-item > a:hover,
+.site-header .wr-header-bar .wr-primary-nav .cat-item > a:hover,
+.site-header .wr-header-bar .wr-primary-nav .menu-item > a:focus-visible,
+.site-header .wr-header-bar .wr-primary-nav .cat-item > a:focus-visible {
+	color: var(--yellow);
+	text-decoration: underline;
+	text-decoration-color: var(--yellow);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 8px;
 }
