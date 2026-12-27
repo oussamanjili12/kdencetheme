@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php get_template_part( 'template-parts/header-bar' ); ?>
 
 	<div class="search-panel" id="searchPanel" hidden>
-		<div class="container">
+		<div class="container-fluid fgg-wrap">
 			<?php get_search_form(); ?>
 		</div>
 	</div>

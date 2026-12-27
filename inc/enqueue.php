@@ -37,9 +37,16 @@ if ( ! function_exists( 'kdence_enqueue_assets' ) ) {
 		);
 
 		wp_enqueue_style(
+			'bootstrap-grid',
+			$uri . '/assets/vendor/bootstrap/bootstrap-grid.min.css',
+			array(),
+			'5.0.2'
+		);
+
+		wp_enqueue_style(
 			'bootstrap',
 			$uri . '/assets/vendor/bootstrap/bootstrap.min.css',
-			array(),
+			array( 'bootstrap-grid' ),
 			KDENCE_BOOTSTRAP_VERSION
 		);
 
