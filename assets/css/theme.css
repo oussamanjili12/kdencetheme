@@ -68,9 +68,12 @@
 }
 
 :root {
-	/* Brand palette — four colors by role */
+	/* Brand palette — blue primary, yellow secondary highlight, green success, red alerts */
 	--admin-offset: 0px;
 	--ink: #020202;
+	--blue: #1a7dff;
+	--blue-text: #0066cc;
+	--blue-hover: #004c99;
 	--yellow: #fef617;
 	--yellow-hover: #e9dc00;
 	--green: #03a406;
@@ -85,11 +88,12 @@
 	/* Semantic aliases */
 	--text: var(--ink);
 	--text-body: #1a1a1a;
-	--link: var(--green-text);
-	--link-hover: var(--ink);
-	--cta: var(--yellow);
-	--cta-hover: var(--yellow-hover);
-	--cta-text: var(--ink);
+	--link: var(--blue-text);
+	--link-hover: var(--blue-hover);
+	--cta: var(--blue-text);
+	--cta-hover: var(--blue-hover);
+	--cta-text: #ffffff;
+	--highlight: var(--yellow);
 
 	/* Existing theme aliases mapped to the palette */
 	--color-bg: var(--bg);
@@ -135,11 +139,11 @@
 	--space-unit: 8px;
 
 	/* Legacy aliases */
-	--wr-blue: var(--green-text);
+	--wr-blue: var(--blue-text);
 	--wr-blue-hover: var(--ink);
 	--wr-btn-bg: var(--color-primary);
 	--wr-btn-hover: var(--yellow-hover);
-	--wr-cyan: var(--green);
+	--wr-cyan: var(--blue);
 	--wr-dark: var(--color-text);
 	--wr-muted: var(--color-text-muted);
 	--wr-border: var(--color-border);
@@ -156,7 +160,7 @@
 	--wr-line: var(--color-border);
 	--wr-line-strong: var(--ink);
 	--wr-accent: var(--yellow);
-	--wr-link: var(--green-text);
+	--wr-link: var(--blue-text);
 	--wr-navy: var(--ink);
 	--wr-soft: var(--color-surface);
 	--wr-success: var(--green);
@@ -185,11 +189,13 @@ body.dark-mode,
 	--color-text: #f2f2f2;
 	--color-text-body: #d4d4d4;
 	--color-text-muted: #a3a3a3;
-	--color-accent: #4ade4a;
-	--color-accent-hover: #fef617;
+	--color-accent: #66b2ff;
+	--color-accent-hover: #1a7dff;
 	--color-primary: #020202;
 	--color-primary-text: #ffffff;
 	--color-warm: #fef617;
+	--color-blue: #1a7dff;
+	--color-blue-text: #0066cc;
 	--color-warm-hover: #e9dc00;
 	--color-warm-text: #020202;
 
@@ -5971,4 +5977,145 @@ body.dark-mode .ed-toc {
 	.ed-entry-title {
 		font-size: 30px;
 	}
+}
+
+/* ==========================================================================
+   Brand blue primary (#1A7DFF accents / #0066CC accessible text & buttons)
+   Yellow remains a secondary highlight; green is reserved for success states.
+   ========================================================================== */
+
+/* Primary buttons: accessible blue with white text (~5.6:1) */
+.btn-primary,
+.wr-subscribe-btn,
+.wr-footer-newsletter__submit,
+.wr-comments__submit,
+.wr-btn-primary,
+button[type="submit"],
+input[type="submit"] {
+	background: var(--blue-text);
+	border-color: var(--blue-text);
+	color: #ffffff;
+}
+
+.btn-primary:hover,
+.wr-subscribe-btn:hover,
+.wr-footer-newsletter__submit:hover,
+.wr-comments__submit:hover,
+.wr-btn-primary:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+.wr-header-ad__creative:hover .wr-header-ad__button {
+	background: var(--blue-hover);
+	border-color: var(--blue-hover);
+	color: #ffffff;
+}
+
+.btn-secondary,
+.wr-header-ad__button {
+	background: #ffffff;
+	border: 2px solid var(--ink);
+	color: var(--ink);
+}
+
+.btn-secondary:hover,
+.wr-header-ad__button:hover {
+	background: var(--yellow);
+	border-color: var(--ink);
+	color: var(--ink);
+}
+
+/* Header active/hover states use brand blue on black */
+.site-header .wr-header-bar .wr-primary-nav .menu-item > a:hover,
+.site-header .wr-header-bar .wr-primary-nav .cat-item > a:hover,
+.site-header .wr-header-bar .wr-primary-nav .menu-item > a:focus-visible,
+.site-header .wr-header-bar .wr-primary-nav .cat-item > a:focus-visible,
+.wr-primary-nav .current-menu-item > a,
+.wr-primary-nav .current-cat > a,
+.wr-primary-nav a[aria-current="page"] {
+	color: var(--blue);
+	text-decoration: underline;
+	text-decoration-color: var(--blue);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 8px;
+}
+
+.wr-icon-btn:hover,
+.wr-icon-btn:focus-visible,
+.wr-menu-toggle:hover,
+.wr-menu-toggle:focus-visible {
+	background: rgba(26, 125, 255, 0.18);
+	color: var(--blue);
+}
+
+/* Inline links, wayfinding, cards and sidebar use accessible blue */
+.ed-wayfinding a,
+.ed-byline__author,
+.promo-box a,
+.ed-entry-content a,
+.ed-entry-content a:hover,
+.ed-author__name a,
+.ed-toc a,
+.next-article__fallback,
+.next-card__category,
+.next-card:hover .next-card__title {
+	color: var(--blue-text);
+}
+
+.ed-entry-content a {
+	text-decoration-color: var(--blue-text);
+}
+
+.ed-wayfinding a:hover,
+.ed-byline__author:hover,
+.promo-box a:hover,
+.ed-author__name a:hover,
+.ed-toc a:hover,
+.next-article__fallback:hover,
+.next-card:hover .next-card__title,
+.ed-sidebar a:hover,
+.ed-sidebar .wr-widget a:hover,
+.wr-tags-trending__list a:hover,
+.wr-header-mega__list a:hover {
+	color: var(--blue-hover);
+}
+
+.ed-entry-content a:hover,
+.ed-entry-content a:focus-visible {
+	background: var(--yellow);
+	color: var(--ink);
+	text-decoration-color: var(--ink);
+}
+
+/* Brand blue accents and active states (yellow stays secondary highlight) */
+.promo-box {
+	border-left: 4px solid var(--blue);
+}
+
+.ed-entry-content .pullquote {
+	border-left-color: var(--blue);
+}
+
+.ed-entry-content blockquote.is-quote {
+	border-left-color: var(--blue);
+}
+
+.next-card:hover {
+	border-color: var(--blue);
+}
+
+.trending-widget li::before {
+	color: var(--blue-text);
+}
+
+.ed-sidebar .trending-widget li,
+.ed-sidebar .wr-widget ul li + li:not(.trending-widget li) {
+	border-color: #c8d8ea;
+}
+
+body.dark-mode .ed-entry-content a,
+body.dark-mode .ed-wayfinding a,
+body.dark-mode .promo-box a,
+body.dark-mode .ed-toc a,
+body.dark-mode .next-card__category {
+	color: var(--blue);
 }
