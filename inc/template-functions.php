@@ -660,3 +660,54 @@ if ( ! function_exists( 'kdence_breadcrumbs' ) ) {
 		echo '</nav>';
 	}
 }
+
+if ( ! function_exists( 'fgg_ad_slot' ) ) {
+	/**
+	 * Output one consistent, centered ad slot wrapper.
+	 *
+	 * @param string        $slot_id HTML id for the frame (e.g. 'ad-top').
+	 * @param string        $variant Slot variant ('leaderboard', 'mpu', ...).
+	 * @param callable|null $render  Optional callback that outputs ad markup inside the frame.
+	 */
+	function fgg_ad_slot( $slot_id, $variant = 'leaderboard', $render = null ) {
+		printf(
+			'<div class="ad-slot ad-slot--%1$s"><span class="ad-slot__label">%3$s</span><div class="ad-slot__frame" id="%2$s">',
+			esc_attr( $variant ),
+			esc_attr( $slot_id ),
+			esc_html__( 'Advertisement', 'kdencetheme' )
+		);
+
+		$content = apply_filters( 'fgg_ad_slot_content', '', $slot_id, $variant );
+		if ( is_string( $content ) && '' !== $content ) {
+			echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		if ( is_callable( $render ) ) {
+			call_user_func( $render );
+		}
+
+		echo '</div></div>';
+	}
+}
+
+if ( ! function_exists( 'kdence_header_ad_creative' ) ) {
+	/**
+	 * Default leaderboard creative shown inside fgg_ad_slot() above the trending bar.
+	 */
+	function kdence_header_ad_creative() {
+		?>
+		<a class="wr-header-ad__creative" href="<?php echo esc_url( kdence_option( 'kdence_header_ad_url', 'https://www.namecheap.com/domains/' ) ); ?>" target="_blank" rel="noopener noreferrer sponsored">
+			<span class="wr-header-ad__icons" aria-hidden="true"><i class="bi bi-info-circle"></i><i class="bi bi-info-circle"></i></span>
+			<span class="wr-header-ad__card">
+				<svg class="wr-header-ad__logo" width="48" height="28" viewBox="0 0 64 36" role="img" aria-label="Domain offer">
+					<path d="M6 30 L20 6 L34 30 L48 6" fill="none" stroke="#ff5c16" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+				<span class="wr-header-ad__text">
+					<strong class="wr-header-ad__headline"><?php esc_html_e( '.COM domain for only for $6.49', 'kdencetheme' ); ?></strong>
+					<span class="wr-header-ad__copy"><?php esc_html_e( 'Affordable Domains &amp; Easy Registration.', 'kdencetheme' ); ?></span>
+				</span>
+				<span class="wr-header-ad__button"><?php esc_html_e( 'Open', 'kdencetheme' ); ?></span>
+			</span>
+		</a>
+		<?php
+	}
+}

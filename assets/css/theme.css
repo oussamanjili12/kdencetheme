@@ -4378,3 +4378,78 @@ body.dark-mode .ed-end .wr-comments__count,
 .trending__label .bi {
 	color: var(--color-accent);
 }
+
+/* ==========================================================================
+   Centered ad slots — label and frame aligned with the shared container
+   ========================================================================== */
+
+.wr-header-ad {
+	padding-top: 0;
+	margin-bottom: 0;
+}
+
+.wr-tags-trending {
+	padding-top: 0;
+}
+
+.ad-slot {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	margin: 16px auto 24px;
+}
+
+.ad-slot__label {
+	width: 100%;
+	max-width: 728px;
+	margin-bottom: 4px;
+	font-family: var(--font-sans);
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--color-text-muted);
+	text-align: center;
+}
+
+.ad-slot__frame {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	max-width: 728px;
+	min-height: 90px;
+	margin-inline: auto;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	overflow: hidden;
+	background: #ffffff;
+}
+
+.ad-slot__frame > iframe,
+.ad-slot__frame > img,
+.ad-slot__frame > ins {
+	margin-inline: auto;
+	max-width: 100%;
+}
+
+.ed-sidebar .ad-slot {
+	margin: 0 auto 32px;
+}
+
+.ed-sidebar .ad-slot__label,
+.ed-sidebar .ad-slot__frame {
+	max-width: 300px;
+}
+
+.ed-sidebar .ad-slot__frame {
+	min-height: 250px;
+}
+
+@media (max-width: 767px) {
+	.ad-slot {
+		margin: 12px auto 16px;
+	}
+
+	.ad-slot__frame {
+		min-height: 50px;
+	}
+}
