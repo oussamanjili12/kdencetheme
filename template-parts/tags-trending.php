@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="wr-container">
 			<div class="wr-tags-trending__wrap">
 				<nav class="wr-tags-trending__inner" aria-label="<?php esc_attr_e( 'Trending topics', 'kdencetheme' ); ?>">
-					<span class="wr-tags-trending__label">
+					<span class="wr-tags-trending__label trending__label">
 						<i class="bi bi-fire" aria-hidden="true"></i>
 						<?php esc_html_e( 'Trending', 'kdencetheme' ); ?>
 					</span>

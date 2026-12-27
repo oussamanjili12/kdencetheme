@@ -24,10 +24,10 @@ $comment_count = get_comments_number();
 ?>
 <section class="wr-comments" id="comments" aria-labelledby="wr-comments-title">
 	<div class="wr-comments__header">
-		<button type="button" class="wr-comments__toggle" aria-expanded="true" aria-controls="wr-comments-body">
+		<button type="button" class="wr-comments__toggle comments__toggle" aria-expanded="true" aria-controls="wr-comments-body">
 			<span class="wr-comments__label" id="wr-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></span>
-			<span class="wr-comments__count"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
-			<i class="bi bi-chevron-up wr-comments__chevron" aria-hidden="true"></i>
+			<span class="wr-comments__count comments__badge"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
+			<i class="bi bi-chevron-up wr-comments__chevron comments__chev" aria-hidden="true"></i>
 		</button>
 	</div>
 

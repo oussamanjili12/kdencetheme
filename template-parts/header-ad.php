@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <aside class="wr-header-ad" aria-label="<?php esc_attr_e( 'Advertisement', 'kdencetheme' ); ?>">
 	<div class="wr-container wr-header-ad__inner">
 		<span class="wr-header-ad__label"><?php esc_html_e( 'Advertisement', 'kdencetheme' ); ?></span>
-		<div class="wr-header-ad__frame">
+		<div class="wr-header-ad__frame ad-slot__frame">
 			<a class="wr-header-ad__creative" href="<?php echo esc_url( kdence_option( 'kdence_header_ad_url', 'https://www.namecheap.com/domains/' ) ); ?>" target="_blank" rel="noopener noreferrer sponsored">
 				<span class="wr-header-ad__icons" aria-hidden="true"><i class="bi bi-info-circle"></i><i class="bi bi-info-circle"></i></span>
 				<span class="wr-header-ad__card">

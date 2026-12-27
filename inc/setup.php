@@ -65,7 +65,7 @@ if ( ! function_exists( 'kdence_widgets_init' ) ) {
 		register_sidebar( array(
 			'name'          => __( 'Single Post Sidebar', 'kdencetheme' ),
 			'id'            => 'single-sidebar',
-			'description'   => __( 'Shown beside the featured image and article body on single posts. Replaces the default advertisement when populated.', 'kdencetheme' ),
+			'description'   => __( 'Shown beside the featured image and article body on single posts. Use plural widget titles (e.g. Trending Posts) and keep these posts distinct from Related articles at the end of the article. Add more than one widget to make the sidebar sticky.', 'kdencetheme' ),
 			'before_widget' => '<div id="%1$s" class="wr-widget %2$s">',
 			'after_widget'  => '</div>',
 			'before_title'  => '<h2 class="wr-widget__title">',

@@ -8,8 +8,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$sidebar_widgets = wp_get_sidebars_widgets();
+$widget_count    = isset( $sidebar_widgets['single-sidebar'] ) ? count( $sidebar_widgets['single-sidebar'] ) : 0;
 ?>
-<aside class="ed-sidebar" aria-label="<?php esc_attr_e( 'Article sidebar', 'kdencetheme' ); ?>">
+<aside class="ed-sidebar<?php echo $widget_count > 1 ? ' ed-sidebar--sticky' : ''; ?>" aria-label="<?php esc_attr_e( 'Article sidebar', 'kdencetheme' ); ?>">
 	<?php if ( is_active_sidebar( 'single-sidebar' ) ) : ?>
 		<?php dynamic_sidebar( 'single-sidebar' ); ?>
 	<?php elseif ( current_user_can( 'edit_theme_options' ) ) : ?>

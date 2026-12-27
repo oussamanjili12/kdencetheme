@@ -9,14 +9,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$related = get_posts( array(
+$current_id    = get_the_ID();
+$category_ids  = wp_get_post_categories( $current_id );
+$related_args  = array(
 	'post_type'           => 'post',
 	'post_status'         => 'publish',
 	'posts_per_page'      => 3,
-	'exclude'             => array( get_the_ID() ),
+	'exclude'             => array( $current_id ),
 	'ignore_sticky_posts' => true,
 	'suppress_filters'    => false,
-) );
+);
+if ( ! empty( $category_ids ) ) {
+	$related_args['category__in'] = $category_ids;
+}
+$related = get_posts( $related_args );
+
+// Keep end-of-article related posts distinct from the sidebar's trending/most-read list.
+if ( count( $related ) < 3 ) {
+	$exclude    = array_merge( array( $current_id ), wp_list_pluck( $related, 'ID' ) );
+	$fill       = get_posts( array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => 3 - count( $related ),
+		'exclude'             => $exclude,
+		'ignore_sticky_posts' => true,
+		'suppress_filters'    => false,
+	) );
+	$related    = array_merge( $related, $fill );
+}
 
 $author_id   = (int) get_the_author_meta( 'ID' );
 $author_name = get_the_author();
@@ -34,7 +54,7 @@ $disqus_active = function_exists( 'dsq_is_installed' )
 	<?php if ( ! empty( $related ) ) : ?>
 		<section class="ed-related" aria-labelledby="ed-related-title">
 			<h2 class="section-title" id="ed-related-title"><?php esc_html_e( 'Related articles', 'kdencetheme' ); ?></h2>
-			<ul class="ed-related__list">
+			<ul class="ed-related__list related-list">
 				<?php foreach ( $related as $item ) : ?>
 					<li>
 						<a href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></a>
