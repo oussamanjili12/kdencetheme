@@ -80,9 +80,9 @@
 	--color-accent-hover: #05456f;
 	--color-primary: #050505;
 	--color-primary-text: #ffffff;
-	--color-warm: #f2a000;
-	--color-warm-hover: #d98e00;
-	--color-warm-text: #050505;
+	--color-warm: #fef504;
+	--color-warm-hover: #e6da00;
+	--color-warm-text: #000000;
 
 	--font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-display: "Roboto Condensed", "Roboto", sans-serif;
@@ -165,8 +165,8 @@ body.dark-mode,
 	--color-accent-hover: #9ad4f7;
 	--color-primary: #050505;
 	--color-primary-text: #ffffff;
-	--color-warm: #f2a000;
-	--color-warm-text: #050505;
+	--color-warm: #fef504;
+	--color-warm-text: #000000;
 
 	--wr-page-bg: #141414;
 	--wr-card-text: #f2f2f2;
@@ -183,7 +183,7 @@ body.dark-mode,
 	--wr-blue: #66b8ee;
 	--wr-link: #66b8ee;
 	--wr-cyan: #66b8ee;
-	--wr-accent: #f2a000;
+	--wr-accent: #fef504;
 	--wr-footer-bg: #050505;
 	--wr-footer-muted: #a3a3a3;
 	--wr-footer-text: #e5e5e5;
@@ -418,7 +418,8 @@ body.dark-mode .site-header {
 
 .site-header .wr-header-bar .wr-primary-nav .menu-item > a,
 .site-header .wr-header-bar .wr-primary-nav .cat-item > a {
-	font-size: 14px;
+	font-size: 16px;
+	font-weight: 500;
 	line-height: 1.2;
 	white-space: nowrap;
 }
@@ -3545,7 +3546,7 @@ body#error-page {
 
 .site-header .wr-header-bar .wr-primary-nav .menu-item > a,
 .site-header .wr-header-bar .wr-primary-nav .cat-item > a {
-	font-size: 13px;
+	font-size: 16px;
 	font-weight: 500;
 	line-height: 1.2;
 	white-space: nowrap;
@@ -4772,4 +4773,49 @@ body.dark-mode .ed-end .wr-comments__count,
 	:root {
 		--page-pad: 16px;
 	}
+}
+
+/* ==========================================================================
+   Unified button style: #FEF504 background, #000000 text, 16px text
+   ========================================================================== */
+
+.wr-subscribe-btn,
+.wr-footer-newsletter__submit,
+.wr-header-ad__button,
+.wr-comments__submit,
+.wr-btn-primary,
+.comments-toggle,
+button[type="submit"],
+input[type="submit"] {
+	background: #fef504;
+	border-color: #fef504;
+	color: #000000;
+	font-family: var(--font-sans);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.wr-subscribe-btn:hover,
+.wr-subscribe-btn:focus-visible,
+.wr-footer-newsletter__submit:hover,
+.wr-footer-newsletter__submit:focus-visible,
+.wr-header-ad__button:hover,
+.wr-header-ad__button:focus-visible,
+.wr-header-ad__creative:hover .wr-header-ad__button,
+.wr-comments__submit:hover,
+.wr-comments__submit:focus-visible,
+.wr-btn-primary:hover,
+.wr-btn-primary:focus-visible,
+.comments-toggle:hover,
+.comments-toggle:focus-visible,
+button[type="submit"]:hover,
+button[type="submit"]:focus-visible,
+input[type="submit"]:hover,
+input[type="submit"]:focus-visible {
+	background: #e6da00;
+	border-color: #e6da00;
+	color: #000000;
+	text-decoration: none;
 }
