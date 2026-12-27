@@ -276,4 +276,55 @@
 		}
 	}
 
+
+	// Post-footer Like button with persistent Like/Liked state.
+	var likeBtn = document.querySelector('.like-btn');
+	if (likeBtn) {
+		var likeKey = 'fgg-liked-' + (likeBtn.getAttribute('data-post-id') || window.location.pathname);
+		var setLike = function (liked) {
+			likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+			var label = likeBtn.querySelector('span');
+			if (label) {
+				label.textContent = liked ? 'Liked' : 'Like';
+			}
+		};
+		try {
+			setLike(localStorage.getItem(likeKey) === '1');
+		} catch (e) {}
+		likeBtn.addEventListener('click', function () {
+			var liked = likeBtn.getAttribute('aria-pressed') !== 'true';
+			setLike(liked);
+			try {
+				localStorage.setItem(likeKey, liked ? '1' : '0');
+			} catch (e) {}
+		});
+	}
+
+	// Post-footer Show/Hide comments toggle with first-open Disqus lazy load.
+	var commentsToggle = document.querySelector('.comments-toggle');
+	var commentsPanel = document.getElementById('comments-panel');
+	if (commentsToggle && commentsPanel) {
+		commentsToggle.addEventListener('click', function () {
+			var isOpen = commentsToggle.getAttribute('aria-expanded') === 'true';
+			commentsToggle.setAttribute('aria-expanded', String(!isOpen));
+			var toggleLabel = commentsToggle.querySelector('.comments-toggle__label');
+			if (toggleLabel) {
+				toggleLabel.textContent = isOpen ? 'Show Comments' : 'Hide Comments';
+			}
+			commentsPanel.hidden = isOpen;
+
+			if (!isOpen && !commentsPanel.dataset.loaded) {
+				var shortname = commentsPanel.getAttribute('data-disqus-shortname');
+				if (shortname) {
+					var script = document.createElement('script');
+					script.src = 'https://' + shortname + '.disqus.com/embed.js';
+					script.setAttribute('data-timestamp', String(+new Date()));
+					script.async = true;
+					document.body.appendChild(script);
+				}
+				commentsPanel.dataset.loaded = 'true';
+			}
+		});
+	}
+
 })();

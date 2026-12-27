@@ -14,6 +14,7 @@ if ( post_password_required() ) {
 }
 
 $comment_count = get_comments_number();
+$in_panel      = ! empty( $GLOBALS['fgg_comments_in_panel'] );
 ?>
 <?php
 /*
@@ -23,13 +24,17 @@ $comment_count = get_comments_number();
  */
 ?>
 <section class="wr-comments" id="comments" aria-labelledby="wr-comments-title">
-	<div class="wr-comments__header">
-		<button type="button" class="wr-comments__toggle comments__toggle" aria-expanded="true" aria-controls="wr-comments-body">
-			<span class="wr-comments__label" id="wr-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></span>
-			<span class="wr-comments__count comments__badge"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
-			<i class="bi bi-chevron-up wr-comments__chevron comments__chev" aria-hidden="true"></i>
-		</button>
-	</div>
+	<?php if ( $in_panel ) : ?>
+		<h2 class="section-title" id="wr-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></h2>
+	<?php else : ?>
+		<div class="wr-comments__header">
+			<button type="button" class="wr-comments__toggle comments__toggle" aria-expanded="true" aria-controls="wr-comments-body">
+				<span class="wr-comments__label" id="wr-comments-title"><?php esc_html_e( 'Comments', 'kdencetheme' ); ?></span>
+				<span class="wr-comments__count comments__badge"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
+				<i class="bi bi-chevron-up wr-comments__chevron comments__chev" aria-hidden="true"></i>
+			</button>
+		</div>
+	<?php endif; ?>
 
 	<div class="wr-comments__body" id="wr-comments-body">
 		<div class="wr-comments__form-card">
