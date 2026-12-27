@@ -16,7 +16,22 @@ $home_url   = home_url( '/' );
 <div class="header-top">
 	<div class="container">
 		<a class="logo" href="<?php echo esc_url( $home_url ); ?>" rel="home" aria-label="<?php echo esc_attr( kdence_site_name() ); ?>">
-			<?php kdence_logo(); ?>
+			<?php if ( has_custom_logo() ) : ?>
+				<?php kdence_logo(); ?>
+			<?php else : ?>
+				<?php
+				$name = kdence_site_name();
+				if ( 0 === stripos( $name, 'fixgeekguide' ) ) :
+					?>
+					<span class="logo-fix">Fix</span><span class="logo-geek">Geek</span><span class="logo-guide">Guide</span>
+					<?php
+				else :
+					?>
+					<span class="logo-fix"><?php echo esc_html( $name ); ?></span>
+					<?php
+				endif;
+				?>
+			<?php endif; ?>
 		</a>
 	</div>
 </div>
