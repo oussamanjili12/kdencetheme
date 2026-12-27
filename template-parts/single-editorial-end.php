@@ -67,7 +67,7 @@ if ( ! $author_bio ) {
 
 		<?php if ( $tags ) : ?>
 			<section class="post-tags" aria-labelledby="tags-title">
-				<h2 class="section-title" id="tags-title"><?php esc_html_e( 'Tags', 'kdencetheme' ); ?></h2>
+				<h2 class="section-title" id="tags-title"><?php esc_html_e( 'Tagged in', 'kdencetheme' ); ?></h2>
 				<ul class="post-tags__list">
 					<?php foreach ( $tags as $tag ) : ?>
 						<li><a href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>"><?php echo esc_html( $tag->name ); ?></a></li>
@@ -77,10 +77,10 @@ if ( ! $author_bio ) {
 		<?php endif; ?>
 
 		<div class="share" role="group" aria-label="<?php esc_attr_e( 'Share this article', 'kdencetheme' ); ?>">
-			<a class="share__btn" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo esc_url( $permalink ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Facebook', 'kdencetheme' ); ?>"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-			<a class="share__btn" href="https://twitter.com/intent/tweet?url=<?php echo esc_attr( rawurlencode( $permalink ) ); ?>&amp;text=<?php echo esc_attr( rawurlencode( $title ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on X', 'kdencetheme' ); ?>"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
-			<a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo esc_attr( rawurlencode( $permalink ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on LinkedIn', 'kdencetheme' ); ?>"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-			<button class="share__btn fgg-share-copy" type="button" aria-label="<?php esc_attr_e( 'Copy link', 'kdencetheme' ); ?>"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+			<a class="share__btn" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo esc_url( $permalink ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Facebook', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Share on Facebook', 'kdencetheme' ); ?>"><i class="bi bi-facebook" aria-hidden="true"></i><span><?php esc_html_e( 'Facebook', 'kdencetheme' ); ?></span></a>
+			<a class="share__btn" href="https://twitter.com/intent/tweet?url=<?php echo esc_attr( rawurlencode( $permalink ) ); ?>&amp;text=<?php echo esc_attr( rawurlencode( $title ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on X', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Share on X', 'kdencetheme' ); ?>"><i class="bi bi-twitter-x" aria-hidden="true"></i><span><?php esc_html_e( 'X', 'kdencetheme' ); ?></span></a>
+			<a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo esc_attr( rawurlencode( $permalink ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on LinkedIn', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Share on LinkedIn', 'kdencetheme' ); ?>"><i class="bi bi-linkedin" aria-hidden="true"></i><span><?php esc_html_e( 'LinkedIn', 'kdencetheme' ); ?></span></a>
+			<button class="share__btn fgg-share-copy" type="button" aria-label="<?php esc_attr_e( 'Copy article link', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Copy article link', 'kdencetheme' ); ?>"><i class="bi bi-link-45deg" aria-hidden="true"></i><span><?php esc_html_e( 'Copy link', 'kdencetheme' ); ?></span></button>
 		</div>
 
 		<?php
@@ -93,6 +93,7 @@ if ( ! $author_bio ) {
 		<button class="comments-toggle" type="button" aria-expanded="false" aria-controls="comments-panel"
 			data-show-label="<?php echo esc_attr( sprintf( _n( 'Show %s comment', 'Show %s comments', $comment_count, 'kdencetheme' ), number_format_i18n( $comment_count ) ) ); ?>"
 			data-hide-label="<?php esc_attr_e( 'Hide comments', 'kdencetheme' ); ?>">
+			<i class="bi bi-chat-dots comments-toggle__icon" aria-hidden="true"></i>
 			<span class="comments-toggle__label"><?php echo esc_html( sprintf( _n( 'Show %s comment', 'Show %s comments', $comment_count, 'kdencetheme' ), number_format_i18n( $comment_count ) ) ); ?></span>
 			<span class="comments-toggle__count" aria-label="<?php echo esc_attr( $comments_label ); ?>"><?php echo esc_html( number_format_i18n( $comment_count ) ); ?></span>
 			<svg class="comments-toggle__chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -118,10 +119,6 @@ if ( ! $author_bio ) {
 				echo $comments_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			?>
-		</div>
-
-		<div class="divider-label" role="separator">
-			<span><?php esc_html_e( 'Discover More', 'kdencetheme' ); ?></span>
 		</div>
 
 		<h2 class="section-title ed-next-title"><?php esc_html_e( 'Continue reading', 'kdencetheme' ); ?></h2>

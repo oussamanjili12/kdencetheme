@@ -43,6 +43,16 @@ $category  = ! empty( $category ) ? $category[0] : null;
 			<span><?php echo esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'kdencetheme' ), absint( $minutes ) ) ); ?></span>
 		</div>
 	</div>
+	<p class="ed-disclosure">
+		<?php
+		printf(
+			/* translators: %s: link to the affiliate disclosure page */
+			esc_html__( 'We may earn an affiliate commission. %s', 'kdencetheme' ),
+			'<a href="' . esc_url( get_theme_mod( 'kdence_disclosure_url', home_url( '/affiliate-disclosure' ) ) ) . '">' . esc_html__( 'Learn more', 'kdencetheme' ) . '</a>'
+		);
+		?>
+	</p>
+
 	<?php
 	$toc_items = function_exists( 'kdence_post_toc_items' ) ? kdence_post_toc_items( get_the_ID() ) : array();
 	if ( count( $toc_items ) >= 3 ) :
@@ -50,7 +60,7 @@ $category  = ! empty( $category ) ? $category[0] : null;
 		<nav class="ed-toc" aria-label="<?php esc_attr_e( 'In this article', 'kdencetheme' ); ?>">
 			<details>
 				<summary>
-					<span class="ed-toc__title"><?php esc_html_e( 'In this article', 'kdencetheme' ); ?></span>
+					<span class="ed-toc__title"><i class="bi bi-list-ul" aria-hidden="true"></i><?php esc_html_e( 'In this article', 'kdencetheme' ); ?></span>
 					<span class="ed-toc__toggle" aria-hidden="true">
 						<span class="ed-toc__action--closed"><?php esc_html_e( 'Show', 'kdencetheme' ); ?></span>
 						<span class="ed-toc__action--open"><?php esc_html_e( 'Hide', 'kdencetheme' ); ?></span>

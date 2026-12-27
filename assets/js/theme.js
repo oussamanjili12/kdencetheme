@@ -306,4 +306,28 @@
 		});
 	}
 
+
+	// Reading progress bar and back-to-top button.
+	var progressBar = document.querySelector('.reading-progress__bar');
+	var backToTop = document.querySelector('.back-to-top');
+	var updateScrollUI = function () {
+		var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+		var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+		var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+		if (progressBar) {
+			progressBar.style.width = pct + '%';
+		}
+		if (backToTop) {
+			backToTop.classList.toggle('is-visible', docHeight > 0 && pct >= 50);
+		}
+	};
+	window.addEventListener('scroll', updateScrollUI, { passive: true });
+	window.addEventListener('resize', updateScrollUI);
+	updateScrollUI();
+	if (backToTop) {
+		backToTop.addEventListener('click', function () {
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		});
+	}
+
 })();

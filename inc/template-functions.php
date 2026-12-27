@@ -73,9 +73,8 @@ if ( ! function_exists( 'kdence_logo' ) ) {
 		$name = kdence_site_name();
 		if ( 0 === stripos( $name, 'fixgeekguide' ) ) {
 			printf(
-				'<span class="wr-wordmark%s"><span class="wr-wordmark__lead">Fix</span>%s</span>',
-				$footer ? ' wr-wordmark--footer' : '',
-				esc_html( substr( $name, 3 ) )
+				'<span class="wr-wordmark%s"><span class="wr-wordmark__lead">Fix</span><span class="wr-wordmark__accent">Geek</span><span class="wr-wordmark__tail">Guide</span></span>',
+				$footer ? ' wr-wordmark--footer' : ''
 			);
 			return;
 		}

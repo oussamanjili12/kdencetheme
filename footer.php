@@ -103,6 +103,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 </footer>
 
+<button class="back-to-top" type="button" aria-label="<?php esc_attr_e( 'Back to top', 'kdencetheme' ); ?>" title="<?php esc_attr_e( 'Back to top', 'kdencetheme' ); ?>">
+	<i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
+
 <?php wp_footer(); ?>
 </body>
 </html>
