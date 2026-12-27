@@ -124,6 +124,8 @@ if ( ! $author_bio ) {
 			<span><?php esc_html_e( 'Discover More', 'kdencetheme' ); ?></span>
 		</div>
 
+		<h2 class="section-title ed-next-title"><?php esc_html_e( 'Continue reading', 'kdencetheme' ); ?></h2>
+
 		<div class="next-article"
 			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
 			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"

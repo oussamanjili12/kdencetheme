@@ -43,4 +43,28 @@ $category  = ! empty( $category ) ? $category[0] : null;
 			<span><?php echo esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'kdencetheme' ), absint( $minutes ) ) ); ?></span>
 		</div>
 	</div>
+	<?php
+	$toc_items = function_exists( 'kdence_post_toc_items' ) ? kdence_post_toc_items( get_the_ID() ) : array();
+	if ( count( $toc_items ) >= 3 ) :
+		?>
+		<nav class="ed-toc" aria-label="<?php esc_attr_e( 'In this article', 'kdencetheme' ); ?>">
+			<details>
+				<summary>
+					<span class="ed-toc__title"><?php esc_html_e( 'In this article', 'kdencetheme' ); ?></span>
+					<span class="ed-toc__toggle" aria-hidden="true">
+						<span class="ed-toc__action--closed"><?php esc_html_e( 'Show', 'kdencetheme' ); ?></span>
+						<span class="ed-toc__action--open"><?php esc_html_e( 'Hide', 'kdencetheme' ); ?></span>
+						<i class="bi bi-chevron-down"></i>
+					</span>
+				</summary>
+				<ol>
+					<?php foreach ( $toc_items as $item ) : ?>
+						<li class="ed-toc__item--h<?php echo esc_attr( (string) $item['level'] ); ?>">
+							<a href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</details>
+		</nav>
+	<?php endif; ?>
 </header>
