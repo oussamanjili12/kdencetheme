@@ -97,7 +97,7 @@
 
 	--container: 1000px;
 	--article-w: 620px;
-	--sidebar-w: 288px;
+	--sidebar-w: 300px;
 	--gap: 44px;
 	--content-max: 620px;
 	--radius: 4px;
@@ -4266,7 +4266,7 @@ body#error-page {
 
 @media (max-width: 1024px) {
 	.ed-layout {
-		grid-template-columns: minmax(0, 1fr) 280px;
+		grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
 		gap: 40px;
 	}
 }
