@@ -1,6 +1,6 @@
 <?php
 /**
- * Post-footer block: author, promo, tags, divider, next articles and comments.
+ * Post-footer block: promo, tags, share, comments, discover/next articles, author.
  *
  * @package FixGeekGuide
  */
@@ -10,6 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $current_id    = get_the_ID();
+$permalink     = get_permalink();
+$title         = get_the_title();
 $tags          = (array) get_the_tags();
 $categories    = (array) get_the_category();
 $tag_ids       = wp_list_pluck( $tags, 'term_id' );
@@ -53,19 +55,6 @@ if ( ! $author_bio ) {
 ?>
 <div class="ed-end">
 	<div class="post-footer">
-		<section class="ed-author" aria-labelledby="ed-author-title">
-			<h2 class="section-title" id="ed-author-title"><?php esc_html_e( 'About the author', 'kdencetheme' ); ?></h2>
-			<div class="ed-author__inner">
-				<a class="ed-author__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-hidden="true" tabindex="-1">
-					<?php echo get_avatar( $author_id, 64, '', $author_name, array( 'class' => 'ed-author__avatar-img' ) ); ?>
-				</a>
-				<div>
-					<p class="ed-author__name"><a href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php echo esc_html( $author_name ); ?></a></p>
-					<p class="ed-author__bio"><?php echo esc_html( $author_bio ); ?></p>
-				</div>
-			</div>
-		</section>
-
 		<aside class="promo-box" aria-label="<?php esc_attr_e( 'Follow us', 'kdencetheme' ); ?>">
 			<p>
 				<?php esc_html_e( 'Want More?', 'kdencetheme' ); ?>
@@ -87,31 +76,11 @@ if ( ! $author_bio ) {
 			</section>
 		<?php endif; ?>
 
-		<div class="divider-label" role="separator">
-			<span><?php esc_html_e( 'Discover More', 'kdencetheme' ); ?></span>
-		</div>
-
-		<div class="next-article"
-			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
-			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"
-			data-post-date="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"
-			data-tags="<?php echo esc_attr( implode( ',', $tag_ids ) ); ?>"
-			data-categories="<?php echo esc_attr( implode( ',', $cat_ids ) ); ?>">
-			<?php if ( ! empty( $fallback_posts ) ) : ?>
-				<div class="next-article__grid">
-					<?php foreach ( $fallback_posts as $fallback ) : ?>
-						<a class="next-article__fallback" href="<?php echo esc_url( get_permalink( $fallback ) ); ?>">
-							<?php
-							printf(
-								/* translators: %s: next post title */
-								esc_html__( 'Next: %s', 'kdencetheme' ),
-								esc_html( get_the_title( $fallback ) )
-							);
-							?>
-						</a>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
+		<div class="share" role="group" aria-label="<?php esc_attr_e( 'Share this article', 'kdencetheme' ); ?>">
+			<a class="share__btn" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo esc_url( $permalink ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Facebook', 'kdencetheme' ); ?>"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+			<a class="share__btn" href="https://twitter.com/intent/tweet?url=<?php echo esc_attr( rawurlencode( $permalink ) ); ?>&amp;text=<?php echo esc_attr( rawurlencode( $title ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on X', 'kdencetheme' ); ?>"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+			<a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo esc_attr( rawurlencode( $permalink ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on LinkedIn', 'kdencetheme' ); ?>"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+			<button class="share__btn fgg-share-copy" type="button" aria-label="<?php esc_attr_e( 'Copy link', 'kdencetheme' ); ?>"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
 		</div>
 
 		<?php
@@ -132,8 +101,8 @@ if ( ! $author_bio ) {
 		<div id="comments-panel" class="comments-panel" hidden<?php echo ( $disqus_active && ! $disqus_plugin && $disqus_shortname ) ? ' data-disqus-shortname="' . esc_attr( $disqus_shortname ) . '"' : ''; ?>>
 			<?php
 			/*
-			 * Disqus renders inside an iframe: set Roboto, #333333 text, #075A98
-			 * links and #F2A000 accent in Disqus Admin → Appearance. Theme CSS
+			 * Disqus renders inside an iframe: set Roboto, #020202 text, #027d03
+			 * links and #fef617 accent in Disqus Admin → Appearance. Theme CSS
 			 * here only controls the container and spacing.
 			 */
 			if ( $disqus_active ) {
@@ -148,5 +117,46 @@ if ( ! $author_bio ) {
 			}
 			?>
 		</div>
+
+		<div class="divider-label" role="separator">
+			<span><?php esc_html_e( 'Discover More', 'kdencetheme' ); ?></span>
+		</div>
+
+		<div class="next-article"
+			data-rest-url="<?php echo esc_url( rest_url( 'wp/v2/posts' ) ); ?>"
+			data-post-id="<?php echo esc_attr( (string) $current_id ); ?>"
+			data-post-date="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"
+			data-tags="<?php echo esc_attr( implode( ',', $tag_ids ) ); ?>"
+			data-categories="<?php echo esc_attr( implode( ',', $cat_ids ) ); ?>"
+			data-fallback-img="<?php echo esc_url( kdence_asset( 'images/social-share.png' ) ); ?>">
+			<?php if ( ! empty( $fallback_posts ) ) : ?>
+				<div class="next-article__grid">
+					<?php foreach ( $fallback_posts as $fallback ) : ?>
+						<a class="next-article__fallback" href="<?php echo esc_url( get_permalink( $fallback ) ); ?>">
+							<?php
+							printf(
+								/* translators: %s: next post title */
+								esc_html__( 'Next: %s', 'kdencetheme' ),
+								esc_html( get_the_title( $fallback ) )
+							);
+							?>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+
+		<section class="ed-author" aria-labelledby="ed-author-title">
+			<h2 class="section-title" id="ed-author-title"><?php esc_html_e( 'About the author', 'kdencetheme' ); ?></h2>
+			<div class="ed-author__inner">
+				<a class="ed-author__avatar" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>" aria-hidden="true" tabindex="-1">
+					<?php echo get_avatar( $author_id, 64, '', $author_name, array( 'class' => 'ed-author__avatar-img' ) ); ?>
+				</a>
+				<div>
+					<p class="ed-author__name"><a href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>"><?php echo esc_html( $author_name ); ?></a></p>
+					<p class="ed-author__bio"><?php echo esc_html( $author_bio ); ?></p>
+				</div>
+			</div>
+		</section>
 	</div>
 </div>

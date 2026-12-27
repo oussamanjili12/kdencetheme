@@ -5428,3 +5428,231 @@ body.dark-mode .site-header .wr-header-bar {
 	background: var(--red);
 	color: var(--ink);
 }
+
+/* ==========================================================================
+   Full-page UX review fixes
+   ========================================================================== */
+
+/* 1. Lighter inline body links */
+.ed-entry-content a,
+.entry-content a {
+	color: var(--ink);
+	background: none;
+	box-shadow: none;
+	font-weight: 400;
+	text-decoration: underline;
+	text-decoration-color: var(--green);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.ed-entry-content a:hover,
+.ed-entry-content a:focus-visible,
+.entry-content a:hover,
+.entry-content a:focus-visible {
+	background: var(--yellow);
+	color: var(--ink);
+	text-decoration-color: var(--ink);
+}
+
+/* 3. Lead line and one heading scale */
+.ed-entry-content .lead,
+.entry-content .lead {
+	font-size: 22px;
+	line-height: 1.45;
+	font-weight: 500;
+	color: var(--ink);
+	margin-block: 1.2em;
+}
+
+.ed-entry-content h2,
+.entry-content h2 {
+	font-size: var(--fs-h2);
+	font-weight: 700;
+	margin-block: 2em 0.5em;
+}
+
+.ed-entry-content h3,
+.entry-content h3 {
+	font-size: var(--fs-h3);
+	font-weight: 600;
+	margin-block: 1.6em 0.4em;
+}
+
+/* 4. Compact share row */
+.share {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.share__btn {
+	width: 40px;
+	height: 40px;
+	display: inline-grid;
+	place-items: center;
+	border: 1px solid var(--ink);
+	border-radius: 50%;
+	background: #ffffff;
+	color: var(--ink);
+	font-size: 16px;
+	padding: 0;
+	cursor: pointer;
+}
+
+.share__btn:hover,
+.share__btn:focus-visible {
+	background: var(--yellow);
+	color: var(--ink);
+}
+
+/* 5. Sticky sidebar and numbered widget rows */
+.ed-sidebar {
+	position: sticky;
+	top: calc(var(--admin-offset, 0px) + var(--header-h) + 24px);
+	max-height: calc(100vh - var(--admin-offset, 0px) - var(--header-h) - 48px);
+	overflow-y: auto;
+	align-self: start;
+}
+
+.ed-sidebar .trending-widget ol {
+	list-style: none;
+	counter-reset: t;
+	margin: 0;
+	padding: 0;
+}
+
+.trending-widget li {
+	counter-increment: t;
+	display: flex;
+	gap: 12px;
+	padding-block: 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.trending-widget li::before {
+	content: counter(t, decimal-leading-zero);
+	font-weight: 700;
+	color: var(--green-text);
+	font-variant-numeric: tabular-nums;
+}
+
+/* 6. Tighter top ad */
+.ad-slot {
+	margin-block: 16px;
+}
+
+.ad-slot__label {
+	font-size: 12px;
+	color: var(--text-muted);
+	text-align: center;
+}
+
+.ad-slot__frame {
+	min-height: 90px;
+	border: 1px solid var(--border);
+	max-width: 728px;
+	margin-inline: auto;
+}
+
+.ed-single {
+	padding-top: 24px;
+}
+
+/* 7. Scannable trending bar */
+.wr-tags-trending__list a {
+	font-size: var(--fs-nav);
+	padding-block: 8px;
+	color: var(--ink);
+}
+
+/* 8. Pull quotes vs. dense quotes */
+.ed-entry-content .pullquote,
+.entry-content .pullquote {
+	font-size: 22px;
+	line-height: 1.4;
+	font-weight: 500;
+	color: var(--ink);
+	margin: 1.5em 0;
+	padding-left: 20px;
+	border-left: 4px solid var(--green);
+	max-width: 32ch;
+}
+
+.ed-entry-content blockquote:not(.pullquote),
+.entry-content blockquote:not(.pullquote) {
+	font-size: 17px;
+	background: var(--surface);
+	padding: 16px 20px;
+	border-left-width: 3px;
+}
+
+/* 9. Discover/related cards in a responsive grid */
+.next-article__grid {
+	display: grid;
+	gap: var(--stack-gap);
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.next-article__grid .next-card {
+	grid-template-columns: 1fr;
+}
+
+.next-card__media {
+	aspect-ratio: 16 / 10;
+	background: var(--surface);
+}
+
+.next-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 10. Uniform post-footer rhythm and outlined comments button */
+.post-footer {
+	display: flex;
+	flex-direction: column;
+}
+
+.post-footer > * {
+	margin-top: 0;
+}
+
+.post-footer > * + * {
+	margin-top: 32px;
+}
+
+.comments-toggle {
+	min-height: 52px;
+}
+
+.comments-toggle__chev path {
+	stroke: var(--ink);
+}
+
+@media (max-width: 1024px) {
+	.ed-sidebar,
+	.ed-sidebar--sticky {
+		position: static;
+		max-height: none;
+		overflow-y: visible;
+	}
+}
+
+@media (max-width: 767px) {
+	.ad-slot {
+		margin-block: 12px;
+	}
+}
+
+@media (max-width: 560px) {
+	.next-article__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.comments-toggle {
+		letter-spacing: 0.04em;
+	}
+}

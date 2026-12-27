@@ -59,7 +59,9 @@
   function buildCard(post) {
     const featured = post._embedded?.['wp:featuredmedia']?.[0];
     const imgSrc =
-      featured?.media_details?.sizes?.medium_large?.source_url || featured?.source_url;
+      featured?.media_details?.sizes?.medium_large?.source_url ||
+      featured?.source_url ||
+      container.dataset.fallbackImg;
     const categoryName = post._embedded?.['wp:term']?.[0]?.[0]?.name;
 
     const link = document.createElement('a');
